@@ -409,8 +409,7 @@ setMethod("performance", signature(x="FLo"),
 #' @rdname performance
 
 setMethod("performance", signature(x="FLombf"),
-  function(x, refpts=FLCore::refpts(x),
-    statistics=mse::statistics[c('C', 'F', 'HR', 'SB')],
+  function(x, refpts=FLCore::refpts(x), statistics=mse::statistics[c('C', 'F', 'HR', 'SB')],
     metrics=NULL, om=name(x), ...) {
 
     # COMPUTE metrics, argument hides metrics method
@@ -601,7 +600,7 @@ setMethod("performance", signature(x="FLmses"),
     # RETURN performance slot if exists AND statistics not provided
     if(!"statistics" %in% names(args) & is.null(refpts) &
       nrow(slot(x, 'performance')) > 0) {
-      return(slot(x, 'performance')[])
+      return(slot(x, 'performance'))
 
     # or COMPUTE
     } else {

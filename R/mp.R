@@ -1305,6 +1305,9 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
   # GET ... arguments
   opts <- list(...)
 
+
+  # TODO: PARSE opts and assemble ctrl list
+
   # ARE opts being given?
   if(length(opts) == 0) {
     return(FLmses(RUN=mp(om=om, oem=oem, iem=iem, control=control, args=args,

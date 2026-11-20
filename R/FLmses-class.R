@@ -1,5 +1,5 @@
 # FLmses-class.R - DESC
-# /FLmses-class.R
+# mse/R/FLmses-class.R
 
 # Copyright Iago MOSQUEIRA (WMR), 2022
 # Author: Iago MOSQUEIRA (WMR) <iago.mosqueira@wur.nl>
@@ -29,6 +29,18 @@ setMethod("FLmses", signature(object="FLmse", performance="ANY"),
   function(object, performance, ...) {
 
     args <- c(object, list(...))
+
+    return(FLmses(args, performance=.standardizeDT(data.table(performance))))
+
+  }
+)
+
+setMethod("FLmses", signature(object="FLo", performance="ANY"),
+  function(object, performance, ...) {
+
+    args <- c(object, list(...))
+
+    args <- lapply(args, function(x) FLmses(om=x))
 
     return(FLmses(args, performance=.standardizeDT(data.table(performance))))
 
@@ -95,51 +107,17 @@ setMethod("c", "FLmses",
     # PARSE args
     args <- list(...)
 
-    # CONVERT FLo elements to list(FLmses)
-    id <- vapply(args, is, logical(1), 'FLo')
-
-    if(any(id))
-      args[id] <- Map(function(val, nm)
-       setNames(list(FLmse(om=val)), nm), args[id], names(args[id]))
-
-    # CONVERT FLmses elements to lists
-    id <- vapply(args, is, logical(1), 'FLmse')
-
-    if(any(id))
-      args[id] <- Map(function(val, nm)
-        setNames(list(val), nm), args[id], names(args[id]))
-
     # ASSEMBLE performance table from args
-    perf <- lapply(args, function(a) {
+    perf <- rbindlist(c(list(x@performance), lapply(args, slot, 'performance')))
 
-      if(is.list(a) && length(a) == 1 && is(a[[1]], 'FLmse'))
-       performance(a[[1]])
-
-      else if(is(a, 'FLmse'))
-       performance(a)
-      
-      else if(is(a, 'FLmses'))
-       performance(a)
-      
-      else
-       data.table()
-    })
-
-    # MERGE performance tables
-    perf <- rbindlist(c(list(performance(x)), perf), fill=TRUE)
-    
-    # CONCATENATE x and args
+    # MERGE objects into list
     res <- c(unclass(x), Reduce('c', args))
 
-    # BUILD FLmses
-    if(nrow(perf) > 0)
-      res <- FLmses(res, performance=perf)
-    else
-      res <- FLmses(res)
+    res <- FLmses(res, performance=perf)
 
     return(res)
-  })
 
+})
 # }}}
 
 # $<- {{{
