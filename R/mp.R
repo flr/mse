@@ -1325,6 +1325,14 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
   if(!module %in% names(control))
     stop("options refer to modules not present in control")
 
+  # CHECK option names are arguments of the module's method
+  mmeth <- method(control[[module]])
+  bad <- setdiff(names(opts[[module]]), formalArgs(mmeth))
+  if(length(bad) > 0)
+    stop("mps(): module '", module, "' (method '",
+      sub(".*::", "", attr(mmeth, ".name")), "') has no argument(s): ",
+      paste(bad, collapse=", "), call.=FALSE)
+
    # CONVERT opts if by run to by arg
   .opts_by_arg <- function(x) {
     args <- unique(unlist(lapply(x, names)))
@@ -1447,8 +1455,11 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
   # STOP or WARN if missing runs
   done <- unlist(lapply(res, function(x) any(c("FLmse", "data.table") %in% is(x))))
 
-  if(sum(done) == 0)
-    stop("None of the calls to mp() returned results, check inputs")
+  if(sum(done) == 0) {
+    errs <- Filter(function(x) inherits(x, "error"), res)
+    stop("None of the calls to mp() returned results, check inputs",
+      if(length(errs)) paste0(". First error: ", conditionMessage(errs[[1]])))
+  }
 
   if(sum(done) < largs)
     warning(paste("Some calls to mp() did not run:"), seq(largs)[!done])
