@@ -113,6 +113,7 @@ setMethod("c", "FLmses",
     # MERGE objects into list
     res <- c(unclass(x), Reduce('c', args))
 
+    # ASSEMBLE FLmses object
     res <- FLmses(res, performance=perf)
 
     return(res)
@@ -161,7 +162,8 @@ setMethod("tracking", signature(object="FLmses"),
   function(object, ...) {
     
     # COMBINE tracking from each FLmse
-    track <- rbindlist(lapply(object@.Data, tracking), idcol="run")
+    track <- rbindlist(setNames(lapply(object@.Data, tracking),
+      nm=names(object)), idcol="run")
     
     return(track)
   }
