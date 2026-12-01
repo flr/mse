@@ -222,6 +222,13 @@ globalVariables(c(".", "data", "mp", "om", "run", "statistic", "age", "unit",
 #' @param control Logical. For FLmse input, include HCR control arguments in output?
 #'   Defaults to FALSE.
 #' @param ... Additional arguments passed through (e.g., custom metrics, tracking data).
+#'   For `FLmses`, unnamed calls are row filters on the performance table, e.g.
+#'   `performance(runs, run %like% "MP29", statistic == "yellow")`, combined with `&`.
+#'   Other named arguments are passed to the method for each run.
+#' @param period For `FLmses`, years to average over: a vector for a single period
+#'   or a named list for several. Unnamed periods are labelled by their year range.
+#'   Output has a `period` column, `year` is the last year of the period, and
+#'   `data` is the mean over the period's years. Filters are applied first.
 #'
 #' @return A `data.table` containing computed performance statistics with columns:
 #'   - statistic: Name of the computed statistic
@@ -586,72 +593,133 @@ setReplaceMethod('performance', signature(x='FLmse', value="data.frame"),
 # performance(FLmses) {{{
 
 #' @rdname performance
+#' @examples
+#' # Setup an example MSE and run it
+#' control <- mpCtrl(list(
+#'   est = mseCtrl(method=perfect.sa),
+#'   hcr = mseCtrl(method=fixedF.hcr, args=list(ftrg=0.15))))
+#' mse <- mp(om, ctrl=control, args=list(iy=2025, fy=2030))
+#' # Combine runs into an FLmses, here the same run under two names
+#' runs <- FLmses(r00=mse, r01=mse)
+#' # Filter rows with bare expressions on any performance column
+#' performance(runs, statistic == "SB", run %like% "r0")
+#' # Average over a period; year holds the last year of the period
+#' performance(runs, period=2027:2030, statistic == "SB")
+#' # Several named periods, one row per statistic, period and run
+#' performance(runs, period=list(short=2026:2027, long=2028:2030),
+#'   statistic %like% "SB")
 
 setMethod("performance", signature(x="FLmses"),
-  function(x, runs=names(x), type=NULL, refpts=NULL, ...) {
+  function(x, ...) {
 
-    args <- list(...)
-    
-    # RETURN empty data.table if x is empty
-    if(length(x) == 0) {
+    # CAPTURE unnamed calls as row filters, evaluate named args
+    env <- parent.frame()
+    dots <- as.list(substitute(list(...)))[-1]
+    dnames <- names(dots)
+    if (is.null(dnames))
+      dnames <- rep("", length(dots))
+    is_filter <- dnames == "" & vapply(dots, is.call, logical(1))
+    filters <- dots[is_filter]
+    args <- lapply(dots[!is_filter], eval, envir=env)
+    runs <- if ("runs" %in% names(args)) args$runs else names(x)
+    type <- args$type
+    period <- args$period
+    args[c("runs", "type", "period")] <- NULL
+
+    # EMPTY object
+    if (length(x) == 0)
       return(data.table())
-    }
 
-    # RETURN performance slot if exists AND statistics not provided
-    if(!"statistics" %in% names(args) & is.null(refpts) &
-      nrow(slot(x, 'performance')) > 0) {
-      return(slot(x, 'performance'))
+    # EXTRACT slot if filled
+    if (!"statistics" %in% names(args) & nrow(slot(x, "performance")) > 0) {
+      res <- slot(x, "performance")
 
-    # or COMPUTE
+    # COMPUTE performance
     } else {
 
-      # SET statistics if missing
-      if(!"statistics" %in% names(args)) {
+      # TAKE default statistics
+      if (!"statistics" %in% names(args))
         args$statistics <- .validStatistics(om(x[[1]]))
-      }
-
-      # SET years if missing
-      if(!"years" %in% names(args)) {
+      # USE all years
+      if (!"years" %in% names(args))
         args$years <- dimnames(om(x[[1]]))$year[-1]
-      }
 
-      # LAPPLY over args if FLmses
-      if(all(unlist(lapply(args, is, "FLmses")))) {
-        return(rbindlist(c(list(performance(x)), lapply(args, performance))))
-
-      # CALL on each FLmse in FLmses
-      } else {
-
-        if(length(runs) == 1)
-          runs <- paste(runs, names(x), sep="-")
-
-        res <- rbindlist(Map(function(i, j){
+      # MERGE if args contains other FLmses
+      if (all(unlist(lapply(args, is, "FLmses")))) {
+        res <- rbindlist(c(list(performance(x)), lapply(args, performance)))
+    
+    # APPLY type, run columns
+    } else {
+      # run
+      if (length(runs) == 1)
+        runs <- paste(runs, names(x), sep="-")
+        res <- rbindlist(Map(function(i, j) {
           call <- c(list(x=i, run=j, om=name(om(i))), args)
-          if(!is.null(refpts))
-            call$refpts <- .refptsFor(refpts, j)
           do.call(performance, call)
         }, i=x, j=runs), fill=TRUE)
 
-        # ADD type
-        if(!is.null(type)) {
-          if(is(type, "data.table")) {
-            col <- colnames(type)[colnames(type) != "type"][1]
-            res[type, type := i.type, on = col]
-          } else if(is(type, "character")) {
-            res[, type := ..type]
-          }
-          res[, mp:=paste(om, type, run, sep="_")]
+      # type
+      if (!is.null(type)) {
+        if (is(type, "data.table")) {
+          col <- colnames(type)[colnames(type) != "type"][1]
+          res[type, type := i.type, on=col]
+        } else if (is(type, "character")) {
+          res[, type := ..type]
         }
-
-        # SET mp if possible
-        if(!"mp" %in% colnames(res) & all(c("type", "run") %in% colnames(res)))
-          res[, mp:=paste(om, type, run, sep="_")]
-
-        return(res[])
+        res[, mp := paste(om, type, run, sep="_")]
       }
+      # SET mp
+      if (!"mp" %in% colnames(res) & all(c("type", "run") %in% colnames(res)))
+        res[, mp := paste(om, type, run, sep="_")]
+      } 
     }
-  }
-)
+
+    # NO filter, NO period
+    if (length(filters) == 0 && is.null(period))
+      return(res[])
+
+    # FILTER rows
+    keep <- NULL
+    if (length(filters) > 0) {
+      enclos <- new.env(parent=env)
+      enclos[["%like%"]] <- data.table::`%like%`
+      keep <- Reduce(`&`, lapply(filters, eval, envir=res, enclos=enclos)) %in% TRUE
+    }
+
+    # RETURN filtered rows
+    if (is.null(period))
+      return(res[keep])
+
+    if (!is.list(period))
+      period <- list(period)
+      nms <- names(period)
+
+    if (is.null(nms))
+      nms <- rep("", length(period))
+      unnamed <- nms == ""
+      nms[unnamed] <- vapply(period[unnamed], function(y)
+        paste(range(y), collapse="-"), character(1))
+
+    # SET by vector
+    by <- setdiff(names(res), c("year", "data"))
+    
+    # MERGE tables
+    out <- rbindlist(lapply(seq_along(period), function(i) {
+
+      sel <- res$year %in% period[[i]]
+      
+      if (!is.null(keep))
+        sel <- sel & keep
+      
+      d <- res[sel, list(data=mean(data, na.rm=TRUE)), by=by]
+      last <- max(period[[i]])
+      d[, `:=`(period=nms[i], year=last)]
+    }))
+
+    # SET standard column order
+    .standardizeDT(out)
+    return(out[])
+})
 
 # performance<-(FLmse, data.table)
 

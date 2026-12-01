@@ -55,7 +55,7 @@
   ...
 )
 
-\S4method{performance}{FLmses}(x, runs = names(x), type = NULL, refpts = NULL, ...)
+\S4method{performance}{FLmses}(x, ...)
 
 \S4method{performance}{list}(x, statistics, refpts = NULL, years = "missing", ...)
 
@@ -97,7 +97,10 @@ Defaults to last year of input if omitted.
 
 \item{mp}{Optional combined MP name. Auto-generated if not provided.}
 
-\item{...}{Additional arguments passed through (e.g., custom metrics, tracking data).}
+\item{...}{Additional arguments passed through (e.g., custom metrics, tracking data).
+For \code{FLmses}, unnamed calls are row filters on the performance table, e.g.
+\code{performance(runs, run \%like\% "MP29", statistic == "yellow")}, combined with \code{&}.
+Other named arguments are passed to the method for each run.}
 
 \item{metrics}{Optional metrics object for FLStock/FLStocks input. Can be:
 \itemize{
@@ -108,6 +111,11 @@ Defaults to last year of input if omitted.
 
 \item{control}{Logical. For FLmse input, include HCR control arguments in output?
 Defaults to FALSE.}
+
+\item{period}{For \code{FLmses}, years to average over: a vector for a single period
+or a named list for several. Unnamed periods are labelled by their year range.
+Output has a \code{period} column, \code{year} is the last year of the period, and
+\code{data} is the mean over the period's years. Filters are applied first.}
 }
 \value{
 A \code{data.table} containing computed performance statistics with columns:
@@ -164,6 +172,20 @@ mse <- mp(om, ctrl=control, args=list(iy=2025, fy=2030))
 performance(mse, run="r00", type="test")
 # or select a few of them
 performance(mse, statistics=statistics[c("SBMSY", "FMSY")], run="r00", type="test")
+# Setup an example MSE and run it
+control <- mpCtrl(list(
+  est = mseCtrl(method=perfect.sa),
+  hcr = mseCtrl(method=fixedF.hcr, args=list(ftrg=0.15))))
+mse <- mp(om, ctrl=control, args=list(iy=2025, fy=2030))
+# Combine runs into an FLmses, here the same run under two names
+runs <- FLmses(r00=mse, r01=mse)
+# Filter rows with bare expressions on any performance column
+performance(runs, statistic == "SB", run \%like\% "r0")
+# Average over a period; year holds the last year of the period
+performance(runs, period=2027:2030, statistic == "SB")
+# Several named periods, one row per statistic, period and run
+performance(runs, period=list(short=2026:2027, long=2028:2030),
+  statistic \%like\% "SB")
 }
 \seealso{
 \link{statistics}, \code{\link[=refpts]{refpts()}}, \code{\link[FLCore:metrics]{metrics()}}
