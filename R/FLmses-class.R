@@ -107,14 +107,27 @@ setMethod("c", "FLmses",
     # PARSE args
     args <- list(...)
 
-    # ASSEMBLE performance table from args
-    perf <- rbindlist(c(list(x@performance), lapply(args, slot, 'performance')))
+    # CHECK all args are FLmses
+    if(!all(vapply(args, is, logical(1), "FLmses")))
+      stop("All arguments to c() must be FLmses objects", call.=FALSE)
 
-    # MERGE objects into list
-    res <- c(unclass(x), Reduce('c', args))
+    # ASSEMBLE performance table from args
+    perf <- rbindlist(c(list(x@performance),
+      lapply(args, function(a) a@performance)))
+
+    # MERGE objects into list, keeping names
+    groups <- c(list(x), args)
+    items <- list()
+    nms <- character()
+
+    for(g in groups) {
+      items <- c(items, lapply(seq_along(g), function(j) g[[j]]))
+      nms <- c(nms, if(is.null(names(g))) rep("", length(g)) else names(g))
+    }
+    names(items) <- nms
 
     # ASSEMBLE FLmses object
-    res <- FLmses(res, performance=perf)
+    res <- FLmses(items, performance=perf)
 
     return(res)
 

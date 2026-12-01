@@ -144,82 +144,36 @@ test_that("c(FLmses, FLmses) combines two FLmses objects", {
   expect_equal(length(result), length(flmses) + length(flmses2))
 })
 
-test_that("c(FLmses, FLmse) combines FLmses with individual FLmse", {
-  # Combine FLmses with individual FLmse
-  result <- c(flmses, newrun=flmse)
-  
-  expect_s4_class(result, "FLmses")
-  expect_equal(length(result), length(flmses) + 1)
-  expect_true("newrun" %in% names(result))
-})
+test_that("c(FLmses, FLmses) preserves names of original objects", {
+  x <- FLmses(run1=flmse)
+  y <- FLmses(run2=flmse, run3=flmse)
 
-test_that("c(FLmses, FLo) combines FLmses with FLom object", {
-  # Combine FLmses with FLom
-  result <- c(flmses, om_run=flom)
-  
-  expect_s4_class(result, "FLmses")
-  expect_equal(length(result), length(flmses) + 1)
-  expect_true("om_run" %in% names(result))
-  
-  # Check that the FLom was converted to FLmse
-  expect_s4_class(result[["om_run"]], "FLmse")
-})
+  result <- c(x, y)
 
-test_that("c(FLmses, FLo) preserves performance slots", {
-  # Get performance from original FLmses
-  perf_orig <- performance(flmses)
-  
-  # Combine with FLom
-  result <- c(flmses, om_run=flom)
-  
-  # Get performance from combined object
-  perf_combined <- performance(result)
-  
-  expect_s3_class(perf_combined, "data.table")
-  
-  # Performance should include rows from both original and new element
-  if(nrow(perf_orig) > 0) {
-    expect_gte(nrow(perf_combined), nrow(perf_orig))
-  }
-})
-
-test_that("c() with multiple FLo objects", {
-  # Combine FLmses with multiple FLom objects
-  result <- c(flmses, om1=flom, om2=flom)
-  
-  expect_s4_class(result, "FLmses")
-  expect_equal(length(result), length(flmses) + 2)
-  expect_true(all(c("om1", "om2") %in% names(result)))
-})
-
-test_that("c() with mixed FLmse and FLo objects", {
-  # Combine with both FLmse and FLom
-  result <- c(flmses, mse_run=flmse, om_run=flom)
-  
-  expect_s4_class(result, "FLmses")
-  expect_equal(length(result), length(flmses) + 2)
-  expect_true(all(c("mse_run", "om_run") %in% names(result)))
-  
-  # Both should be FLmse objects in the result
-  expect_s4_class(result[["mse_run"]], "FLmse")
-  expect_s4_class(result[["om_run"]], "FLmse")
-})
-
-test_that("c() preserves names of original objects", {
-  orig_names <- names(flmses)
-  result <- c(flmses, new=flmse)
-  
-  # Original names should be preserved
-  expect_true(all(orig_names %in% names(result)))
+  expect_equal(names(result), c("run1", "run2", "run3"))
 })
 
 test_that("c() handles empty FLmses", {
   empty <- FLmses()
-  result <- c(empty, run1=flmse)
-  
+  result <- c(empty, FLmses(run1=flmse))
+
   expect_s4_class(result, "FLmses")
   expect_equal(length(result), 1)
   expect_equal(names(result), "run1")
 })
+
+test_that("c(FLmses, FLmse) is rejected", {
+  expect_error(c(flmses, newrun=flmse), "must be FLmses")
+})
+
+test_that("c(FLmses, FLo) is rejected", {
+  expect_error(c(flmses, om_run=flom), "must be FLmses")
+})
+
+test_that("c() rejects mixed FLmses and non-FLmses arguments", {
+  expect_error(c(flmses, flmses, flom), "must be FLmses")
+})
+
+# }}}
 
 # }}}
