@@ -34,6 +34,7 @@ Suggests:
   FLa4a,
   doParallel
 Collate:
+  'mse-package.R'
   'generics.R'
   'mseCtrl-class.R'
   'mpCtrl-class.R'
