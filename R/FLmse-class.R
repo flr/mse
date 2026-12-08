@@ -19,7 +19,7 @@
 #'
 #' @section Slots:
 #' \describe{
-#' \item{om}{FLo. The operating model used by the simulation.}
+#' \item{om}{The operating model used by the simulation. Of a class inherting from `FLo`.}
 #' \item{tracking}{FLQuants. Tracking structure used to record decisions and diagnostics.}
 #' \item{control}{mpCtrl. Management procedure control used for the run.}
 #' \item{oem}{FLoem. Observation error model configuration.}
@@ -34,7 +34,7 @@
 #' \dontrun{
 #' # construct minimal FLmse
 #' fm <- methods::new("FLmse")
-#' om(fm) <- methods::new("FLo")
+#' om(fm) <- methods::new("FLom")
 #' }
 
 

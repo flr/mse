@@ -26,8 +26,7 @@
 #' @param ... Further arguments, currently unused.
 #' @param value Object to assign in the slot.
 #' @keywords classes
-setClass("FLo",
-  slots=c(
+setClass("FLo", representation("VIRTUAL",
     name="character",
     fleetBehaviour="mseCtrl",
     projection="mseCtrl"))

@@ -115,7 +115,7 @@ iteration slices for contained objects.
 \section{Slots}{
 
 \describe{
-\item{om}{FLo. The operating model used by the simulation.}
+\item{om}{The operating model used by the simulation. Of a class inherting from \code{FLo}.}
 \item{tracking}{FLQuants. Tracking structure used to record decisions and diagnostics.}
 \item{control}{mpCtrl. Management procedure control used for the run.}
 \item{oem}{FLoem. Observation error model configuration.}
@@ -153,6 +153,6 @@ for sizing, but not for populating any slot.
 \dontrun{
 # construct minimal FLmse
 fm <- methods::new("FLmse")
-om(fm) <- methods::new("FLo")
+om(fm) <- methods::new("FLom")
 }
 }
