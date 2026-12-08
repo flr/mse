@@ -22,6 +22,7 @@
 \alias{summary,mseCtrl-method}
 \alias{exists}
 \alias{exists,mseCtrl-method}
+\alias{iter,mseCtrl-method}
 \title{S4 class \code{mseCtrl}}
 \usage{
 \S4method{initialize}{mseCtrl}(.Object, ..., method, args)
@@ -57,6 +58,8 @@ exists(
 
 \S4method{exists}{mseCtrl}(x)
 
+\S4method{iter}{mseCtrl}(obj, i)
+
 exists(
   x,
   where = -1,
@@ -67,9 +70,19 @@ exists(
 )
 }
 \arguments{
-\item{...}{additional argument list that might never be used}
+\item{.Object, object, x, name, obj}{An \emph{mseCtrl} object.}
 
-\item{object}{object of relevant class (see signature of method)}
+\item{...}{Further arguments, currently unused.}
+
+\item{method}{The \emph{function} to be run in the module call.}
+
+\item{args}{Arguments to be passed to the method, class \emph{list}.}
+
+\item{value}{Object to assign in slot.}
+
+\item{where, envir, frame, mode, inherits}{Arguments passed on to \code{exists()}.}
+
+\item{i}{Iteration number or name.}
 }
 \description{
 The \code{mseCtrl} class stores information about how a specific

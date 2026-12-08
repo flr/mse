@@ -27,7 +27,11 @@ tac.is(
 
 \item{args}{The MSE run arguments.}
 
+\item{output}{Quantity to control, e.g. \code{"catch"} or \code{"landings"}.}
+
 \item{recyrs}{Years to use for geometric mean recruitment if projection. Defaults to all years minus the last two.}
+
+\item{fsqyrs}{Number of years over which the status-quo F is averaged.}
 
 \item{Fdevs}{Deviances on the fbar input to incorporate error and bias when MP is run using the pseudo-estimators 'perfect.sa' or 'shortcut.sa'.}
 
@@ -37,15 +41,9 @@ tac.is(
 
 \item{fmin}{Minimum fbar to apply when catch change limits are use.}
 
-\item{initac}{Initial catch from which to compute catch change limits. Defaults to previous observed catch.}
+\item{reuse}{Logical or character. Should the short term forecast be reused
+from the previous step?
 
-\item{tracking}{The tracking object.}
-}
-\description{
-Performs a short term forecast (STF) for the target fishing mortality to
-obtain the corresponding catch.
-}
-\details{
 A \code{fwdControl} object obtained from the 'hcr' step is applied in the
 management year (\code{ay + mlag}) or years (\verb{seq(ay + mlag, ay + mlag + freq}).
 An assumption is made on the mortality in the assessment year (\code{ay}), which
@@ -59,7 +57,15 @@ are included in the calculation. An specific set of years can be employed,
 by specifying a character vector of year names, or two values can be given
 for the number of years to be inlcuded, counting from the last, and how many
 years to exclude at the end. For example, \code{c(30, 2)} will use the last 30
-years but excluding the last two, usually worst estimated.
+years but excluding the last two, usually worst estimated.}
+
+\item{initac}{Initial catch from which to compute catch change limits. Defaults to previous observed catch.}
+
+\item{tracking}{The tracking object.}
+}
+\description{
+Performs a short term forecast (STF) for the target fishing mortality to
+obtain the corresponding catch.
 }
 \examples{
 data(plesim)

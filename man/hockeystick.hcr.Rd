@@ -49,11 +49,13 @@ applies the minimum allowable value (\code{min}), numeric or FLQuant.}
 
 \item{all}{If \code{TRUE}, upper and lower limits (\code{dupp} and \code{dlow}) are applied unconditionally, otherwise only when metric > trigger, logical.}
 
+\item{initial}{Initial value of 'output' to use when applying 'dlow' and 'dupp' limits, numeric of FLQuant. of 'output' to use when applying 'dlow' and 'dupp' limits, numeric of FLQuant.}
+
 \item{args}{A list containing dimensionality arguments, passed on by mp().}
 
 \item{tracking}{An FLQuant used for tracking indicators, intermediate values, and decisions during MP evaluation.}
 
-\item{initial.}{Initial value of 'output' to use when applying 'dlow' and 'dupp' limits, numeric of FLQuant.}
+\item{...}{Unused.}
 }
 \value{
 A list containing elements 'ctrl', a fwdControl object, and 'tracking'.

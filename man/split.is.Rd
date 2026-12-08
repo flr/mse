@@ -2,13 +2,58 @@
 % Please edit documentation in R/is.R
 \name{split.is}
 \alias{split.is}
-\title{Split a biol target across fleets by setting relative 'quant' proportions}
+\title{Split a target across fisheries}
 \usage{
-split.is(stk, ctrl, split, quant = unique(ctrl$quant)[1], args, tracking)
+split.is(stk, ctrl, split, quant, args, tracking)
+}
+\arguments{
+\item{stk}{An FLStock object containing stock information.}
+
+\item{ctrl}{An FLasher forward control object (\code{fwdControl}) specifying
+the control year, quantity and target value.}
+
+\item{split}{A numeric vector or list specifying the relative
+proportions allocated to each fishery. Values are normalised
+internally to sum to one.}
+
+\item{quant}{Character string specifying the quantity to control.
+Defaults to the first unique quantity in \code{ctrl}.}
+
+\item{args}{A list of additional arguments. Must contain:
+\describe{
+\item{frq}{Frequency information.}
+\item{stock}{Biological information used when \code{quant} is
+\code{"f"} or \code{"fbar"}.}
+}}
+
+\item{tracking}{Tracking information to be returned unchanged.}
+}
+\value{
+A list containing:
+\describe{
+\item{ctrl}{An updated \code{fwdControl} object with the control
+value distributed across fisheries according to \code{split}.}
+\item{tracking}{The original tracking information.}
+}
 }
 \description{
-Split a biol target across fleets by setting relative 'quant' proportions
+Splits the specified fishing control value across multiple fisheries
+according to the proportions provided in \code{split}. The resulting
+controls are combined into a single \code{fwdControl} object.
 }
-\examples{
-data(ple4)
+\details{
+When \code{quant} is \code{"f"} or \code{"fbar"}, the biological information and
+minimum and maximum fishing ages are also added to the control object.
+
+The proportions supplied in \code{split} are normalised by dividing each
+element by their sum. A separate control is generated for each
+fishery, with the original control value multiplied by the
+corresponding proportion.
+
+For fishing mortality controls (\code{quant = "f"} or \code{"fbar"}), the
+stock information and fishing age range are additionally specified
+in the resulting control object.
+}
+\seealso{
+\code{\link[FLasher:fwdControl]{FLasher::fwdControl()}}
 }

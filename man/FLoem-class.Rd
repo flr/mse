@@ -12,6 +12,12 @@
 \alias{observations<--methods}
 \alias{observations<-,FLoem,missing,list-method}
 \alias{observations<-,FLoem,ANY,FLStock-method}
+\alias{observations<-,FLoem,ANY,FLStocks-method}
+\alias{observations<-,FLoem,ANY,FLIndex-method}
+\alias{observations<-,FLoem,ANY,FLIndices-method}
+\alias{observations<-,FLoem,ANY,ANY-method}
+\alias{deviances<-}
+\alias{deviances<--methods}
 \alias{deviances,FLoem-method}
 \alias{deviances<-,FLoem,list-method}
 \alias{show,FLoem-method}
@@ -33,6 +39,16 @@ observations(object, i) <- value
 
 \S4method{observations}{FLoem,ANY,FLStock}(object, i) <- value
 
+\S4method{observations}{FLoem,ANY,FLStocks}(object, i) <- value
+
+\S4method{observations}{FLoem,ANY,FLIndex}(object, i) <- value
+
+\S4method{observations}{FLoem,ANY,FLIndices}(object, i) <- value
+
+\S4method{observations}{FLoem,ANY,ANY}(object, i) <- value
+
+deviances(object, ...) <- value
+
 \S4method{deviances}{FLoem}(object, ...)
 
 \S4method{deviances}{FLoem,list}(object, ...) <- value
@@ -44,11 +60,19 @@ observations(object, i) <- value
 \S4method{combine}{FLoem,FLoem}(x, y, ..., check = FALSE)
 }
 \arguments{
-\item{...}{additional argument list that might never be used}
+\item{...}{Further arguments passed to the constructor.}
 
-\item{object}{object of relevant class (see signature of method)}
+\item{object, obj, x}{An FLoem object.}
+
+\item{i}{Index of the observation to assign to, or its name.}
 
 \item{value}{the new object}
+
+\item{iter}{Iteration number or name, passed to \code{FLCore::iter()}.}
+
+\item{y}{An FLoem object.}
+
+\item{check}{Logical. Should the iterations of \code{x} and \code{y} be checked to match?}
 }
 \description{
 The \code{FLoem} class stores the method, arguments and

@@ -6,6 +6,16 @@
 \usage{
 mpDispatch(ioval, ..., step)
 }
+\arguments{
+\item{ioval}{The observed value passed to the module, as an mseCtrl input.}
+
+\item{...}{Further arguments passed to the module.}
+
+\item{step}{The module step being dispatched, character.}
+}
+\value{
+The output of the dispatched module.
+}
 \description{
 Title
 }

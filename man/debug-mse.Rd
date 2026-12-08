@@ -3,8 +3,10 @@
 %   R/mpCtrl-class.R, R/FLo-class.R
 \name{debug-mse}
 \alias{debug-mse}
+\alias{debug}
 \alias{debug,mseCtrl,missing-method}
 \alias{undebug,mseCtrl,missing-method}
+\alias{debug,mpCtrl,character-method}
 \alias{undebug,mpCtrl,character-method}
 \alias{undebug,mpCtrl,missing-method}
 \alias{debug,FLo,ANY-method}
@@ -16,6 +18,8 @@ debug(fun, text = "", condition = NULL, signature = NULL)
 \S4method{debug}{mseCtrl,missing}(fun)
 
 \S4method{undebug}{mseCtrl,missing}(fun)
+
+\S4method{debug}{mpCtrl,character}(fun, text)
 
 \S4method{undebug}{mpCtrl,character}(fun, signature = NULL)
 
@@ -47,6 +51,10 @@ Modules in the mse control object contain the function to be called in the
 the \emph{debug} method will start a browser session next time it is called.
 Debugging functions requires the parallel flag to be set to FALSE, or that
 no parallel backend is loaded.
+
+Objects of class mpCtrl contain one or more modules (mseCtrl). The module to
+debug is specified as a character argument matching its name, e.g.
+\emph{debug(mpCtrl, "est")}.
 
 Calling \emph{undebug} on an mpCtrl without specifying a module will check for
 the debugging status of each of them, and undebug if TRUE.

@@ -6,30 +6,40 @@
 \alias{mpCtrl}
 \alias{initialize,mpCtrl-method}
 \alias{mpCtrl-methods}
+\alias{est}
+\alias{est-methods}
 \alias{est,mpCtrl-method}
 \alias{est<-}
 \alias{est<--methods}
 \alias{est<-,mpCtrl,function-method}
 \alias{est<-,mpCtrl,mseCtrl-method}
 \alias{est<-,mpCtrl,list-method}
+\alias{phcr}
+\alias{phcr-methods}
 \alias{phcr,mpCtrl-method}
 \alias{phcr<-}
 \alias{phcr<--methods}
 \alias{phcr<-,mpCtrl,function-method}
 \alias{phcr<-,mpCtrl,mseCtrl-method}
 \alias{phcr<-,mpCtrl,list-method}
+\alias{hcr}
+\alias{hcr-methods}
 \alias{hcr,mpCtrl-method}
 \alias{hcr<-}
 \alias{hcr<--methods}
 \alias{hcr<-,mpCtrl,function-method}
 \alias{hcr<-,mpCtrl,mseCtrl-method}
 \alias{hcr<-,mpCtrl,list-method}
+\alias{isys}
+\alias{isys-methods}
 \alias{isys,mpCtrl-method}
 \alias{isys<-}
 \alias{isys<--methods}
 \alias{isys<-,mpCtrl,function-method}
 \alias{isys<-,mpCtrl,mseCtrl-method}
 \alias{isys<-,mpCtrl,list-method}
+\alias{tm}
+\alias{tm-methods}
 \alias{tm,mpCtrl-method}
 \alias{tm<-}
 \alias{tm<--methods}
@@ -39,16 +49,19 @@
 \alias{show,mpCtrl-method}
 \alias{iters,mpCtrl-method}
 \alias{iter,mpCtrl-method}
+\alias{exists,mpCtrl-method}
 \alias{method,mpCtrl-method}
 \alias{args,mpCtrl-method}
 \alias{method<-,mpCtrl,function-method}
 \alias{method<-,mpCtrl-method}
 \alias{args<-,mpCtrl,ANY-method}
 \alias{args<-,mpCtrl-method}
-\alias{debug,mpCtrl,character-method}
+\alias{[,mpCtrl,ANY,missing,missing-method}
 \title{S4 class \code{mpCtrl}}
 \usage{
 \S4method{initialize}{mpCtrl}(.Object, ...)
+
+est(object, ...)
 
 \S4method{est}{mpCtrl}(object)
 
@@ -60,6 +73,8 @@ est(object) <- value
 
 \S4method{est}{mpCtrl,list}(object) <- value
 
+phcr(object, ...)
+
 \S4method{phcr}{mpCtrl}(object)
 
 phcr(object) <- value
@@ -69,6 +84,8 @@ phcr(object) <- value
 \S4method{phcr}{mpCtrl,mseCtrl}(object) <- value
 
 \S4method{phcr}{mpCtrl,list}(object) <- value
+
+hcr(object, ...)
 
 \S4method{hcr}{mpCtrl}(object)
 
@@ -80,6 +97,8 @@ hcr(object) <- value
 
 \S4method{hcr}{mpCtrl,list}(object) <- value
 
+isys(object, ...)
+
 \S4method{isys}{mpCtrl}(object)
 
 isys(object) <- value
@@ -89,6 +108,8 @@ isys(object) <- value
 \S4method{isys}{mpCtrl,mseCtrl}(object) <- value
 
 \S4method{isys}{mpCtrl,list}(object) <- value
+
+tm(object, ...)
 
 \S4method{tm}{mpCtrl}(object)
 
@@ -106,6 +127,8 @@ tm(object) <- value
 
 \S4method{iter}{mpCtrl}(obj, i)
 
+\S4method{exists}{mpCtrl}(x)
+
 \S4method{method}{mpCtrl}(object, element)
 
 \S4method{args}{mpCtrl}(name)
@@ -114,12 +137,20 @@ tm(object) <- value
 
 \S4method{args}{mpCtrl,ANY}(object, element) <- value
 
-\S4method{debug}{mpCtrl,character}(fun, text)
+\S4method{[}{mpCtrl,ANY,missing,missing}(x, i)
 }
 \arguments{
-\item{...}{additional argument list that might never be used}
+\item{.Object, object, obj, x}{An mpCtrl object.}
 
-\item{object}{object of relevant class (see signature of method)}
+\item{...}{Further arguments passed to the constructor.}
+
+\item{value}{Object to assign in the module.}
+
+\item{i}{Iteration number or name.}
+
+\item{element}{Name of the module, e.g. \code{"est"}.}
+
+\item{name}{Name of the module, e.g. \code{"est"}.}
 }
 \description{
 The \code{mpCtrl} class defines which modules will be run my a
@@ -129,15 +160,8 @@ only for those modules required by the defined MP.
 \section{Slots}{
 
 \describe{
-\item{\code{est}}{Specification for the stock status estimator, class \emph{mseCtrl}.}
-
-\item{\code{phcr}}{Specification for the harvest control rule parametrization, class \emph{mseCtrl}.}
-
-\item{\code{hcr}}{Specification for the harvest control rule, class \emph{mseCtrl}.}
-
-\item{\code{isys}}{Specification for the implementation system, class \emph{mseCtrl}.}
-
-\item{\code{tm}}{Specification for technical measures, class \emph{mseCtrl}.}
+\item{\code{.Data}}{A list of mseCtrl objects, one for each module: \code{est}, \code{phcr},
+\code{hcr}, \code{isys} and \code{tm}.}
 }}
 
 \section{Accessors}{

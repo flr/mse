@@ -54,6 +54,8 @@ string is given, it is prepended to the auto-generated names. If
 \code{NULL}, names are constructed automatically from the module name,
 argument name(s), and rounded values.}
 
+\item{progress}{Progress reporting handler, see \code{progressr}.}
+
 \item{parallel}{Logical. Should individual MP runs be parallelised using
 \code{future}/\code{doFuture}? Defaults to \code{TRUE}. Ignored if only
 one worker is available.}

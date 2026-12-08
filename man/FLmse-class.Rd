@@ -23,6 +23,16 @@
 \alias{oem<--methods}
 \alias{args,FLmse-method}
 \alias{args<-,FLmse,list-method}
+\alias{stock,FLmse-method}
+\alias{biols,FLmse-method}
+\alias{refpts,FLmse-method}
+\alias{metrics,FLmse,ANY-method}
+\alias{metrics,FLmse,missing-method}
+\alias{ssb,FLmse-method}
+\alias{catch,FLmse-method}
+\alias{rec,FLmse-method}
+\alias{iter,FLmse-method}
+\alias{dims,FLmse-method}
 \title{S4 class \code{FLmse}}
 \usage{
 FLmse(...)
@@ -52,13 +62,39 @@ oem(object) <- value
 \S4method{args}{FLmse}(name)
 
 \S4method{args}{FLmse,list}(object) <- value
+
+\S4method{stock}{FLmse}(object)
+
+\S4method{biols}{FLmse}(object)
+
+\S4method{refpts}{FLmse}(object)
+
+\S4method{metrics}{FLmse,ANY}(object, metrics)
+
+\S4method{metrics}{FLmse,missing}(object)
+
+\S4method{ssb}{FLmse}(object)
+
+\S4method{catch}{FLmse}(object)
+
+\S4method{rec}{FLmse}(object)
+
+\S4method{iter}{FLmse}(obj, i)
+
+\S4method{dims}{FLmse}(obj)
 }
 \arguments{
-\item{...}{additional argument list that might never be used}
+\item{...}{Further arguments passed to the constructor.}
 
-\item{object}{object of relevant class (see signature of method)}
+\item{object, obj, name}{An FLmse object.}
 
 \item{value}{the new object}
+
+\item{biol}{Name or index of the biological stock, character or numeric.}
+
+\item{i}{Iteration number or name.}
+
+\item{metrics}{Metrics to compute, as passed to \code{performance()}.}
 }
 \description{
 FLmse stores the operating model, tracking object, control (mpCtrl),

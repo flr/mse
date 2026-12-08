@@ -9,7 +9,54 @@
 \alias{stock<-,FLom,FLStock-method}
 \alias{sr,FLom-method}
 \alias{sr<-,FLom,FLSR-method}
+\alias{sr<-,FLom,FLQuant-method}
+\alias{catch,FLom-method}
+\alias{catch.n,FLom-method}
+\alias{catch.wt,FLom-method}
+\alias{landings,FLom-method}
+\alias{discards,FLom-method}
+\alias{discards.n,FLom-method}
+\alias{discards.wt,FLom-method}
+\alias{m,FLom-method}
+\alias{m.spwn,FLom-method}
+\alias{mat,FLom-method}
+\alias{harvest,FLom,ANY-method}
+\alias{stock.n,FLom-method}
+\alias{stock.wt,FLom-method}
+\alias{catch<-,FLom,FLQuant-method}
+\alias{catch.n<-,FLom,FLQuant-method}
+\alias{catch.wt<-,FLom,FLQuant-method}
+\alias{landings<-,FLom,FLQuant-method}
+\alias{discards<-,FLom,FLQuant-method}
+\alias{discards.n<-,FLom,FLQuant-method}
+\alias{discards.wt<-,FLom,FLQuant-method}
+\alias{m<-,FLom,FLQuant-method}
+\alias{m.spwn<-,FLom,FLQuant-method}
+\alias{mat<-,FLom,FLQuant-method}
+\alias{harvest<-,FLom,FLQuant-method}
+\alias{stock.n<-,FLom,FLQuant-method}
+\alias{stock.wt<-,FLom,FLQuant-method}
+\alias{model,FLom-method}
+\alias{model<-,FLom,formula-method}
+\alias{model<-,FLom,list-method}
+\alias{model<-,FLom,function-method}
+\alias{ssb,FLom-method}
+\alias{tsb,FLom-method}
+\alias{hr,FLom-method}
+\alias{rec,FLom-method}
+\alias{dims,FLom-method}
+\alias{dimnames,FLom-method}
+\alias{fwd,FLom,missing,fwdControl-method}
+\alias{fwd,FLom,ANY,missing-method}
+\alias{iter,FLom-method}
 \alias{combine,FLom,FLom-method}
+\alias{metrics,FLom,missing-method}
+\alias{metrics,FLom,NULL-method}
+\alias{metrics,FLom,list-method}
+\alias{dim,FLom-method}
+\alias{deviances,FLom-method}
+\alias{deviances<-,FLom,FLQuant-method}
+\alias{append,FLom,FLom-method}
 \alias{om<-,FLmse,FLo-method}
 \alias{tracking<-,FLmse,data.table-method}
 \alias{control<-,FLmse,mpCtrl-method}
@@ -28,7 +75,101 @@ FLom(...)
 
 \S4method{sr}{FLom,FLSR}(object) <- value
 
+\S4method{sr}{FLom,FLQuant}(object) <- value
+
+\S4method{catch}{FLom}(object)
+
+\S4method{catch.n}{FLom}(object)
+
+\S4method{catch.wt}{FLom}(object)
+
+\S4method{landings}{FLom}(object)
+
+\S4method{discards}{FLom}(object)
+
+\S4method{discards.n}{FLom}(object)
+
+\S4method{discards.wt}{FLom}(object)
+
+\S4method{m}{FLom}(object)
+
+\S4method{m.spwn}{FLom}(object)
+
+\S4method{mat}{FLom}(object)
+
+\S4method{harvest}{FLom,ANY}(object)
+
+\S4method{stock.n}{FLom}(object)
+
+\S4method{stock.wt}{FLom}(object)
+
+\S4method{catch}{FLom,FLQuant}(object) <- value
+
+\S4method{catch.n}{FLom,FLQuant}(object) <- value
+
+\S4method{catch.wt}{FLom,FLQuant}(object) <- value
+
+\S4method{landings}{FLom,FLQuant}(object) <- value
+
+\S4method{discards}{FLom,FLQuant}(object) <- value
+
+\S4method{discards.n}{FLom,FLQuant}(object) <- value
+
+\S4method{discards.wt}{FLom,FLQuant}(object) <- value
+
+\S4method{m}{FLom,FLQuant}(object) <- value
+
+\S4method{m.spwn}{FLom,FLQuant}(object) <- value
+
+\S4method{mat}{FLom,FLQuant}(object) <- value
+
+\S4method{harvest}{FLom,FLQuant}(object) <- value
+
+\S4method{stock.n}{FLom,FLQuant}(object) <- value
+
+\S4method{stock.wt}{FLom,FLQuant}(object) <- value
+
+\S4method{model}{FLom}(object)
+
+\S4method{model}{FLom,formula}(object) <- value
+
+\S4method{model}{FLom,list}(object) <- value
+
+\S4method{model}{FLom,function}(object) <- value
+
+\S4method{ssb}{FLom}(object)
+
+\S4method{tsb}{FLom}(object)
+
+\S4method{hr}{FLom}(object)
+
+\S4method{rec}{FLom}(object)
+
+\S4method{dims}{FLom}(obj)
+
+\S4method{dimnames}{FLom}(x)
+
+\S4method{fwd}{FLom,missing,fwdControl}(object, control, sr = object@sr, deviances = NULL, maxF = 4, ...)
+
+\S4method{fwd}{FLom,ANY,missing}(object, fishery = NULL, sr = object@sr, deviances = NULL, maxF = 4, ...)
+
+\S4method{iter}{FLom}(obj, i)
+
 \S4method{combine}{FLom,FLom}(x, y, ...)
+
+\S4method{metrics}{FLom,missing}(object)
+
+\S4method{metrics}{FLom,NULL}(object, metrics)
+
+\S4method{metrics}{FLom,list}(object, metrics)
+
+\S4method{dim}{FLom}(x)
+
+\S4method{deviances}{FLom}(object)
+
+\S4method{deviances}{FLom,FLQuant}(object) <- value
+
+\S4method{append}{FLom,FLom}(x, values, after = dims(values)$minyear)
 
 \S4method{om}{FLmse,FLo}(object) <- value
 
@@ -39,11 +180,31 @@ FLom(...)
 \S4method{oem}{FLmse,FLoem}(object) <- value
 }
 \arguments{
-\item{...}{additional argument list that might never be used}
+\item{...}{Further arguments passed to the constructor.}
 
-\item{object}{object of relevant class (see signature of method)}
+\item{object, obj, x}{An FLom object.}
 
 \item{value}{Object to assign in slot}
+
+\item{control}{A fwdControl object with the targets and constraints.}
+
+\item{sr}{The stock-recruitment relationship, an FLSR object.}
+
+\item{deviances}{Deviances to apply in the projection.}
+
+\item{maxF}{Maximum fishing mortality allowed in the projection.}
+
+\item{fishery}{Fishery index, numeric or name.}
+
+\item{i}{Iteration number or name.}
+
+\item{y}{An FLom object.}
+
+\item{metrics}{Metrics to compute, as passed to \code{metrics()}.}
+
+\item{values}{An FLom object to append.}
+
+\item{after}{Year after which the values are appended.}
 }
 \description{
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque eleifend

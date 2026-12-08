@@ -7,9 +7,11 @@
 fwd.om(om, ctrl, ...)
 }
 \arguments{
+\item{om}{the OM as an FLo object.}
+
 \item{ctrl}{the fwdControl object with objectives and constraints}
 
-\item{object}{the OM as a FLStock}
+\item{...}{Further arguments passed to \code{fwd()}.}
 }
 \description{
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque eleifend

@@ -28,6 +28,8 @@ tunebisect(
 
 \item{oem}{Observation Error Model, class \linkS4class{FLoem} or missing, the default.}
 
+\item{iem}{An FLiem object for the Implementation Error Model.}
+
 \item{control}{A control object containing the settings and parameters for the Management Procedure, class  \linkS4class{mpCtrl}.}
 
 \item{statistic}{A named list of length 1 defining the statistic used for tuning. The list must include:
@@ -48,6 +50,16 @@ tunebisect(
 \item{tol}{Tolerance for the difference between the computed and target probabilities; defaults to \code{0.01}.}
 
 \item{maxit}{Maximum number of iterations, defaults to 12.}
+
+\item{years}{Years over which the statistic is computed, character.}
+
+\item{parallel}{Logical. Should the runs be parallelised?}
+
+\item{verbose}{Logical. Should progress be printed?}
+
+\item{window}{Logical. Should the output be trimmed to start in year \code{iy}?}
+
+\item{...}{Further arguments passed to \code{mp()}.}
 }
 \description{
 The \code{tunebisect} function is designed to tune a single parameter of a single
@@ -56,7 +68,7 @@ It uses a bisection algorithm to iteratively adjust the parameter value unitl it
 achieves specified probability value for a given management objective overn a
 selected time frame. For example, it can try to find a value for the \code{target}
 argument of a \code{hocketstick.hcr} that obtains a 60\% mean probability of SSB being above
-SSB\link{MSY} over the 2032 to 2042 period.
+SSB[MSY] over the 2032 to 2042 period.
 }
 \details{
 Two initial MP runs are carried out employing the argument values provided in \code{tune}.

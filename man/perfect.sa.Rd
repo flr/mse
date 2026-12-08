@@ -14,6 +14,8 @@ perfect.sa(stk, idx, args, tracking, ...)
 \item{args}{MSE arguments, class \emph{list}.}
 
 \item{tracking}{Structure for tracking modules outputs.}
+
+\item{...}{Unused.}
 }
 \value{
 A \emph{list} with elements \emph{stk} and \emph{tracking}.
