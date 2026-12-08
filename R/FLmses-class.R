@@ -8,6 +8,27 @@
 
 
 # FLmses CLASS {{{
+#' A class for the results of multiple MSE runs
+#'
+#' Holds a list of FLmse objects, one per run, together with the performance
+#' metrics of each run.
+#'
+#' @name FLmses
+#' @rdname FLmses-class
+#' @docType class
+#' @param statistics Statistics to compute, as passed to `performance()`.
+#' @param years Years to compute over, as passed to `performance()`.
+#' @param metrics Metrics to compute, as passed to `performance()`.
+#' @param type Character string, the type of run, as passed to `performance()`.
+#' @param object,x An FLmses object. For the constructor, an FLmse or FLo object, or a list of them.
+#' @param i Index of the run to extract, numeric or name.
+#' @param drop Logical, passed to `[`. Defaults to `FALSE`.
+#' @param name Name of the run.
+#' @param value An FLmse object to assign.
+#' @aliases FLmses-class
+#'
+#' @slot performance Performance metrics of each run, `data.table`.
+#' @keywords classes
 setClass("FLmses",
   representation("FLlst", performance="data.table"))
 
@@ -15,9 +36,21 @@ setClass("FLmses",
 
 # FLmses() {{{
 
+#' Create an FLmses object
+#'
+#' Constructor for FLmses objects, from FLmse objects or a list of them, with
+#' an optional table of performance metrics.
+#'
+#' @param performance A data.frame with the performance metrics of each run.
+#' @param ... Further FLmse objects, when `object` is missing.
+#'
+#' @return An FLmses object.
+#' @rdname FLmses-class
+#' @aliases FLmses
 setGeneric("FLmses", function(object, performance, ...)
   standardGeneric("FLmses"))
 
+#' @rdname FLmses-class
 setMethod("FLmses", signature(object="missing", performance="missing"),
   function(...) {
     args <- list(...)
@@ -25,6 +58,7 @@ setMethod("FLmses", signature(object="missing", performance="missing"),
   }
 )
 
+#' @rdname FLmses-class
 setMethod("FLmses", signature(object="FLmse", performance="ANY"),
   function(object, performance, ...) {
 
@@ -35,6 +69,7 @@ setMethod("FLmses", signature(object="FLmse", performance="ANY"),
   }
 )
 
+#' @rdname FLmses-class
 setMethod("FLmses", signature(object="FLo", performance="ANY"),
   function(object, performance, ...) {
 
@@ -47,6 +82,7 @@ setMethod("FLmses", signature(object="FLo", performance="ANY"),
   }
 )
 
+#' @rdname FLmses-class
 setMethod("FLmses", signature(object="list", performance="data.frame"),
   function(object, performance) {
 
@@ -57,6 +93,7 @@ setMethod("FLmses", signature(object="list", performance="data.frame"),
   }
 )
 
+#' @rdname FLmses-class
 setMethod("FLmses", signature(object="list", performance="missing"),
  function(object, statistics="missing", years="missing", metrics="missing",
           type="NA", ...) {
@@ -101,6 +138,7 @@ setMethod("FLmses", signature(object="list", performance="missing"),
 
 # c(FLmses) {{{
 
+#' @rdname FLmses-class
 setMethod("c", "FLmses",
   function(x, ...) {
 
@@ -135,6 +173,7 @@ setMethod("c", "FLmses",
 # }}}
 
 # $<- {{{
+#' @rdname FLmses-class
 setReplaceMethod("$", signature(x="FLmses", value="FLmse"),
 	function(x, name, value) {
     
@@ -147,6 +186,7 @@ setReplaceMethod("$", signature(x="FLmses", value="FLmse"),
 
 # [, [[ {{{
 
+#' @rdname FLmses-class
 setMethod("[", signature(x="FLmses", i="ANY", j="missing", drop="ANY"),
   function(x, i, drop=FALSE) {
 
@@ -171,6 +211,7 @@ setMethod("[", signature(x="FLmses", i="ANY", j="missing", drop="ANY"),
 # }}}
 
 # tracking {{{
+#' @rdname FLmses-class
 setMethod("tracking", signature(object="FLmses"),
   function(object, ...) {
     
@@ -181,4 +222,21 @@ setMethod("tracking", signature(object="FLmses"),
     return(track)
   }
 )
+# }}}
+
+# compare {{{
+
+setMethod("compare", signature(result = "FLmses", target = "FLmses"),
+  function(result, target) {
+ 
+  res <- Map(function(result, target) {
+    slot(result, "tracking") <- slot(result, "tracking")[!metric %in% c("pid", "time")]
+    slot(target, "tracking") <- slot(target, "tracking")[!metric %in% c("pid", "time")]
+    all.equal(result, target)
+    }, result=result, target=target)
+
+  all(unlist(res))
+})
+
+
 # }}}

@@ -187,7 +187,7 @@ globalVariables(c(".", "data", "mp", "om", "run", "statistic", "age", "unit",
 #' Each statistic is defined as a named list containing:
 #' - A formula (unnamed element) using metric and reference point names, 
 #'   e.g., `~yearMeans(SB/SB0)`
-#' - name: Short name for tables/plots, e.g., "SB/SB[0]"
+#' - name: Short name for tables/plots, e.g., `"SB/SB[0]"`
 #' - desc: Longer description, e.g., "Mean spawner biomass relative to unfished"
 #'
 #' Statistics formulas can reference:
@@ -224,8 +224,8 @@ globalVariables(c(".", "data", "mp", "om", "run", "statistic", "age", "unit",
 #' @param ... Additional arguments passed through (e.g., custom metrics, tracking data).
 #'   For `FLmses`, unnamed calls are row filters on the performance table, e.g.
 #'   `performance(runs, run %like% "MP29", statistic == "yellow")`, combined with `&`.
-#'   Other named arguments are passed to the method for each run.
-#' @param period For `FLmses`, years to average over: a vector for a single period
+#'   Other named arguments are passed to the method for each run. For `FLmses`,
+#'   `period` gives the years to average over: a vector for a single period
 #'   or a named list for several. Unnamed periods are labelled by their year range.
 #'   Output has a `period` column, `year` is the last year of the period, and
 #'   `data` is the mean over the period's years. Filters are applied first.
@@ -240,7 +240,7 @@ globalVariables(c(".", "data", "mp", "om", "run", "statistic", "age", "unit",
 #'   - om, type, run, mp: Identifiers for the analysis
 #'
 #' @seealso
-#' [statistics], [refpts()], [metrics()]
+#' [statistics], `refpts()`, [metrics()]
 #'
 #' @author Iago Mosqueira (WMR)
 #'
@@ -582,6 +582,7 @@ setMethod("performance", signature(x="FLmse"),
   }
 )
 
+#' @rdname performance
 setReplaceMethod('performance', signature(x='FLmse', value="data.frame"),
   function(x, value){
     attr(x, "performance") <- .standardizeDT(data.table(value))
@@ -612,122 +613,208 @@ setReplaceMethod('performance', signature(x='FLmse', value="data.frame"),
 setMethod("performance", signature(x="FLmses"),
   function(x, ...) {
 
-    # CAPTURE unnamed calls as row filters, evaluate named args
+    # SHARED arguments, always reused whole
+    shared <- c("statistics", "years", "period")
+
+    # LABELS, taken by element if of length(x), else reused
+    labels <- c("type", "run", "mp")
+
+    # RESERVED, set by the method, cannot be spread
+    reserved <- c(shared, labels, "x", "om")
+
     env <- parent.frame()
     dots <- as.list(substitute(list(...)))[-1]
+
     dnames <- names(dots)
     if (is.null(dnames))
       dnames <- rep("", length(dots))
+
     is_filter <- dnames == "" & vapply(dots, is.call, logical(1))
     filters <- dots[is_filter]
-    args <- lapply(dots[!is_filter], eval, envir=env)
-    runs <- if ("runs" %in% names(args)) args$runs else names(x)
-    type <- args$type
-    period <- args$period
-    args[c("runs", "type", "period")] <- NULL
 
-    # EMPTY object
+    args <- lapply(dots[!is_filter], eval, envir=env)
+
+    run <- args[["run"]]
+    type <- args[["type"]]
+    mp <- args[["mp"]]
+    period <- args[["period"]]
+    args[c("run", "type", "mp", "period")] <- NULL
+
     if (length(x) == 0)
       return(data.table())
 
-    # EXTRACT slot if filled
-    if (!"statistics" %in% names(args) & nrow(slot(x, "performance")) > 0) {
-      res <- slot(x, "performance")
+    n <- length(x)
 
-    # COMPUTE performance
+    # REJECT other FLmses, any name: merge them with c() first
+    if (any(vapply(args, is, logical(1), "FLmses")))
+      stop("FLmses in '...' are not merged here, use c(x, y) first")
+
+    # IDENTIFY per-run arguments: everything not reserved
+    perrun <- names(args)[!names(args) %in% reserved]
+
+    # EXTRACT stored slot only if nothing asks for a recompute
+    if (length(args) == 0 && is.null(run) && is.null(type) &&
+      is.null(mp) && nrow(slot(x, "performance")) > 0) {
+
+      res <- copy(slot(x, "performance"))
+
+    # COMPUTE
     } else {
 
-      # TAKE default statistics
       if (!"statistics" %in% names(args))
         args$statistics <- .validStatistics(om(x[[1]]))
-      # USE all years
+
       if (!"years" %in% names(args))
         args$years <- dimnames(om(x[[1]]))$year[-1]
 
-      # MERGE if args contains other FLmses
-      if (all(unlist(lapply(args, is, "FLmses")))) {
-        res <- rbindlist(c(list(performance(x)), lapply(args, performance)))
-    
-    # APPLY type, run columns
-    } else {
-      # run
-      if (length(runs) == 1)
-        runs <- paste(runs, names(x), sep="-")
-        res <- rbindlist(Map(function(i, j) {
-          call <- c(list(x=i, run=j, om=name(om(i))), args)
-          do.call(performance, call)
-        }, i=x, j=runs), fill=TRUE)
+      # RUN, TYPE, MP: length one is reused, length n is by element.
+      # The final mp must be unique per FLmse, see .setRun
+      type <- .expandVec(type, n, "type")
+      mp <- .expandVec(mp, n, "mp")
+      run <- .setRun(.expandVec(run, n, "run"),
+        vapply(x, function(i) name(om(i)), character(1)),
+        type, mp, n)
 
-      # type
-      if (!is.null(type)) {
-        if (is(type, "data.table")) {
-          col <- colnames(type)[colnames(type) != "type"][1]
-          res[type, type := i.type, on=col]
-        } else if (is(type, "character")) {
-          res[, type := ..type]
-        }
+      spread <- .spreadArgs(args[perrun], names(x))
+      fixed <- args[!names(args) %in% perrun]
+
+      # COMPUTE one table per run, adding type and mp inside the loop so
+      # they are taken by element and never matched back through run names
+      res <- rbindlist(Map(function(i, j, e, ty, m) {
+        d <- do.call(performance,
+          c(list(x=i, run=j, om=name(om(i))), fixed, e))
+        if (!is.null(ty))
+          set(d, j="type", value=ty)
+        if (!is.null(m))
+          set(d, j="mp", value=m)
+        d
+      }, x, run, spread,
+        if (is.null(type)) vector("list", n) else as.list(type),
+        if (is.null(mp)) vector("list", n) else as.list(mp)),
+        fill=TRUE)
+
+      # SET mp when not given: rebuilt from om, type and run, replacing any mp
+      # the single-FLmse method returned, since that was built without type
+      if (is.null(mp) && all(c("om", "type", "run") %in% colnames(res)))
         res[, mp := paste(om, type, run, sep="_")]
-      }
-      # SET mp
-      if (!"mp" %in% colnames(res) & all(c("type", "run") %in% colnames(res)))
-        res[, mp := paste(om, type, run, sep="_")]
-      } 
     }
-
-    # NO filter, NO period
-    if (length(filters) == 0 && is.null(period))
-      return(res[])
 
     # FILTER rows
     keep <- NULL
     if (length(filters) > 0) {
       enclos <- new.env(parent=env)
       enclos[["%like%"]] <- data.table::`%like%`
-      keep <- Reduce(`&`, lapply(filters, eval, envir=res, enclos=enclos)) %in% TRUE
+      keep <- Reduce(`&`,
+        lapply(filters, eval, envir=res, enclos=enclos)) %in% TRUE
     }
 
-    # RETURN filtered rows
-    if (is.null(period))
+    if (is.null(period)) {
+      if (is.null(keep))
+        return(res[])
       return(res[keep])
+    }
 
     if (!is.list(period))
       period <- list(period)
-      nms <- names(period)
 
+    nms <- names(period)
     if (is.null(nms))
       nms <- rep("", length(period))
-      unnamed <- nms == ""
-      nms[unnamed] <- vapply(period[unnamed], function(y)
-        paste(range(y), collapse="-"), character(1))
 
-    # SET by vector
+    unnamed <- nms == ""
+    nms[unnamed] <- vapply(period[unnamed], function(y)
+      paste(range(y), collapse="-"), character(1))
+
     by <- setdiff(names(res), c("year", "data"))
-    
-    # MERGE tables
-    out <- rbindlist(lapply(seq_along(period), function(i) {
 
+    out <- rbindlist(lapply(seq_along(period), function(i) {
       sel <- res$year %in% period[[i]]
-      
       if (!is.null(keep))
         sel <- sel & keep
-      
       d <- res[sel, list(data=mean(data, na.rm=TRUE)), by=by]
       last <- max(period[[i]])
       d[, `:=`(period=nms[i], year=last)]
     }))
 
-    # SET standard column order
     .standardizeDT(out)
     return(out[])
 })
 
 # performance<-(FLmse, data.table)
 
+#' @rdname performance
 setReplaceMethod('performance', signature(x='FLmses', value="data.frame"),
   function(x, value){
     slot(x, 'performance') <- .standardizeDT(data.table(value))
     return(x)
 })
+
+.spreadArgs <- function(args, ids) {
+
+  n <- length(ids)
+
+  lapply(seq_len(n), function(k) {
+    lapply(args, function(v) {
+
+      # not a plain list: reuse whole. This includes any S4 object such as
+      # FLQuant, FLPar or FLQuants (one element per stock, e.g. dSB0 of an
+      # FLombf with two biols), a data.frame, or an atomic vector
+      if (!is.list(v) || isS4(v) || is.data.frame(v))
+        return(v)
+
+      # length one: reuse the element
+      if (length(v) == 1)
+        return(v[[1]])
+
+      if (length(v) != n)
+        stop("argument of length ", length(v), " must be 1 or ", n)
+
+      # name match if possible, else position
+      vn <- names(v)
+      if (!is.null(vn) && all(ids %in% vn))
+        return(v[[ids[k]]])
+
+      v[[k]]
+    })
+  })
+}
+
+# EXPAND a vector to length n: length one is reused, length n is by element
+.expandVec <- function(v, n, nm) {
+
+  if (is.null(v))
+    return(NULL)
+
+  if (length(v) == 1)
+    return(rep(v, n))
+
+  if (length(v) != n)
+    stop("'", nm, "' must have length 1 or length(x) (", n, ")")
+
+  v
+}
+
+# SET run so that the final mp is unique per FLmse. mp is given, or built
+# from om, type and run, so a single run is fine if om or type vary.
+# run empty (NULL, NA or ""): MP1, MP2, ...
+# run given but mp would repeat: paste0(run, seq_along(run))
+.setRun <- function(run, oms, type, mp, n) {
+
+  if (is.null(run) || anyNA(run) || !all(nzchar(run)))
+    return(paste0("MP", seq_len(n)))
+
+  if (is.null(mp)) {
+    mps <- paste(oms, if (is.null(type)) "" else type, run, sep="_")
+    if (!anyDuplicated(mps))
+      return(as.character(run))
+  } else if (!anyDuplicated(mp)) {
+    return(as.character(run))
+  }
+
+  paste0(run, seq_along(run))
+}
+
+
 
 # }}}
 

@@ -19,6 +19,7 @@
 #' @param idx An observation of chnages in abundance, not used. Class *FLIndices*.
 #' @param args MSE arguments, class *list*.
 #' @param tracking Structure for tracking modules outputs.
+#' @param ... Unused.
 #'
 #' @return A *list* with elements *stk* and *tracking*.
 #'

@@ -8,6 +8,18 @@
 
 # merge (FLQuant, data.table) {{{
 
+#' Merge an FLQuant with a data.table
+#'
+#' Converts an FLQuant into a data.frame, including its cohort and date
+#' columns, and merges it with a data.table.
+#'
+#' @param x An FLQuant object.
+#' @param y A data.table to merge with.
+#' @param by Name of the column(s) to merge on. Defaults to `"iter"`.
+#' @param ... Further arguments, currently unused.
+#'
+#' @return A data.frame with the result of the merge.
+#' @aliases merge,FLQuant,data.table-method
 setMethod("merge", signature(x="FLQuant", y="data.table"),
   function(x, y, by="iter", ...) {
 
@@ -48,6 +60,17 @@ stamp.fun <- function(fun) {
 
 # combinations {{{
 
+#' Generate all combinations of a set of values
+#'
+#' Builds all combinations of the values supplied, as returned by
+#' `expand.grid()`, and returns them as a named list.
+#'
+#' @param ... Named vectors or lists of values to combine.
+#'
+#' @return A named list with one element per input, holding the values of
+#'   that input for every combination.
+#' @examples
+#' combinations(age=1:2, sex=c("F", "M"))
 combinations <- function(...) {
 
   # GET all inputs
@@ -65,6 +88,14 @@ combinations <- function(...) {
 # }}}
 
 # loadlist {{{
+#' Load the objects stored in an RData file as a list
+#'
+#' Loads the objects saved in an `.RData` file into a new environment and
+#' returns them as a named list.
+#'
+#' @param file Path to an `.RData` file.
+#'
+#' @return A named list with the objects stored in `file`.
 loadlist <- function(file) {
   mget(load(file, verbose=FALSE, envir=(.NE <- new.env())), envir=.NE)
 }
@@ -155,6 +186,15 @@ selectMetric <- function(metric="missing", stk, ind, ...) {
 
 # setmethod {{{
 
+#' Set the method of a control object
+#'
+#' Assigns a function to the `method` slot of a control object, by calling
+#' the `method<-` replacement method, and returns the modified object.
+#'
+#' @param x An mseCtrl or mpCtrl object.
+#' @param method The function to assign.
+#'
+#' @return The modified object `x`.
 setmethod <- function(x, method) {
   method(x) <- method
   return(x)

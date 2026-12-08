@@ -14,6 +14,11 @@
 #' Performs a short term forecast (STF) for the target fishing mortality to
 #' obtain the corresponding catch.
 #'
+#' @param output Quantity to control, e.g. `"catch"` or `"landings"`.
+#' @param fsqyrs Number of years over which the status-quo F is averaged.
+#' @param reuse Logical or character. Should the short term forecast be reused
+#'   from the previous step?
+#'
 #' A `fwdControl` object obtained from the 'hcr' step is applied in the
 #' management year (`ay + mlag`) or years (`seq(ay + mlag, ay + mlag + freq`).
 #' An assumption is made on the mortality in the assessment year (`ay`), which
@@ -251,6 +256,21 @@ indicator.is <- function(stk, ctrl, args, tracking, system=c("output", "input"),
 
 # seasonal.is {{{
 
+#' Split a target across seasons
+#'
+#' Distributes the target value of each control row evenly, or by `ratio`,
+#' across the seasons of the year.
+#'
+#' @param stk An FLStock object.
+#' @param ctrl An FLasher `fwdControl` object with the targets.
+#' @param args A list with `ns`, the number of seasons.
+#' @param ratio Proportion of the target assigned to each season. Defaults to
+#'   equal proportions.
+#' @param tracking Tracking information, returned unchanged.
+#' @param ... Unused.
+#'
+#' @return A list with `ctrl`, a `fwdControl` object with one row per season,
+#'   and `tracking`.
 seasonal.is <- function(stk, ctrl, args, ratio=rep(1 / args$ns, args$ns),
   tracking, ...) {
 
@@ -274,6 +294,22 @@ seasonal.is <- function(stk, ctrl, args, ratio=rep(1 / args$ns, args$ns),
 
 # sp.is {{{
 
+#' Set a target from a stock metric and a reference F
+#'
+#' Scales the target value of the control by a stock metric in the data year
+#' and by a target F, to set the target for the management year.
+#'
+#' @param stk An FLStock object.
+#' @param ctrl An FLasher `fwdControl` object with the targets.
+#' @param Ftarget Target F, defaults to `refpts(stk)$Ftarget`.
+#' @param metric Name of a function applied to `stk` to obtain the stock
+#'   metric in the data year. Defaults to `"stock"`.
+#' @param output Quantity to control in the output `fwdControl`, e.g.
+#'   `"catch"` or `"f"`. Defaults to `"catch"`.
+#' @param args A list with `dy`, the data year.
+#' @param tracking Tracking information, returned unchanged.
+#'
+#' @return A list with `ctrl`, the updated control, and `tracking`.
 sp.is <- function(stk, ctrl, Ftarget=refpts(stk)$Ftarget,
   metric="stock", output="catch", args, tracking) {
   
@@ -291,10 +327,51 @@ sp.is <- function(stk, ctrl, Ftarget=refpts(stk)$Ftarget,
 
 # split.is {{{
 
-#' Split a biol target across fleets by setting relative 'quant' proportions
+#' Split a target across fisheries
 #'
-#' @examples
-#' data(ple4)
+#' Splits the specified fishing control value across multiple fisheries
+#' according to the proportions provided in `split`. The resulting
+#' controls are combined into a single `fwdControl` object.
+#'
+#' When `quant` is `"f"` or `"fbar"`, the biological information and
+#' minimum and maximum fishing ages are also added to the control object.
+#'
+#' @param stk An FLStock object containing stock information.
+#' @param ctrl An FLasher forward control object (`fwdControl`) specifying
+#'   the control year, quantity and target value.
+#' @param split A numeric vector or list specifying the relative
+#'   proportions allocated to each fishery. Values are normalised
+#'   internally to sum to one.
+#' @param quant Character string specifying the quantity to control.
+#'   Defaults to the first unique quantity in `ctrl`.
+#' @param args A list of additional arguments. Must contain:
+#'   \describe{
+#'     \item{frq}{Frequency information.}
+#'     \item{stock}{Biological information used when `quant` is
+#'     `"f"` or `"fbar"`.}
+#'   }
+#' @param tracking Tracking information to be returned unchanged.
+#'
+#' @usage split.is(stk, ctrl, split, quant, args, tracking)
+#'
+#' @return A list containing:
+#'   \describe{
+#'     \item{ctrl}{An updated `fwdControl` object with the control
+#'     value distributed across fisheries according to `split`.}
+#'     \item{tracking}{The original tracking information.}
+#'   }
+#'
+#' @details
+#' The proportions supplied in `split` are normalised by dividing each
+#' element by their sum. A separate control is generated for each
+#' fishery, with the original control value multiplied by the
+#' corresponding proportion.
+#'
+#' For fishing mortality controls (`quant = "f"` or `"fbar"`), the
+#' stock information and fishing age range are additionally specified
+#' in the resulting control object.
+#'
+#' @seealso [FLasher::fwdControl()]
 
 split.is <- function(stk, ctrl, split, quant=unique(ctrl$quant)[1],
   args, tracking) {

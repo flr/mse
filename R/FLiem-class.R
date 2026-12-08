@@ -4,18 +4,18 @@
 #'
 #' @slot method The method to berun, class `function`.
 #' @slot args  Arguments to be used when `method` is called, class list.
-#' @template Accessors
+#' @param .Object,obj An FLiem object.
+#' @param i Iteration number or name, passed to `FLCore::iter()`.
 #' @template Constructors
 #' @docType class
 #' @name FLiem-class
 #' @rdname FLiem-class
 #' @aliases FLiem-class
-#' @examples
 
 FLiem <- setClass("FLiem", contains = "mseCtrl")
 
 #' @rdname FLiem-class
-#' @template bothargs
+#' @param ... Further arguments passed to the initialize method.
 #' @aliases FLiem FLiem-methods
 setMethod("initialize", "FLiem",
     function(.Object, ...) {
@@ -34,6 +34,7 @@ setMethod("iter", signature(obj = "FLiem"),
 	do.call(class(obj), list(obj))
 })
 
+#' @rdname FLiem-class
 setMethod("iter", signature(obj = "NULL"),
   function(obj, i) {
     return(NULL)

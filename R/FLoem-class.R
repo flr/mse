@@ -21,12 +21,16 @@
 #' @slot args Arguments to be passed to the method, of class *list*.
 #' @slot observations Past observations, class *list*.
 #' @slot deviances Observation deviances, class *list*.
+#' @param object,obj,x An FLoem object.
+#' @param iter Iteration number or name, passed to `FLCore::iter()`.
+#' @param y An FLoem object.
+#' @param check Logical. Should the iterations of `x` and `y` be checked to match?
+#' @param i Index of the observation to assign to, or its name.
 #' @template Accessors
 #' @template Constructors
 #' @docType class
 #' @name FLoem-class
 #' @rdname FLoem-class
-#' @examples
 # TODO ADD example
 
 FLoem <- setClass("FLoem", 
@@ -44,7 +48,7 @@ FLoem <- setClass("FLoem",
 )
 
 #' @rdname FLoem-class
-#' @template bothargs
+#' @param ... Further arguments passed to the constructor.
 #' @aliases FLoem FLoem-methods
 setGeneric("FLoem")
 
@@ -122,18 +126,21 @@ setReplaceMethod("observations", signature(object="FLoem", i="ANY", value="FLSto
 	object
 })
 
+#' @rdname FLoem-class
 setReplaceMethod("observations", signature(object="FLoem", i="ANY", value="FLStocks"),
   function(object, i, value){
 	object@observations$stk <- value
 	object
 })
 
+#' @rdname FLoem-class
 setReplaceMethod("observations", signature(object="FLoem", i="ANY", value="FLIndex"),
   function(object, i, value){
 	object@observations$idx <- FLIndices(value)
 	object
 })
 
+#' @rdname FLoem-class
 setReplaceMethod("observations", signature(object="FLoem", i="ANY", value="FLIndices"),
   function(object, i, value){
 	object@observations$idx <- value
@@ -141,6 +148,7 @@ setReplaceMethod("observations", signature(object="FLoem", i="ANY", value="FLInd
 })
 
 
+#' @rdname FLoem-class
 setReplaceMethod("observations", signature(object="FLoem", i="ANY", value="ANY"),
   function(object, i, value){
 	object@observations[[i]] <- value
@@ -150,6 +158,7 @@ setReplaceMethod("observations", signature(object="FLoem", i="ANY", value="ANY")
 #' @aliases deviances deviances-methods
 setGeneric("deviances", function(object, ...) standardGeneric("deviances"))
 #' @param value the new object
+#' @rdname FLoem-class
 #' @aliases deviances<- deviances<--methods
 
 setGeneric("deviances<-", function(object, ..., value)

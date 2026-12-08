@@ -19,6 +19,12 @@
 #' dispatch" section in the *mse* Technical Manual.
 #'
 #' @slot method The function to be run in the module call, class *function*.
+#' @param method The *function* to be run in the module call.
+#' @param args Arguments to be passed to the method, class *list*.
+#' @param .Object,object,x,name,obj An *mseCtrl* object.
+#' @param i Iteration number or name.
+#' @param where,envir,frame,mode,inherits Arguments passed on to `exists()`.
+#' @param value Object to assign in slot.
 #' @slot args Arguments to be passed to the method, of class *list*.
 #' @template Accessors
 #' @template Constructors
@@ -36,7 +42,7 @@ mseCtrl <- setClass("mseCtrl",
     args   = "list"))
 
 #' @rdname mseCtrl-class
-#' @template bothargs
+#' @param ... Further arguments, currently unused.
 #' @aliases mseCtrl mseCtrl-methods
 setMethod("initialize", "mseCtrl",
     function(.Object,
@@ -157,6 +163,7 @@ setMethod("undebug", signature(fun="mseCtrl", signature="missing"),
 # }}}
 
 # iter (mseCtrl) {{{
+#' @rdname mseCtrl-class
 setMethod("iter", signature(obj = "mseCtrl"),
   function(obj, i) {
   

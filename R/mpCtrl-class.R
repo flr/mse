@@ -16,11 +16,13 @@
 #' call to the `mp` function. It contains a series of objects of class *mseCtrl*
 #' only for those modules required by the defined MP.
 #'
-#' @slot est Specification for the stock status estimator, class *mseCtrl*.
-#' @slot phcr Specification for the harvest control rule parametrization, class *mseCtrl*.
-#' @slot hcr Specification for the harvest control rule, class *mseCtrl*.
-#' @slot isys Specification for the implementation system, class *mseCtrl*.
-#' @slot tm Specification for technical measures, class *mseCtrl*.
+#' @param .Object,object,obj,x An mpCtrl object.
+#' @param i Iteration number or name.
+#' @param element Name of the module, e.g. `"est"`.
+#' @param name Name of the module, e.g. `"est"`.
+#' @param value Object to assign in the module.
+#' @slot .Data A list of mseCtrl objects, one for each module: `est`, `phcr`,
+#'   `hcr`, `isys` and `tm`.
 #' @template Accessors
 #' @template Constructors
 #' @docType class
@@ -41,7 +43,7 @@ mpCtrl <- setClass("mpCtrl", contains="list",
   })
 
 #' @rdname mpCtrl-class
-#' @template bothargs
+#' @param ... Further arguments passed to the constructor.
 #' @aliases mpCtrl mpCtrl-methods
 
 setMethod("initialize", "mpCtrl",
@@ -65,6 +67,7 @@ setMethod("initialize", "mpCtrl",
 
 # - est {{{
 
+#' @rdname mpCtrl-class
 #' @aliases est est-methods
 setGeneric("est", function(object, ...) standardGeneric("est"))
 
@@ -96,6 +99,7 @@ setReplaceMethod("est", signature("mpCtrl", "list"), function(object, value){
 
 # - phcr {{{
 
+#' @rdname mpCtrl-class
 #' @aliases phcr phcr-methods
 setGeneric("phcr", function(object, ...) standardGeneric("phcr"))
 
@@ -127,6 +131,7 @@ setReplaceMethod("phcr", signature("mpCtrl", "list"), function(object, value){
 
 # - hcr {{{
 
+#' @rdname mpCtrl-class
 #' @aliases hcr hcr-methods
 setGeneric("hcr", function(object, ...) standardGeneric("hcr"))
 
@@ -158,6 +163,7 @@ setReplaceMethod("hcr", signature("mpCtrl", "list"), function(object, value){
 
 # - isys {{{
 
+#' @rdname mpCtrl-class
 #' @aliases isys isys-methods
 setGeneric("isys", function(object, ...) standardGeneric("isys"))
 
@@ -189,6 +195,7 @@ setReplaceMethod("isys", signature("mpCtrl", "list"), function(object, value){
 
 # - tm {{{
 
+#' @rdname mpCtrl-class
 #' @aliases tm tm-methods
 setGeneric("tm", function(object, ...) standardGeneric("tm"))
 
@@ -297,6 +304,7 @@ setMethod("iter", signature(obj = "mpCtrl"), function(obj, i){
 
 #' @rdname mseCtrl-class
 setGeneric("exists", useAsDefault = base::exists)
+#' @rdname mpCtrl-class
 setMethod("exists", "mpCtrl", function(x) length(x) != 0)
 # }}}
 
@@ -333,8 +341,6 @@ setReplaceMethod("args", signature(object="mpCtrl", value="ANY"),
   })
 
 # DEBUG base::args does not have ...
-#' @rdname mpCtrl-class
-#' @aliases method,mpCtrl-method
 #setMethod("args", signature("mpCtrl"),
 #  function(name, element) {
 #    return(name[[element]]@args)
@@ -344,7 +350,7 @@ setReplaceMethod("args", signature(object="mpCtrl", value="ANY"),
 # debug & undebug  {{{
 
 #' @rdname debug-mse
-#' Objects of calss mpCtrl contain one or more modules (mseCtrl). The module to
+#' @details Objects of class mpCtrl contain one or more modules (mseCtrl). The module to
 #' debug is specified as a character argument matching its name, e.g.
 #' *debug(mpCtrl, "est")*.
 
@@ -383,9 +389,9 @@ setMethod("undebug", signature(fun="mpCtrl", signature="missing"),
 #'
 #' DEFINITION
 #'
-#' @param control
-#' @param ...
-#' @value
+#' @param control An mpCtrl object with the MP modules to modify.
+#' @param ... Named arguments, one per module, with the arguments to set.
+#' @return The modified mpCtrl object.
 #' @examples
 #' # Example dataset
 #' data(plesim)
@@ -422,6 +428,7 @@ setcontrol <- function(control, ...) {
 
 # [, [[<- {{{
 
+#' @rdname mpCtrl-class
 setMethod("[", signature(x="mpCtrl", i="ANY", j="missing", drop="missing"),
   function(x, i) {
     return(mpCtrl(callNextMethod()))

@@ -45,6 +45,11 @@
 #' @param scenario Name of the scenario tested in this run, *character*.
 #' @param tracking Extra elements (rows) to add to the standard tracking *FLQuant* in its first dimensions, *character*. Elements can also be added by individual control modules.
 #' @param verbose Should output be verbose (year being executed) or not, *logical*.
+#' @param control An *mpCtrl* object, alias of `ctrl`.
+#' @param progress Progress reporting handler, see `progressr`.
+#' @param parallel Logical. Should the iterations be run in parallel?
+#' @param window Logical. Should the output be trimmed to start in year `iy`?
+#' @param .DEBUG Logical. Enables debugging output for development.
 #'
 #' @return An object of class *FLmse*, trimmed to start in year `iy` unless `window` is set to`FALSE`. 
 #'
@@ -369,6 +374,7 @@ mp <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
 
 # goFish(FLom) {{{
 
+#' @rdname goFish
 setMethod("goFish", signature(om="FLom"),
   function(om, fb, projection, oem, iem, tracking, ctrl, args,
     verbose, p, .DEBUG) {
@@ -705,6 +711,7 @@ setMethod("goFish", signature(om="FLom"),
 
 # goFish(FLombf) {{{
 
+#' @rdname goFish
 setMethod("goFish", signature(om="FLombf"),
   function(om, fb, projection, oem, iem, tracking, ctrl, args,
     verbose, p, .DEBUG) {
@@ -1239,6 +1246,7 @@ setMethod("goFish", signature(om="FLombf"),
 #'   string is given, it is prepended to the auto-generated names. If
 #'   \code{NULL}, names are constructed automatically from the module name,
 #'   argument name(s), and rounded values.
+#' @param progress Progress reporting handler, see `progressr`.
 #' @param parallel Logical. Should individual MP runs be parallelised using
 #'   \code{future}/\code{doFuture}? Defaults to \code{TRUE}. Ignored if only
 #'   one worker is available.

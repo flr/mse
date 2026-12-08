@@ -24,7 +24,7 @@
 #'   \item{red}{P(Red): Probability of being in Kobe red quadrant}
 #'   \item{PSBMSY}{P(SB>=SB\[MSY]): Probability of SB greater or equal to SBMSY}
 #'   \item{PSBlim}{P(SB>SB\[limit]): Probability that spawner biomass is above SBlim}
-#'   \item{PSB20B0}{P(SB > 0.20 %*% SB\[0]): Probability that spawner biomass is above 20% SB[0]}
+#'   \item{PSB20B0}{P(SB > 0.20 %*% SB\[0]): Probability that spawner biomass is above 20% SB\[0]}
 #'   \item{risk1}{mean(P(SB<B\[limit])): ICES Risk 1, mean probability that spawner biomass is below Blim}
 #'   \item{risk2}{once(P(SB<B\[limit])): ICES Risk 2, probability that spawner biomass is above Blim once}
 #'   \item{risk3}{max(P(SB>B\[limit])): ICES Risk 3, max probability that spawner biomass is above Blim}

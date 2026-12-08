@@ -139,8 +139,8 @@ cpue.ind <- function(stk, idx, index=1, nyears=5, args, tracking) {
 #' \item{tracking}{The updated tracking object.}
 #'
 #' @author Iago Mosqueira (WMR), FLR Team.
-#' @seealso \link[mse]{mp}, \link{weighted.mean}, \link{smooth_index},
-#' \link{zscore}
+#' @seealso \link[mse]{mp}, \link{weighted.mean}, `smooth_index`,
+#' `zscore`
 #' @keywords methods
 #' @examples
 #' \dontrun{

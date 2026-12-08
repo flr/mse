@@ -26,6 +26,17 @@
 #' @slot sr The stock-recruitment relationship, `FLSR`.
 #' @slot refpts The estimated reference points, `FLPar`.
 #' @slot fleetBehaviour Dynamics of the fishing fleet to be used in projections, `mseCtrl`.
+#' @param object,obj,x An FLom object.
+#' @param y An FLom object.
+#' @param i Iteration number or name.
+#' @param control A fwdControl object with the targets and constraints.
+#' @param sr The stock-recruitment relationship, an FLSR object.
+#' @param deviances Deviances to apply in the projection.
+#' @param maxF Maximum fishing mortality allowed in the projection.
+#' @param fishery Fishery index, numeric or name.
+#' @param metrics Metrics to compute, as passed to `metrics()`.
+#' @param values An FLom object to append.
+#' @param after Year after which the values are appended.
 #'
 #' @section Validity:
 #'
@@ -60,9 +71,7 @@
 #' @author The FLR Team
 #' @seealso \link{FLComp}
 #' @keywords classes
-#' @examples
 #'
-
 FLom <- setClass("FLom", 
 	representation("FLo",
     stock="FLStock",
@@ -71,7 +80,7 @@ FLom <- setClass("FLom",
 )
 
 #' @rdname FLom-class
-#' @template bothargs
+#' @param ... Further arguments passed to the constructor.
 #' @aliases FLom FLom-methods
 setGeneric("FLom")
 
@@ -166,6 +175,7 @@ setReplaceMethod("sr", signature("FLom", "FLSR"), function(object, value){
 	object
 })
 
+#' @rdname FLom-class
 setReplaceMethod("sr", signature("FLom", "FLQuant"), function(object, value){
 
   # CONSTRUCT FLSR: value as params, model=rec~a
@@ -181,24 +191,28 @@ setReplaceMethod("sr", signature("FLom", "FLQuant"), function(object, value){
 
 # accessors to stock slots {{{
 
+#' @rdname FLom-class
 setMethod("catch", signature(object="FLom"),
   function(object) {
     return(catch(stock(object)))
   }
 )
 
+#' @rdname FLom-class
 setMethod("catch.n", signature(object="FLom"),
   function(object) {
     return(catch.n(stock(object)))
   }
 )
 
+#' @rdname FLom-class
 setMethod("catch.wt", signature(object="FLom"),
   function(object) {
     return(catch.wt(stock(object)))
   }
 )
 
+#' @rdname FLom-class
 setMethod("landings", signature(object="FLom"),
   function(object) {
     return(landings(stock(object)))
@@ -217,42 +231,49 @@ setMethod("landings.wt", signature(object="FLom"),
   }
 )
 
+#' @rdname FLom-class
 setMethod("discards", signature(object="FLom"),
   function(object) {
     return(discards(stock(object)))
   }
 )
 
+#' @rdname FLom-class
 setMethod("discards.n", signature(object="FLom"),
   function(object) {
     return(discards.n(stock(object)))
   }
 )
 
+#' @rdname FLom-class
 setMethod("discards.wt", signature(object="FLom"),
   function(object) {
     return(discards.wt(stock(object)))
   }
 )
 
+#' @rdname FLom-class
 setMethod("m", signature(object="FLom"),
   function(object) {
     return(m(stock(object)))
   }
 )
 
+#' @rdname FLom-class
 setMethod("m.spwn", signature(object="FLom"),
   function(object) {
     return(m.spwn(stock(object)))
   }
 )
 
+#' @rdname FLom-class
 setMethod("mat", signature(object="FLom"),
   function(object) {
     return(mat(stock(object)))
   }
 )
 
+#' @rdname FLom-class
 setMethod("harvest", signature(object="FLom"),
   function(object) {
     return(harvest(stock(object)))
@@ -265,12 +286,14 @@ setMethod("harvest.spwn", signature(object="FLom"),
   }
 )
 
+#' @rdname FLom-class
 setMethod("stock.n", signature(object="FLom"),
   function(object) {
     return(stock.n(stock(object)))
   }
 )
 
+#' @rdname FLom-class
 setMethod("stock.wt", signature(object="FLom"),
   function(object) {
     return(stock.wt(stock(object)))
@@ -285,6 +308,7 @@ setMethod("discards.ratio", signature(object="FLom"),
 
 # ---
 
+#' @rdname FLom-class
 setReplaceMethod("catch", signature(object="FLom", value="FLQuant"),
   function(object, value) {
     catch(stock(object)) <- value
@@ -292,6 +316,7 @@ setReplaceMethod("catch", signature(object="FLom", value="FLQuant"),
   }
 )
 
+#' @rdname FLom-class
 setReplaceMethod("catch.n", signature(object="FLom", value="FLQuant"),
   function(object, value) {
     catch.n(stock(object)) <- value
@@ -299,6 +324,7 @@ setReplaceMethod("catch.n", signature(object="FLom", value="FLQuant"),
   }
 )
 
+#' @rdname FLom-class
 setReplaceMethod("catch.wt", signature(object="FLom", value="FLQuant"),
   function(object, value) {
     catch.wt(stock(object)) <- value
@@ -306,6 +332,7 @@ setReplaceMethod("catch.wt", signature(object="FLom", value="FLQuant"),
   }
 )
 
+#' @rdname FLom-class
 setReplaceMethod("landings", signature(object="FLom", value="FLQuant"),
   function(object, value) {
     landings(stock(object)) <- value
@@ -327,6 +354,7 @@ setReplaceMethod("landings.wt", signature(object="FLom", value="FLQuant"),
   }
 )
 
+#' @rdname FLom-class
 setReplaceMethod("discards", signature(object="FLom", value="FLQuant"),
   function(object, value) {
     discards(stock(object)) <- value
@@ -334,6 +362,7 @@ setReplaceMethod("discards", signature(object="FLom", value="FLQuant"),
   }
 )
 
+#' @rdname FLom-class
 setReplaceMethod("discards.n", signature(object="FLom", value="FLQuant"),
   function(object, value) {
     discards.n(stock(object)) <- value
@@ -341,6 +370,7 @@ setReplaceMethod("discards.n", signature(object="FLom", value="FLQuant"),
   }
 )
 
+#' @rdname FLom-class
 setReplaceMethod("discards.wt", signature(object="FLom", value="FLQuant"),
   function(object, value) {
     discards.wt(stock(object)) <- value
@@ -348,6 +378,7 @@ setReplaceMethod("discards.wt", signature(object="FLom", value="FLQuant"),
   }
 )
 
+#' @rdname FLom-class
 setReplaceMethod("m", signature(object="FLom", value="FLQuant"),
   function(object, value) {
     m(stock(object)) <- value
@@ -355,6 +386,7 @@ setReplaceMethod("m", signature(object="FLom", value="FLQuant"),
   }
 )
 
+#' @rdname FLom-class
 setReplaceMethod("m.spwn", signature(object="FLom", value="FLQuant"),
   function(object, value) {
     m.spwn(stock(object)) <- value
@@ -362,6 +394,7 @@ setReplaceMethod("m.spwn", signature(object="FLom", value="FLQuant"),
   }
 )
 
+#' @rdname FLom-class
 setReplaceMethod("mat", signature(object="FLom", value="FLQuant"),
   function(object, value) {
     mat(stock(object)) <- value
@@ -369,6 +402,7 @@ setReplaceMethod("mat", signature(object="FLom", value="FLQuant"),
   }
 )
 
+#' @rdname FLom-class
 setReplaceMethod("harvest", signature(object="FLom", value="FLQuant"),
   function(object, value) {
     harvest(stock(object)) <- value
@@ -383,6 +417,7 @@ setReplaceMethod("harvest.spwn", signature(object="FLom", value="FLQuant"),
   }
 )
 
+#' @rdname FLom-class
 setReplaceMethod("stock.n", signature(object="FLom", value="FLQuant"),
   function(object, value) {
     stock.n(stock(object)) <- value
@@ -390,6 +425,7 @@ setReplaceMethod("stock.n", signature(object="FLom", value="FLQuant"),
   }
 )
 
+#' @rdname FLom-class
 setReplaceMethod("stock.wt", signature(object="FLom", value="FLQuant"),
   function(object, value) {
     stock.wt(stock(object)) <- value
@@ -421,12 +457,14 @@ setReplaceMethod("params", signature(object="FLom", value="FLPar"),
   }
 )
 
+#' @rdname FLom-class
 setMethod("model", signature(object="FLom"),
   function(object) {
     return(model(sr(object)))
   }
 )
 
+#' @rdname FLom-class
 setReplaceMethod("model", signature(object="FLom", value="formula"),
   function(object, value) {
     model(sr(object)) <- value
@@ -434,6 +472,7 @@ setReplaceMethod("model", signature(object="FLom", value="formula"),
   }
 )
 
+#' @rdname FLom-class
 setReplaceMethod("model", signature(object="FLom", value="list"),
   function(object, value) {
     model(sr(object)) <- value$model
@@ -441,6 +480,7 @@ setReplaceMethod("model", signature(object="FLom", value="list"),
   }
 )
 
+#' @rdname FLom-class
 setReplaceMethod("model", signature(object="FLom", value="function"),
   function(object, value) {
     model(sr(object)) <- do.call(value, list())$model
@@ -452,6 +492,7 @@ setReplaceMethod("model", signature(object="FLom", value="function"),
 
 # ssb, tsb {{{
 
+#' @rdname FLom-class
 setMethod("ssb", signature(object="FLom"),
   function(object) {
 
@@ -459,6 +500,7 @@ setMethod("ssb", signature(object="FLom"),
   }
 )
 
+#' @rdname FLom-class
 setMethod("tsb", signature(object="FLom"),
   function(object) {
 
@@ -478,6 +520,7 @@ setMethod("fbar", signature(object="FLom"),
 
 # hr {{{
 
+#' @rdname FLom-class
 setMethod("hr", signature(object="FLom"),
   function(object) {
     return(hr(stock(object)))
@@ -487,6 +530,7 @@ setMethod("hr", signature(object="FLom"),
 
 # rec {{{
 
+#' @rdname FLom-class
 setMethod("rec", signature(object="FLom"),
   function(object) {
     return(rec(stock(object)))
@@ -561,6 +605,7 @@ setMethod("summary", signature(object="FLom"),
 # }}}
 
 # dims {{{
+#' @rdname FLom-class
 setMethod("dims", signature(obj="FLom"),
   function(obj) {
     dims(stock(obj))
@@ -568,6 +613,7 @@ setMethod("dims", signature(obj="FLom"),
 ) # }}}
 
 # dimnames {{{
+#' @rdname FLom-class
 setMethod("dimnames", signature(x="FLom"),
   function(x) {
     dimnames(stock(x))
@@ -603,12 +649,7 @@ setMethod("fwdWindow", signature(x="FLom", y="missing"),
 
 # fwd {{{
 
-#' @examples
-#' data(ple4om)
-#' res <- fwd(om, control=fwdControl(year=2018:2030, quant="f",
-#'   value=rep(c(refpts(om)$FMSY), 13)))
-#' res2 <- fwd(om, control=fwdControl(year=2018:2030, quant="f",
-#'   value=rep(c(refpts(om)$FMSY), 13)), deviances=deviances(om))
+#' @rdname FLom-class
 
 setMethod("fwd", signature(object="FLom", fishery="missing", control="fwdControl"),
   function(object, control, sr=object@sr, deviances=NULL,
@@ -624,6 +665,7 @@ setMethod("fwd", signature(object="FLom", fishery="missing", control="fwdControl
     return(object)
   })
 
+#' @rdname FLom-class
 setMethod("fwd", signature(object="FLom", fishery="ANY", control="missing"),
   function(object, fishery=NULL, sr=object@sr, deviances=NULL,
     maxF=4, ...) {
@@ -642,6 +684,7 @@ setMethod("fwd", signature(object="FLom", fishery="ANY", control="missing"),
 
 # iter {{{
 
+#' @rdname FLom-class
 setMethod("iter", signature(obj="FLom"),
   function(obj, i) {
 
@@ -692,6 +735,7 @@ setMethod("combine", signature(x = "FLom", y = "FLom"),
 
 # metrics {{{
 
+#' @rdname FLom-class
 setMethod("metrics", signature(object="FLom", metrics="missing"),
   function(object) {
 
@@ -710,11 +754,13 @@ setMethod("metrics", signature(object="FLom", metrics="missing"),
     return(res)
 })
 
+#' @rdname FLom-class
 setMethod("metrics", signature(object="FLom", metrics="NULL"),
   function(object, metrics) {
     metrics(object)
 })
 
+#' @rdname FLom-class
 setMethod("metrics", signature(object="FLom", metrics="list"),
   function(object, metrics) {
 
@@ -770,6 +816,7 @@ setMethod("propagate", signature(object="FLom"),
 ) # }}}
 
 # dim {{{
+#' @rdname FLom-class
 setMethod("dim", signature(x="FLom"),
   function(x) {
     return(dim(stock(x)))
@@ -778,11 +825,13 @@ setMethod("dim", signature(x="FLom"),
 
 # deviances {{{
 
+#' @rdname FLom-class
 setMethod("deviances", signature(object="FLom"),
   function(object) {
     return(residuals(sr(object)))
   })
 
+#' @rdname FLom-class
 setReplaceMethod("deviances", signature(object="FLom", value="FLQuant"),
   function(object, value) {
 
@@ -796,6 +845,7 @@ setReplaceMethod("deviances", signature(object="FLom", value="FLQuant"),
 # }}}
 
 # append  {{{
+#' @rdname FLom-class
 setMethod("append", signature(x="FLom", values="FLom"),
   function(x, values, after=dims(values)$minyear) {
 

@@ -16,7 +16,7 @@
 #' achieves specified probability value for a given management objective overn a 
 #' selected time frame. For example, it can try to find a value for the `target` 
 #' argument of a `hocketstick.hcr` that obtains a 60% mean probability of SSB being above
-#' SSB[MSY] over the 2032 to 2042 period.
+#' SSB\[MSY\] over the 2032 to 2042 period.
 #'
 #' Two initial MP runs are carried out employing the argument values provided in `tune`. 
 #' They need to return probabilities that are on both sides of the expected one. If not, 
@@ -42,6 +42,12 @@
 #' @param prob The target probability for tuning; defaults to `0.5`. Must be a value between 0 and 1.
 #' @param tol Tolerance for the difference between the computed and target probabilities; defaults to `0.01`.
 #' @param maxit Maximum number of iterations, defaults to 12.
+#' @param years Years over which the statistic is computed, character.
+#' @param parallel Logical. Should the runs be parallelised?
+#' @param verbose Logical. Should progress be printed?
+#' @param window Logical. Should the output be trimmed to start in year `iy`?
+#' @param ... Further arguments passed to `mp()`.
+#' @param iem An FLiem object for the Implementation Error Model.
 #' @examples
 #' # dataset contains both OM (FLom) and OEM (FLoem)
 #' data(plesim)
