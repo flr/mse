@@ -487,8 +487,9 @@ setMethod("performance", signature(x="FLmse"),
 
       # GET tracking elements as FLQuants
       if(length(tracking(x)) > 0) {
-        tracks <- copy(tracking(x))
-        setnames(tracks, 1:2, c('quant', 'qname'))
+        tracks <- tracking(x)[, c("biol", "metric", "year", "iter", "data"),
+          with=FALSE]
+        setnames(tracks, c("biol", "metric"), c('quant', 'qname'))
         tracks <- as(tracks, 'FLQuants')
         tracks <- lapply(tracks, setquant, "age")
       } else {
