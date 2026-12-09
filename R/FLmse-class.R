@@ -7,6 +7,8 @@
 #
 # Distributed under the terms of the European Union Public Licence (EUPL) V.1.1.
 
+globalVariables(c("label"))
+
 # FLmse {{{
 
 #' FLmse class

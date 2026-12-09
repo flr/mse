@@ -149,9 +149,23 @@ setMethod("c", "FLmses",
     if(!all(vapply(args, is, logical(1), "FLmses")))
       stop("All arguments to c() must be FLmses objects", call.=FALSE)
 
-    # ASSEMBLE performance table from args
-    perf <- rbindlist(c(list(x@performance),
-      lapply(args, function(a) a@performance)))
+    # ASSEMBLE performance table from args, skipping empty tables
+    perfs <- Filter(function(dt) nrow(dt) > 0,
+      c(list(x@performance), lapply(args, function(a) a@performance)))
+
+    # STOP if an mp repeats across sets, or an mp and label pair when every
+    # table has a label column
+    keys <- if(all(vapply(perfs, function(dt) "label" %in% colnames(dt),
+      logical(1)))) c("mp", "label") else "mp"
+
+    mpkeys <- rbindlist(lapply(perfs,
+      function(dt) unique(dt[, keys, with=FALSE])))
+
+    if(anyDuplicated(mpkeys) > 0)
+      stop("Repeated mp and label columns in performance across sets")
+
+    # MERGE performance tables
+    perf <- rbindlist(perfs, fill=TRUE)
 
     # MERGE objects into list, keeping names
     groups <- c(list(x), args)
@@ -190,20 +204,34 @@ setReplaceMethod("$", signature(x="FLmses", value="FLmse"),
 setMethod("[", signature(x="FLmses", i="ANY", j="missing", drop="ANY"),
   function(x, i, drop=FALSE) {
 
+    # GET original names
+    nms <- names(x)
+    
     # GET 
     if(is.numeric(i)) {
-      i <- names(x)[i]
-    }
-    
-    # SUBSET in list, need to unclass
-    x@.Data <- unclass(x)[i]
-    
-    if(nrow(performance(x)) > 0) {
-      # Subset performance data.table - avoid name conflicts with future::run
-      perf <- performance(x)
-      performance(x) <- perf[perf$run %in% i, ]
+      i <- nms[i]
     }
 
+    # SUBSET in list, need to unclass
+    x@.Data <- unclass(x)[i]
+    names(x) <- i
+
+    # Subset performance data.table
+    if(nrow(performance(x)) > 0) {
+
+      perf <- performance(x)
+    
+      # MATCH performance$label to seq(x)
+      if(all(i %in% perf$label)) {
+        performance(x) <- perf[perf$label %in% i, ]
+      # OR mp
+      } else if(all(i %in% perf$mp)) {
+        performance(x) <- perf[perf$mp %in% i, ]
+      # OR by name
+      } else {
+        performance(x) <- perf[mp %in% unique(mp)[match(i, nms)]]
+      }
+    }
     return(x)
   }
 )

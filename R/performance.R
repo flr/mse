@@ -7,7 +7,7 @@
 # Distributed under the terms of the European Union Public Licence (EUPL) V.1.1.
 
 globalVariables(c(".", "data", "mp", "om", "run", "statistic", "age", "unit",
-  "season", "area", "i.type", "..type"))
+  "season", "area", "i.type", "..type", "label"))
 
 # .functions {{{
 
@@ -617,7 +617,7 @@ setMethod("performance", signature(x="FLmses"),
     shared <- c("statistics", "years", "period")
 
     # LABELS, taken by element if of length(x), else reused
-    labels <- c("type", "run", "mp")
+    labels <- c("type", "run", "mp", "label")
 
     # RESERVED, set by the method, cannot be spread
     reserved <- c(shared, labels, "x", "om")
@@ -637,8 +637,9 @@ setMethod("performance", signature(x="FLmses"),
     run <- args[["run"]]
     type <- args[["type"]]
     mp <- args[["mp"]]
+    label <- args[["label"]]
     period <- args[["period"]]
-    args[c("run", "type", "mp", "period")] <- NULL
+    args[c("run", "type", "mp", "label", "period")] <- NULL
 
     if (length(x) == 0)
       return(data.table())
@@ -675,22 +676,30 @@ setMethod("performance", signature(x="FLmses"),
         vapply(x, function(i) name(om(i)), character(1)),
         type, mp, n)
 
-      spread <- .spreadArgs(args[perrun], names(x))
+      spread <- .spreadArgs(args[perrun],
+        if (is.null(names(x))) character(n) else names(x))
       fixed <- args[!names(args) %in% perrun]
 
-      # COMPUTE one table per run, adding type and mp inside the loop so
+      # LABEL each FLmse: given, else its name, else its run if unnamed
+      label <- .expandVec(label, n, "label")
+      if (is.null(label))
+        label <- if (is.null(names(x)) || !all(nzchar(names(x)))) run else names(x)
+
+      # COMPUTE one table per run, adding type, mp and label inside the loop so
       # they are taken by element and never matched back through run names
-      res <- rbindlist(Map(function(i, j, e, ty, m) {
+      res <- rbindlist(Map(function(i, j, e, ty, m, lb) {
         d <- do.call(performance,
           c(list(x=i, run=j, om=name(om(i))), fixed, e))
         if (!is.null(ty))
           set(d, j="type", value=ty)
         if (!is.null(m))
           set(d, j="mp", value=m)
+        set(d, j="label", value=lb)
         d
       }, x, run, spread,
         if (is.null(type)) vector("list", n) else as.list(type),
-        if (is.null(mp)) vector("list", n) else as.list(mp)),
+        if (is.null(mp)) vector("list", n) else as.list(mp),
+        as.list(label)),
         fill=TRUE)
 
       # SET mp when not given: rebuilt from om, type and run, replacing any mp
@@ -740,15 +749,9 @@ setMethod("performance", signature(x="FLmses"),
     return(out[])
 })
 
-# performance<-(FLmse, data.table)
+# AUXILIARY functions
 
-#' @rdname performance
-setReplaceMethod('performance', signature(x='FLmses', value="data.frame"),
-  function(x, value){
-    slot(x, 'performance') <- .standardizeDT(data.table(value))
-    return(x)
-})
-
+# SPREAD per-run arguments: one list of arguments per element of ids
 .spreadArgs <- function(args, ids) {
 
   n <- length(ids)
@@ -771,7 +774,7 @@ setReplaceMethod('performance', signature(x='FLmses', value="data.frame"),
 
       # name match if possible, else position
       vn <- names(v)
-      if (!is.null(vn) && all(ids %in% vn))
+      if (!is.null(vn) && all(nzchar(ids)) && all(ids %in% vn))
         return(v[[ids[k]]])
 
       v[[k]]
@@ -800,6 +803,10 @@ setReplaceMethod('performance', signature(x='FLmses', value="data.frame"),
 # run given but mp would repeat: paste0(run, seq_along(run))
 .setRun <- function(run, oms, type, mp, n) {
 
+  # a given mp cannot be repaired by renaming run, so refuse duplicates
+  if (!is.null(mp) && anyDuplicated(mp) > 0)
+    stop("'mp' must be unique for each FLmse")
+
   if (is.null(run) || anyNA(run) || !all(nzchar(run)))
     return(paste0("MP", seq_len(n)))
 
@@ -814,7 +821,14 @@ setReplaceMethod('performance', signature(x='FLmses', value="data.frame"),
   paste0(run, seq_along(run))
 }
 
+# performance<-(FLmse, data.table)
 
+#' @rdname performance
+setReplaceMethod('performance', signature(x='FLmses', value="data.frame"),
+  function(x, value){
+    slot(x, 'performance') <- .standardizeDT(data.table(value))
+    return(x)
+})
 
 # }}}
 
@@ -827,7 +841,7 @@ setMethod("performance", signature(x="list"),
     years="missing", ...) {
 
     # - list(FLmses)
-    if(all(unlist(lapply(x, is, 'FLmses')))) {
+if(all(unlist(lapply(x, is, 'FLmses')))) {
 
       if(missing(statistics)) {
         return(rbindlist(Map(function(i, j) {
