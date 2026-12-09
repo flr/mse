@@ -13,7 +13,7 @@ mps(
   args,
   statistics = NULL,
   metrics = NULL,
-  type = character(1),
+  type = NULL,
   names = NULL,
   progress = handlers(global = NA),
   parallel = TRUE,
@@ -46,8 +46,8 @@ random seed for reproducibility.}
 \item{metrics}{A list of metric functions passed to \code{performance()}.
 Defaults to \code{NULL}.}
 
-\item{type}{Character string specifying the type of performance output.
-Passed to \code{performance()}. Defaults to \code{character(1)}.}
+\item{type}{Deprecated, use the names of the runs as \code{mp}. When given, it is
+pasted before the names of the runs, as \code{mp}.}
 
 \item{names}{Optional character vector of names for the runs. If a single
 string is given, it is prepended to the auto-generated names. If

@@ -138,8 +138,8 @@ test_that("mps() tracking combines correctly", {
   track <- tracking(result)
   
   expect_s3_class(track, "data.table")
-  expect_true("run" %in% colnames(track))
-  expect_equal(length(unique(track$run)), 2)
+  expect_true("mp" %in% colnames(track))
+  expect_equal(length(unique(track$mp)), 2)
 })
 
 # }}}

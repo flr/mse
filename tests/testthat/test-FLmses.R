@@ -59,7 +59,27 @@ test_that("tracking() accessor for FLmses works", {
   track <- tracking(x)
   
   expect_s3_class(track, "data.table")
-  expect_true("run" %in% colnames(track))
+  expect_true("mp" %in% colnames(track))
+  expect_false("run" %in% colnames(track))
+})
+
+test_that("tracking(FLmses) takes mp and label from the performance table", {
+  x <- FLmses(runA=flmse, runB=flmse)
+  performance(x) <- performance(x, statistics=statistics["FMSY"], mp="test")
+
+  track <- tracking(x)
+
+  expect_setequal(unique(track$mp), c("test_runA", "test_runB"))
+  expect_setequal(unique(track$label), c("runA", "runB"))
+})
+
+test_that("tracking(FLmses) uses the names as mp without performance", {
+  x <- FLmses(runA=flmse)
+
+  track <- tracking(x)
+
+  expect_equal(unique(track$mp), "runA")
+  expect_false("label" %in% colnames(track))
 })
 
 test_that("Subsetting FLmses works", {
@@ -135,7 +155,7 @@ context("FLmses: c() method with various object types")
 
 test_that("c(FLmses, FLmses) stops on repeated mp when no label column", {
   # Stored table without label: the same mp in both sets is a repeat
-  p <- performance(flmses, statistics=statistics["FMSY"], type="test")
+  p <- performance(flmses, statistics=statistics["FMSY"], mp="test")
   p[, label := NULL]
   x <- flmses
   performance(x) <- p
@@ -180,7 +200,7 @@ test_that("c() rejects mixed FLmses and non-FLmses arguments", {
 context("FLmses: performance table with c() and [")
 
 with_perf <- function(x) {
-  performance(x) <- performance(x, statistics=statistics["FMSY"], type="test")
+  performance(x) <- performance(x, statistics=statistics["FMSY"], mp="test")
   x
 }
 

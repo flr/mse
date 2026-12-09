@@ -1,11 +1,11 @@
- mse 2.4.14.9019
+ mse 2.4.15
 
  NEW FEATURES
 
 - `compare()` methods for FLmse and FLmses objects. Tracking metrics `pid` and `time` are ignored in the comparison.
 - `performance(FLmses)` accepts filters on any performance column, e.g. `performance(runs, statistic == "SB")`.
 - `performance(FLmses)` accepts `period` to average over one or several named periods.
-- `performance(FLmses)` adds a `label` column with the name of each FLmse, so results can be identified even when MPs repeat.
+- `performance(FLmses)` adds an optional `label` column, from the names of the FLmse elements or the `label` argument.
 - `c(FLmses, FLmses)` merges the performance tables of both objects.
 - `[` on FLmses subsets the performance table to the selected runs, matching by `label` when present.
 - `performance<-` accepts a data.frame for FLmses objects.
@@ -13,11 +13,14 @@
 
  USER-VISIBLE CHANGES
 
+- `performance()` no longer returns `type` and `run` columns. `mp` is now the long identifier of each MP, unique per FLmse, and `label` is an optional short name used in plots. Arguments `type` and `run` are deprecated: they are warned about and combined into `mp`.
+- `performance(FLmses)` builds `mp` from a single `mp` value pasted with the labels, or from one `mp` per FLmse, defaulting to the labels or names.
+- `tracking(FLmses)` identifies each run by its `mp`, and adds `label` when the performance table has one. It replaces the `run` column.
+- `mps()` argument `type` is deprecated: the names of the runs are used as `mp`, prefixed by `type` if given.
+- `performance(list(FLo))` pastes a given `mp` with the names of the list.
 - `c()` on FLmses rejects arguments that are not FLmses objects, and stops if an `mp` (or `mp` and `label`, when both tables have it) repeats across the objects.
 - `FLmses()` accepts FLo objects, converting each to a run.
-- The default `fy` in `mps()` is set from the maximum year of the operating model.
 - `mps()` checks module options.
-- `tracking(FLmses)` adds the object name of each run.
 - `performance(FLmse)` improved to take extra arguments.
 
  BUG FIXES

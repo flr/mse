@@ -23,9 +23,9 @@ performance(x, ...) <- value
   refpts = FLPar(),
   years = setNames(nm = dimnames(x[[1]])$year[-1]),
   om = character(0),
-  type = character(0),
-  run = character(0),
-  mp = paste(c(om, type, run), collapse = "_"),
+  mp = NULL,
+  type = NULL,
+  run = NULL,
   ...
 )
 
@@ -54,8 +54,9 @@ performance(x, ...) <- value
   metrics = NULL,
   years = dimnames(om(x))$year[-1],
   om = name(x@om),
-  type = "MP",
-  run = "1",
+  mp = NULL,
+  type = NULL,
+  run = NULL,
   control = FALSE,
   ...
 )
@@ -84,7 +85,7 @@ performance(x, ...) <- value
 
 \item{...}{Additional arguments passed through (e.g., custom metrics, tracking data).
 For \code{FLmses}, unnamed calls are row filters on the performance table, e.g.
-\code{performance(runs, run \%like\% "MP29", statistic == "yellow")}, combined with \code{&}.
+\code{performance(runs, mp \%like\% "MP29", statistic == "yellow")}, combined with \code{&}.
 Other named arguments are passed to the method for each run. For \code{FLmses},
 \code{period} gives the years to average over: a vector for a single period
 or a named list for several. Unnamed periods are labelled by their year range.
@@ -111,11 +112,13 @@ Defaults to last year of input if omitted.
 
 \item{om}{Optional name for the operating model.}
 
-\item{type}{Optional name for the MP type.}
+\item{mp}{Optional MP identifier, a long description of the MP used. For
+\code{FLmses}, one value (pasted with the labels) or one per FLmse. Defaults to
+the label, or MP1, MP2, ... Must be unique per FLmse.}
 
-\item{run}{Optional name for the model run.}
+\item{type}{Deprecated, use \code{mp}. Combined with \code{run} into \code{mp}.}
 
-\item{mp}{Optional combined MP name. Auto-generated if not provided.}
+\item{run}{Deprecated, use \code{mp}.}
 
 \item{metrics}{Optional metrics object for FLStock/FLStocks input. Can be:
 \itemize{
@@ -136,7 +139,7 @@ A \code{data.table} containing computed performance statistics with columns:
 \item desc: Description of statistic
 \item iter: Iteration number (or 1 if statistic computes a probability)
 \item data: The computed value
-\item om, type, run, mp: Identifiers for the analysis
+\item om, mp: Identifiers for the analysis
 }
 }
 \description{
@@ -168,10 +171,10 @@ data(plesim)
 # Extract FLQuants using metrics
 x <- metrics(om)
 performance(x, statistics=statistics[c("SB", "SBMSY", "F", "FMSY")],
-  refpts=refpts(om), om="ple", run="r00", type="test")
+  refpts=refpts(om), om="ple", mp="test")
 # Compute on OM, name taken from slot
 performance(om, statistics=statistics[c("SB", "SBMSY", "F", "FMSY")],
-  run="r00", type="test")
+  mp="test")
 # Setup an example MSE
 control <- mpCtrl(list(
   est = mseCtrl(method=perfect.sa),
@@ -179,9 +182,9 @@ control <- mpCtrl(list(
 # ... and run it
 mse <- mp(om, ctrl=control, args=list(iy=2025, fy=2030))
 # Compute performance using all default statistics, data(statistics)
-performance(mse, run="r00", type="test")
+performance(mse, mp="test")
 # or select a few of them
-performance(mse, statistics=statistics[c("SBMSY", "FMSY")], run="r00", type="test")
+performance(mse, statistics=statistics[c("SBMSY", "FMSY")], mp="test")
 # Setup an example MSE and run it
 control <- mpCtrl(list(
   est = mseCtrl(method=perfect.sa),
@@ -190,7 +193,7 @@ mse <- mp(om, ctrl=control, args=list(iy=2025, fy=2030))
 # Combine runs into an FLmses, here the same run under two names
 runs <- FLmses(r00=mse, r01=mse)
 # Filter rows with bare expressions on any performance column
-performance(runs, statistic == "SB", run \%like\% "r0")
+performance(runs, statistic == "SB", mp \%like\% "r0")
 # Average over a period; year holds the last year of the period
 performance(runs, period=2027:2030, statistic == "SB")
 # Several named periods, one row per statistic, period and run

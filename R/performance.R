@@ -51,19 +51,18 @@ globalVariables(c(".", "data", "mp", "om", "run", "statistic", "age", "unit",
     return(invisible(x))
 
   # DEFINE standard columns and their types
-  standard_cols <- c('om', 'biol', 'mp', 'year', 'statistic', 'name', 'iter',
-    'data', 'type', 'run', 'desc')
+  standard_cols <- c('om', 'biol', 'year', 'statistic', 'name', 'iter',
+    'data', 'mp', 'label', 'desc')
   standard_types <- list(
     om = "character",
     biol = "character",
-    mp = "character",
     year = "integer",
     statistic = "character",
     name = "character",
     iter = "integer",
     data = "numeric",
-    type = "character",
-    run = "character",
+    mp = "character",
+    label = "character",
     desc = "character"
   )
 
@@ -99,8 +98,7 @@ globalVariables(c(".", "data", "mp", "om", "run", "statistic", "age", "unit",
   }
 
   # FACTOR character columns (except standard ones that should stay character)
-  factor_exclude <- c('om', 'biol', 'mp', 'type', 'run', 'statistic', 'name',
-    'desc')
+  factor_exclude <- c('om', 'biol', 'mp', 'statistic', 'name', 'desc')
   chr_cols <- names(x)[sapply(x, is.character) & !names(x) %in% factor_exclude]
   if(length(chr_cols) > 0)
     x[, (chr_cols) := lapply(.SD, as.factor), .SDcols=chr_cols]
@@ -162,6 +160,7 @@ globalVariables(c(".", "data", "mp", "om", "run", "statistic", "age", "unit",
 }
 
 # .validDT
+
 .validDT <- function(x) {
 
   if(!is.data.table(x))
@@ -216,14 +215,16 @@ globalVariables(c(".", "data", "mp", "om", "run", "statistic", "age", "unit",
 #'   - A named list of year vectors (names become year labels in output)
 #'   Defaults to last year of input if omitted.
 #' @param om Optional name for the operating model.
-#' @param type Optional name for the MP type.
-#' @param run Optional name for the model run.
-#' @param mp Optional combined MP name. Auto-generated if not provided.
+#' @param mp Optional MP identifier, a long description of the MP used. For
+#'   `FLmses`, one value (pasted with the labels) or one per FLmse. Defaults to
+#'   the label, or MP1, MP2, ... Must be unique per FLmse.
+#' @param type Deprecated, use `mp`. Combined with `run` into `mp`.
+#' @param run Deprecated, use `mp`.
 #' @param control Logical. For FLmse input, include HCR control arguments in output?
 #'   Defaults to FALSE.
 #' @param ... Additional arguments passed through (e.g., custom metrics, tracking data).
 #'   For `FLmses`, unnamed calls are row filters on the performance table, e.g.
-#'   `performance(runs, run %like% "MP29", statistic == "yellow")`, combined with `&`.
+#'   `performance(runs, mp %like% "MP29", statistic == "yellow")`, combined with `&`.
 #'   Other named arguments are passed to the method for each run. For `FLmses`,
 #'   `period` gives the years to average over: a vector for a single period
 #'   or a named list for several. Unnamed periods are labelled by their year range.
@@ -237,7 +238,7 @@ globalVariables(c(".", "data", "mp", "om", "run", "statistic", "age", "unit",
 #'   - desc: Description of statistic
 #'   - iter: Iteration number (or 1 if statistic computes a probability)
 #'   - data: The computed value
-#'   - om, type, run, mp: Identifiers for the analysis
+#'   - om, mp: Identifiers for the analysis
 #'
 #' @seealso
 #' [statistics], `refpts()`, [metrics()]
@@ -260,13 +261,17 @@ NULL
 #' # Extract FLQuants using metrics
 #' x <- metrics(om)
 #' performance(x, statistics=statistics[c("SB", "SBMSY", "F", "FMSY")],
-#'   refpts=refpts(om), om="ple", run="r00", type="test")
+#'   refpts=refpts(om), om="ple", mp="test")
 
 setMethod("performance", signature(x="FLQuants"),
   function(x, statistics=mse::statistics[c("C", "F", "SB", "AAVC")],
     refpts=FLPar(), years=setNames(nm=dimnames(x[[1]])$year[-1]),
-    om=character(0), type=character(0), run=character(0),
-    mp=paste(c(om, type, run), collapse="_"), ...) {
+    om=character(0), mp=NULL, type=NULL, run=NULL, ...) {
+
+    # MP from deprecated type and run, else a default
+    mp <- .deprecatedRunType(mp, type, run)
+    if(is.null(mp))
+      mp <- "MP1"
 
     # GET extra args
     dots <- list(...)
@@ -366,7 +371,7 @@ setMethod("performance", signature(x="FLQuants"),
     res[, desc := descs[statistic]]
 
     # CREATE and ASSIGN cols
-    set(res, j=c('om', 'type', 'run', 'mp'), value=list(om, type, run, mp))
+    set(res, j=c('om', 'mp'), value=list(om, mp))
 
     # STANDARDIZE columns
     .standardizeDT(res)
@@ -383,7 +388,7 @@ setMethod("performance", signature(x="FLQuants"),
 #' @examples
 #' # Compute on OM, name taken from slot
 #' performance(om, statistics=statistics[c("SB", "SBMSY", "F", "FMSY")],
-#'   run="r00", type="test")
+#'   mp="test")
 
 setMethod("performance", signature(x="FLo"),
   function(x, refpts=x@refpts, statistics=mse::statistics[c('C', 'F', 'HR', 'SB')],
@@ -456,15 +461,18 @@ setMethod("performance", signature(x="FLombf"),
 #' # ... and run it
 #' mse <- mp(om, ctrl=control, args=list(iy=2025, fy=2030))
 #' # Compute performance using all default statistics, data(statistics)
-#' performance(mse, run="r00", type="test")
+#' performance(mse, mp="test")
 #' # or select a few of them
-#' performance(mse, statistics=statistics[c("SBMSY", "FMSY")], run="r00", type="test")
+#' performance(mse, statistics=statistics[c("SBMSY", "FMSY")], mp="test")
 
 setMethod("performance", signature(x="FLmse"),
   function(x, refpts=FLCore::refpts(x),
     statistics=.validStatistics(om(x)), metrics=NULL,
-    years=dimnames(om(x))$year[-1], om=name(x@om), type="MP", run="1",
+    years=dimnames(om(x))$year[-1], om=name(x@om), mp=NULL, type=NULL, run=NULL,
     control=FALSE, ...) {
+
+    # MP from deprecated type and run
+    mp <- .deprecatedRunType(mp, type, run)
 
     # GET arguments (extra metrics)
     dots <- list(...)
@@ -534,11 +542,7 @@ setMethod("performance", signature(x="FLmse"),
       # CALL performance(metrics)
       res <- do.call(performance, c(list(x=mets, statistics=statistics,
         refpts=rps), hcrargs, tracks, list(years=years,
-        om=unname(name(x@om)), type=type, run=run)))
-
-      # NAME mp if  possible
-      if(!"mp" %in% colnames(res) & all(c("type", "run") %in% colnames(res)))
-        res[, mp:=paste(om, type, run, sep="_")]
+        om=unname(name(x@om)), mp=mp)))
 
       # ADD control$hcr@args
       if(control) {
@@ -569,7 +573,7 @@ setMethod("performance", signature(x="FLmse"),
       }
 
       # SET key
-      setkeyv(res, c("mp", "type", "statistic", "year"))
+      setkeyv(res, c("mp", "statistic", "year"))
 
       if(is(om(x), "FLom"))
         res[, biol := name(stock(om(x)))]
@@ -603,7 +607,7 @@ setReplaceMethod('performance', signature(x='FLmse', value="data.frame"),
 #' # Combine runs into an FLmses, here the same run under two names
 #' runs <- FLmses(r00=mse, r01=mse)
 #' # Filter rows with bare expressions on any performance column
-#' performance(runs, statistic == "SB", run %like% "r0")
+#' performance(runs, statistic == "SB", mp %like% "r0")
 #' # Average over a period; year holds the last year of the period
 #' performance(runs, period=2027:2030, statistic == "SB")
 #' # Several named periods, one row per statistic, period and run
@@ -617,10 +621,10 @@ setMethod("performance", signature(x="FLmses"),
     shared <- c("statistics", "years", "period")
 
     # LABELS, taken by element if of length(x), else reused
-    labels <- c("type", "run", "mp", "label")
+    labels <- c("mp", "label")
 
-    # RESERVED, set by the method, cannot be spread
-    reserved <- c(shared, labels, "x", "om")
+    # RESERVED, set by the method, cannot be spread. type and run are deprecated
+    reserved <- c(shared, labels, "x", "om", "type", "run")
 
     env <- parent.frame()
     dots <- as.list(substitute(list(...)))[-1]
@@ -634,9 +638,7 @@ setMethod("performance", signature(x="FLmses"),
 
     args <- lapply(dots[!is_filter], eval, envir=env)
 
-    run <- args[["run"]]
-    type <- args[["type"]]
-    mp <- args[["mp"]]
+    mp <- .deprecatedRunType(args[["mp"]], args[["type"]], args[["run"]])
     label <- args[["label"]]
     period <- args[["period"]]
     args[c("run", "type", "mp", "label", "period")] <- NULL
@@ -654,8 +656,8 @@ setMethod("performance", signature(x="FLmses"),
     perrun <- names(args)[!names(args) %in% reserved]
 
     # EXTRACT stored slot only if nothing asks for a recompute
-    if (length(args) == 0 && is.null(run) && is.null(type) &&
-      is.null(mp) && nrow(slot(x, "performance")) > 0) {
+    if (length(args) == 0 && is.null(mp) &&
+      nrow(slot(x, "performance")) > 0) {
 
       res <- copy(slot(x, "performance"))
 
@@ -668,44 +670,29 @@ setMethod("performance", signature(x="FLmses"),
       if (!"years" %in% names(args))
         args$years <- dimnames(om(x[[1]]))$year[-1]
 
-      # RUN, TYPE, MP: length one is reused, length n is by element.
-      # The final mp must be unique per FLmse, see .setRun
-      type <- .expandVec(type, n, "type")
-      mp <- .expandVec(mp, n, "mp")
-      run <- .setRun(.expandVec(run, n, "run"),
-        vapply(x, function(i) name(om(i)), character(1)),
-        type, mp, n)
+      # LABEL each FLmse if given, else its name if all are named
+      label <- .expandVec(label, n, "label")
+      if (is.null(label) && !is.null(names(x)) && all(nzchar(names(x))))
+        label <- names(x)
+
+      # MP unique per FLmse: given by element or pasted with label, else label
+      mp <- .setMp(mp, label, n)
 
       spread <- .spreadArgs(args[perrun],
         if (is.null(names(x))) character(n) else names(x))
       fixed <- args[!names(args) %in% perrun]
 
-      # LABEL each FLmse: given, else its name, else its run if unnamed
-      label <- .expandVec(label, n, "label")
-      if (is.null(label))
-        label <- if (is.null(names(x)) || !all(nzchar(names(x)))) run else names(x)
-
-      # COMPUTE one table per run, adding type, mp and label inside the loop so
-      # they are taken by element and never matched back through run names
-      res <- rbindlist(Map(function(i, j, e, ty, m, lb) {
+      # COMPUTE one table per FLmse, adding mp and label inside the loop so
+      # they are taken by element
+      res <- rbindlist(Map(function(i, e, m, lb) {
         d <- do.call(performance,
-          c(list(x=i, run=j, om=name(om(i))), fixed, e))
-        if (!is.null(ty))
-          set(d, j="type", value=ty)
-        if (!is.null(m))
-          set(d, j="mp", value=m)
-        set(d, j="label", value=lb)
+          c(list(x=i, om=name(om(i)), mp=m), fixed, e))
+        if (!is.null(lb))
+          set(d, j="label", value=lb)
         d
-      }, x, run, spread,
-        if (is.null(type)) vector("list", n) else as.list(type),
-        if (is.null(mp)) vector("list", n) else as.list(mp),
-        as.list(label)),
+      }, x, spread, as.list(mp),
+        if (is.null(label)) vector("list", n) else as.list(label)),
         fill=TRUE)
-
-      # SET mp when not given: rebuilt from om, type and run, replacing any mp
-      # the single-FLmse method returned, since that was built without type
-      if (is.null(mp) && all(c("om", "type", "run") %in% colnames(res)))
-        res[, mp := paste(om, type, run, sep="_")]
     }
 
     # FILTER rows
@@ -797,28 +784,45 @@ setMethod("performance", signature(x="FLmses"),
   v
 }
 
-# SET run so that the final mp is unique per FLmse. mp is given, or built
-# from om, type and run, so a single run is fine if om or type vary.
-# run empty (NULL, NA or ""): MP1, MP2, ...
-# run given but mp would repeat: paste0(run, seq_along(run))
-.setRun <- function(run, oms, type, mp, n) {
-
-  # a given mp cannot be repaired by renaming run, so refuse duplicates
-  if (!is.null(mp) && anyDuplicated(mp) > 0)
-    stop("'mp' must be unique for each FLmse")
-
-  if (is.null(run) || anyNA(run) || !all(nzchar(run)))
-    return(paste0("MP", seq_len(n)))
+# MP unique per FLmse. Given by element (must be unique), or one value pasted
+# with the labels, or the labels, or MP1, MP2, ... Repeats are made unique.
+.setMp <- function(mp, label, n) {
 
   if (is.null(mp)) {
-    mps <- paste(oms, if (is.null(type)) "" else type, run, sep="_")
-    if (!anyDuplicated(mps))
-      return(as.character(run))
-  } else if (!anyDuplicated(mp)) {
-    return(as.character(run))
+    mp <- if (is.null(label)) paste0("MP", seq_len(n)) else label
+
+  } else if (length(mp) == 1) {
+    if (!is.null(label))
+      mp <- paste(mp, label, sep="_")
+
+  } else if (length(mp) == n) {
+    if (anyDuplicated(mp) > 0)
+      stop("'mp' must be unique for each FLmse")
+    return(as.character(mp))
+
+  } else {
+    stop("'mp' must have length 1 or length(x) (", n, ")")
   }
 
-  paste0(run, seq_along(run))
+  make.unique(as.character(rep_len(mp, n)), sep="_")
+}
+
+# DEPRECATED type and run: warn, and build mp from them when mp is not given
+.deprecatedRunType <- function(mp, type, run) {
+
+  if (is.null(type) && is.null(run))
+    return(mp)
+
+  warning("'type' and 'run' are deprecated, use 'mp' instead", call.=FALSE)
+
+  if (!is.null(mp))
+    return(mp)
+  if (is.null(type))
+    return(run)
+  if (is.null(run))
+    return(type)
+
+  paste(type, run, sep="_")
 }
 
 # performance<-(FLmse, data.table)
@@ -918,8 +922,9 @@ if(all(unlist(lapply(x, is, 'FLmses')))) {
         statistics <- mse::statistics[c('C', 'F', 'SB')]
 
       res <- rbindlist(Map(function(i, j) {
-        call <- c(list(x=i, statistics=statistics, years=years, run=j),
+        call <- c(list(x=i, statistics=statistics, years=years),
           list(...))
+        call$mp <- if(is.null(call$mp)) j else paste(call$mp, j, sep="_")
         if(!is.null(refpts))
           call$refpts <- .refptsFor(refpts, j)
         do.call(performance, call)

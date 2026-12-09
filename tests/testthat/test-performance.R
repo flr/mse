@@ -18,7 +18,7 @@ x <- flqs
 
 test_that("performance(FLQuants) returns data.table with correct structure", {
   result <- performance(x, statistics=statistics, refpts=refpts(flom),
-    om="ple", run="r00", type="test")
+    om="ple", mp="test_r00")
   
   expect_s3_class(result, "data.table")
   expect_true(nrow(result) > 0)
@@ -29,7 +29,7 @@ test_that("performance(FLQuants) returns data.table with correct structure", {
 
 test_that("performance(FLQuants) includes FMSY and other refpt statistics", {
   result <- performance(x, statistics=statistics[c("FMSY", "SBMSY", "SB0", "green")],
-    refpts=refpts(flom), om="ple", run="r00", type="test")
+  refpts=refpts(flom), om="ple", mp="test_r00")
   
   expect_s3_class(result, "data.table")
   expect_true(all(c("FMSY", "SBMSY", "SB0", "green") %in% result$statistic))
@@ -39,7 +39,7 @@ test_that("performance(FLQuants) includes FMSY and other refpt statistics", {
 test_that("performance(FLQuants) computes Kobe quadrant probabilities correctly", {
   result <- performance(x, 
     statistics=statistics[c("green", "yellow", "orange", "red")],
-    refpts=refpts(flom), om="ple", run="r00", type="test")
+    refpts=refpts(flom), om="ple", mp="test_r00")
   
   expect_true(all(result$data >= 0 & result$data <= 1))
   expect_true(all(c("green", "yellow", "orange", "red") %in% result$statistic))
@@ -49,7 +49,7 @@ test_that("performance(FLQuants) computes Kobe quadrant probabilities correctly"
 test_that("performance(FLQuants) Kobe quadrants sum to approximately 1", {
   result <- performance(x, 
     statistics=statistics[c("green", "yellow", "orange", "red")],
-    refpts=refpts(flom), om="ple", run="test_sum_quadrants")
+    refpts=refpts(flom), om="ple", mp="test_sum_quadrants")
   
   if(nrow(result) > 0) {
     result_wide <- data.table::dcast(result, iter + year ~ statistic, value.var = "data")
@@ -60,17 +60,24 @@ test_that("performance(FLQuants) Kobe quadrants sum to approximately 1", {
 
 test_that("performance(FLQuants) with identifier arguments", {
   result <- performance(x, statistics=statistics[c("C", "F")],
-    refpts=refpts(flom), om="ple", run="r00", type="test")
+    refpts=refpts(flom), om="ple", mp="test")
   
   expect_true("om" %in% colnames(result))
-  expect_true("run" %in% colnames(result))
-  expect_true("type" %in% colnames(result))
   expect_true("mp" %in% colnames(result))
+  expect_false(any(c("run", "type") %in% colnames(result)))
+  expect_true(all(result$mp == "test"))
+})
+
+test_that("performance(FLQuants) deprecates type and run, building mp", {
+  expect_warning(result <- performance(x, statistics=statistics["C"],
+    refpts=refpts(flom), om="ple", run="r00", type="test"), "deprecated")
+
+  expect_true(all(result$mp == "test_r00"))
 })
 
 test_that("performance(FLQuants) returns no NA data values", {
   result <- performance(x, statistics=statistics[1:5],
-    refpts=refpts(flom), run="test_na")
+    refpts=refpts(flom), mp="test_na")
   
   expect_equal(sum(is.na(result$data)), 0)
 })
@@ -82,7 +89,7 @@ context("performance: FLom method")
 
 test_that("performance(FLom) with statistics and refpts", {
   result <- performance(flom, statistics=statistics, refpts=refpts(flom),
-    run="r00", type="test")
+    mp="test_r00")
   
   expect_s3_class(result, "data.table")
   expect_true(nrow(result) > 0)
@@ -91,14 +98,14 @@ test_that("performance(FLom) with statistics and refpts", {
 
 test_that("performance(FLom) without refpts works", {
   result <- performance(flom, statistics=statistics,
-    run="r00", type="test")
+    mp="test_r00")
   
   expect_s3_class(result, "data.table")
   expect_true(nrow(result) > 0)
 })
 
 test_that("performance(FLom) with default statistics works", {
-  result <- performance(flom, run="r00", type="test")
+  result <- performance(flom, mp="test_r00")
   
   expect_s3_class(result, "data.table")
   expect_true(nrow(result) > 0)
@@ -108,7 +115,7 @@ test_that("performance(FLom) with default statistics works", {
 test_that("performance(FLom) includes FMSY statistic when available", {
   result <- performance(flom, 
     statistics=statistics[c("FMSY", "SBMSY")],
-    refpts=refpts(flom), run="test_refpt_stats")
+    refpts=refpts(flom), mp="test_refpt_stats")
   
   expect_true("FMSY" %in% result$statistic)
   expect_true("SBMSY" %in% result$statistic)
@@ -117,7 +124,7 @@ test_that("performance(FLom) includes FMSY statistic when available", {
 test_that("performance(FLom) includes green statistic", {
   result <- performance(flom, 
     statistics=statistics[c("green")],
-    refpts=refpts(flom), run="test_green")
+    refpts=refpts(flom), mp="test_green")
   
   expect_true("green" %in% result$statistic)
   expect_true(all(result$data >= 0 & result$data <= 1))
@@ -130,7 +137,7 @@ context("performance: FLStock method")
 
 test_that("performance(FLStock) with explicit metrics", {
   result <- performance(fls, statistics=statistics[c("C", "F")],
-    metrics=list(C=catch, F=fbar), om="om00", type="test")
+    metrics=list(C=catch, F=fbar), om="om00", mp="test_r00")
   
   expect_s3_class(result, "data.table")
   expect_true(nrow(result) > 0)
@@ -139,7 +146,7 @@ test_that("performance(FLStock) with explicit metrics", {
 
 test_that("performance(FLStock) with automatic metrics", {
   result <- performance(fls, statistics=statistics[c("C", "F")],
-    om="om00", type="test")
+    om="om00", mp="test_r00")
   
   expect_s3_class(result, "data.table")
   expect_true(all(c("C", "F") %in% result$statistic))
@@ -147,7 +154,7 @@ test_that("performance(FLStock) with automatic metrics", {
 
 test_that("performance(FLStock) with refpt-based statistics", {
   result <- performance(fls, statistics=statistics[c("C", "F", "FMSY")],
-    refpts=refpts(flom), om="om00", type="test")
+    refpts=refpts(flom), om="om00", mp="test_r00")
   
   expect_s3_class(result, "data.table")
   expect_true(all(c("C", "F", "FMSY") %in% result$statistic))
@@ -160,7 +167,7 @@ context("performance: FLStocks method")
 
 test_that("performance(FLStocks) with explicit metrics", {
   result <- performance(flss, statistics=statistics[c("C", "F")],
-    metrics=list(C=catch, F=fbar), om="om00", type="test")
+    metrics=list(C=catch, F=fbar), om="om00", mp="test_r00")
   
   expect_s3_class(result, "data.table")
   expect_true("biol" %in% colnames(result))
@@ -169,7 +176,7 @@ test_that("performance(FLStocks) with explicit metrics", {
 
 test_that("performance(FLStocks) with automatic metrics", {
   result <- performance(flss, statistics=statistics[c("C", "F")],
-    om="om00", type="test")
+    om="om00", mp="test_r00")
   
   expect_s3_class(result, "data.table")
   expect_equal(length(unique(result$biol)), 2)
@@ -177,7 +184,7 @@ test_that("performance(FLStocks) with automatic metrics", {
 
 test_that("performance(FLStocks) with refpt-based statistics", {
   result <- performance(flss, statistics=statistics[c("C", "F", "FMSY")],
-    refpts=refpts(flom), om="om00", type="test")
+    refpts=refpts(flom), om="om00", mp="test_r00")
   
   expect_s3_class(result, "data.table")
   expect_true("FMSY" %in% result$statistic)
@@ -190,14 +197,14 @@ test_that("performance(FLStocks) with refpt-based statistics", {
 context("performance: FLmse method")
 
 test_that("performance(FLmse) with statistics", {
-  result <- performance(flmse, statistics=statistics, run="r00", type="test")
+  result <- performance(flmse, statistics=statistics, mp="test_r00")
   
   expect_s3_class(result, "data.table")
   expect_true(nrow(result) > 0)
 })
 
 test_that("performance(FLmse) with default statistics", {
-  result <- performance(flmse, run="r00", type="test")
+  result <- performance(flmse, mp="test_r00")
   
   expect_s3_class(result, "data.table")
   expect_true(nrow(result) > 0)
@@ -217,19 +224,19 @@ test_that("performance(FLmse) accepts reference point overrides", {
 
 test_that("performance(FLmse) with metrics", {
   result <- performance(flmse, statistics=statistics['green'],
-    run="r00", type="test", metrics=list(SB=ssb, F=fbar))
+    mp="test_r00", metrics=list(SB=ssb, F=fbar))
   
   expect_s3_class(result, "data.table")
   expect_true(nrow(result) > 0)
 
   result <- performance(flmse, statistics=statistics['green'],
-    run="r00", type="test", metrics=list(SB=ssb, F=function(x) fbar(x, 1, 3)))
+    mp="test_r00", metrics=list(SB=ssb, F=function(x) fbar(x, 1, 3)))
   
   expect_s3_class(result, "data.table")
   expect_true(nrow(result) > 0)
 
   result <- performance(flmse, statistics=statistics['green'],
-    run="r00", type="test", F=function(x) fbar(x, 1, 3))
+    mp="test_r00", F=function(x) fbar(x, 1, 3))
   
   expect_s3_class(result, "data.table")
   expect_true(nrow(result) > 0)
@@ -241,14 +248,14 @@ test_that("performance(FLmse) with metrics", {
 context("performance: FLmses method")
 
 test_that("performance(FLmses) with statistics", {
-  result <- performance(flmses, statistics=statistics[1:10], type="test")
+  result <- performance(flmses, statistics=statistics[1:10], mp="test")
   
   expect_s3_class(result, "data.table")
   expect_true(nrow(result) > 0)
 })
 
 test_that("performance(FLmses) with default statistics", {
-  result <- performance(flmses, type="test")
+  result <- performance(flmses, mp="test")
   
   expect_s3_class(result, "data.table")
   # expect_true(nrow(result) > 0)
@@ -273,14 +280,14 @@ context("performance: FLmses mp and label columns")
 
 test_that("performance(FLmses) adds label with the name of each FLmse", {
   x <- FLmses(runA=flmse, runB=flmse)
-  result <- performance(x, statistics=statistics["FMSY"], type="test")
+  result <- performance(x, statistics=statistics["FMSY"], mp="test")
 
   expect_true(all(c("mp", "label") %in% colnames(result)))
   expect_setequal(unique(result$label), c("runA", "runB"))
 })
 
 test_that("label identifies the results of each FLmse, one mp per label", {
-  result <- performance(flmses, statistics=statistics["FMSY"], type="test")
+  result <- performance(flmses, statistics=statistics["FMSY"], mp="test")
 
   expect_setequal(unique(result$label), names(flmses))
 
@@ -288,9 +295,9 @@ test_that("label identifies the results of each FLmse, one mp per label", {
   expect_true(all(counts$n == 1))
 })
 
-test_that("label tells apart identical FLmse elements, mp does not", {
+test_that("label and mp tell apart identical FLmse elements", {
   x <- FLmses(runA=flmse, runB=flmse)
-  result <- performance(x, statistics=statistics["FMSY"], type="test")
+  result <- performance(x, statistics=statistics["FMSY"], mp="test")
 
   a <- result[label == "runA"]
   b <- result[label == "runB"]
@@ -301,10 +308,35 @@ test_that("label tells apart identical FLmse elements, mp does not", {
   expect_equal(length(unique(result$mp)), 2)
 })
 
+test_that("a single mp is pasted with the labels, or the names", {
+  x <- FLmses(runA=flmse, runB=flmse)
+  result <- performance(x, statistics=statistics["FMSY"], mp="test")
+  expect_setequal(unique(result$mp), c("test_runA", "test_runB"))
+
+  result <- performance(x, statistics=statistics["FMSY"], mp="test",
+    label=c("first", "second"))
+  expect_setequal(unique(result$mp), c("test_first", "test_second"))
+})
+
+test_that("mp given per FLmse is used as is, and must be unique", {
+  x <- FLmses(runA=flmse, runB=flmse)
+  result <- performance(x, statistics=statistics["FMSY"], mp=c("m1", "m2"))
+  expect_setequal(unique(result$mp), c("m1", "m2"))
+
+  expect_error(performance(x, statistics=statistics["FMSY"],
+    mp=c("m1", "m1")), "unique")
+})
+
+test_that("mp defaults to the names of the FLmse elements", {
+  x <- FLmses(runA=flmse, runB=flmse)
+  result <- performance(x, statistics=statistics["FMSY"])
+  expect_setequal(unique(result$mp), c("runA", "runB"))
+})
+
 test_that("performance(FLmses) filters rows by label", {
   x <- FLmses(runA=flmse, runB=flmse)
   result <- performance(x, label == "runB", statistics=statistics["FMSY"],
-    type="test")
+    mp="test")
 
   expect_gt(nrow(result), 0)
   expect_setequal(unique(result$label), "runB")
@@ -312,7 +344,7 @@ test_that("performance(FLmses) filters rows by label", {
 
 test_that("performance(FLmses) takes a label argument per FLmse", {
   x <- FLmses(runA=flmse, runB=flmse)
-  result <- performance(x, statistics=statistics["FMSY"], type="test",
+  result <- performance(x, statistics=statistics["FMSY"], mp="test",
     label=c("first", "second"))
 
   expect_setequal(unique(result$label), c("first", "second"))
@@ -320,7 +352,7 @@ test_that("performance(FLmses) takes a label argument per FLmse", {
 
 test_that("label is kept when the performance table is stored in FLmses", {
   x <- FLmses(runA=flmse, runB=flmse)
-  performance(x) <- performance(x, statistics=statistics["FMSY"], type="test")
+  performance(x) <- performance(x, statistics=statistics["FMSY"], mp="test")
 
   expect_setequal(unique(performance(x)$label), c("runA", "runB"))
 })
@@ -332,17 +364,18 @@ context("performance: list(FLo) method")
 
 test_that("performance(list(FLo)) handles multiple FLom objects", {
   x <- list(A=flom, B=flom)
-  result <- performance(x, statistics=statistics, type="test")
+  result <- performance(x, statistics=statistics, mp="test")
   
   expect_s3_class(result, "data.table")
   expect_true(nrow(result) > 0)
 })
 
-test_that("performance(list(FLo)) includes run identifiers", {
+test_that("performance(list(FLo)) includes mp identifiers", {
   x <- list(A=flom, B=flom)
-  result <- performance(x, statistics=statistics[1:3], type="test")
+  result <- performance(x, statistics=statistics[1:3], mp="test")
   
-  expect_true("run" %in% colnames(result))
+  expect_true("mp" %in% colnames(result))
+  expect_false("run" %in% colnames(result))
 })
 # }}}
 
@@ -353,7 +386,7 @@ context("performance: list(FLmse, FLo) method")
 test_that("performance(list(FLmse, FLo)) handles mixed FLmses and FLom", {
   # x <- c(flmses, A=flom)
   x <- flmses
-  result <- performance(x, statistics=statistics, type="test")
+  result <- performance(x, statistics=statistics, mp="test")
   
   expect_s3_class(result, "data.table")
   expect_true(nrow(result) > 0)
@@ -366,7 +399,7 @@ context("performance: list(FLmses) method")
 
 test_that("performance(list(FLmses)) handles multiple FLmses objects", {
   x <- list(A=flmses, B=flmses)
-  result <- performance(x, statistics=statistics, type="test")
+  result <- performance(x, statistics=statistics, mp="test")
   
   expect_s3_class(result, "data.table")
   # expect_true(nrow(result) > 0)
@@ -393,18 +426,19 @@ context("performance: list(FLQuants) method")
 test_that("performance(list(FLQuants)) handles multiple metrics lists", {
   x <- list(A=metrics(flom), B=metrics(flom))
   result <- performance(x, statistics=statistics, refpts=refpts(flom),
-    om="ple", run="r00", type="test")
+    om="ple", mp="test_r00")
   
   expect_s3_class(result, "data.table")
   expect_true(nrow(result) > 0)
 })
 
-test_that("performance(list(FLQuants)) includes run identifiers", {
+test_that("performance(list(FLQuants)) includes mp identifiers", {
   x <- list(A=metrics(flom), B=metrics(flom))
   result <- performance(x, statistics=statistics[1:3], refpts=refpts(flom),
-    om="ple", run="r00", type="test")
+    om="ple", mp="test")
   
-  expect_true("run" %in% colnames(result))
+  expect_true("mp" %in% colnames(result))
+  expect_false("run" %in% colnames(result))
 })
 # }}}
 
@@ -415,7 +449,7 @@ context("performance: Reference point-based statistics (FMSY, green, etc.)")
 test_that("performance computes FMSY correctly", {
   x <- metrics(flom)
   result <- performance(x, statistics=statistics[c("FMSY")],
-    refpts=refpts(flom), run="test_fmsy")
+    refpts=refpts(flom), mp="test_fmsy")
   
   expect_true("FMSY" %in% result$statistic)
   expect_true(all(result$data > 0))
@@ -425,7 +459,7 @@ test_that("performance computes FMSY correctly", {
 test_that("performance computes SBMSY correctly", {
   x <- metrics(flom)
   result <- performance(x, statistics=statistics[c("SBMSY")],
-    refpts=refpts(flom), run="test_sbmsy")
+    refpts=refpts(flom), mp="test_sbmsy")
   
   expect_true("SBMSY" %in% result$statistic)
   expect_true(all(result$data > 0))
@@ -434,7 +468,7 @@ test_that("performance computes SBMSY correctly", {
 test_that("performance computes SB0 correctly", {
   x <- metrics(flom)
   result <- performance(x, statistics=statistics[c("SB0")],
-    refpts=refpts(flom), run="test_sb0")
+    refpts=refpts(flom), mp="test_sb0")
   
   expect_true("SB0" %in% result$statistic)
   expect_true(all(result$data >= 0))
@@ -443,7 +477,7 @@ test_that("performance computes SB0 correctly", {
 test_that("performance computes green quadrant probability", {
   x <- metrics(flom)
   result <- performance(x, statistics=statistics[c("green")],
-    refpts=refpts(flom), run="test_green_prob")
+    refpts=refpts(flom), mp="test_green_prob")
   
   expect_true("green" %in% result$statistic)
   expect_true(all(result$data >= 0 & result$data <= 1))
@@ -452,7 +486,7 @@ test_that("performance computes green quadrant probability", {
 test_that("performance computes orange quadrant probability", {
   x <- metrics(flom)
   result <- performance(x, statistics=statistics[c("orange")],
-    refpts=refpts(flom), run="test_orange_prob")
+    refpts=refpts(flom), mp="test_orange_prob")
   
   expect_true("orange" %in% result$statistic)
   expect_true(all(result$data >= 0 & result$data <= 1))
@@ -461,7 +495,7 @@ test_that("performance computes orange quadrant probability", {
 test_that("performance computes red quadrant probability", {
   x <- metrics(flom)
   result <- performance(x, statistics=statistics[c("red")],
-    refpts=refpts(flom), run="test_red_prob")
+    refpts=refpts(flom), mp="test_red_prob")
   
   expect_true("red" %in% result$statistic)
   expect_true(all(result$data >= 0 & result$data <= 1))
@@ -470,7 +504,7 @@ test_that("performance computes red quadrant probability", {
 test_that("performance computes yellow quadrant probability", {
   x <- metrics(flom)
   result <- performance(x, statistics=statistics[c("yellow")],
-    refpts=refpts(flom), run="test_yellow_prob")
+    refpts=refpts(flom), mp="test_yellow_prob")
   
   expect_true("yellow" %in% result$statistic)
   expect_true(all(result$data >= 0 & result$data <= 1))
@@ -485,7 +519,7 @@ test_that("Kobe quadrants (green, orange, red, yellow) sum to 1", {
   x <- metrics(flom)
   result <- performance(x, 
     statistics=statistics[c("green", "orange", "red", "yellow")],
-    refpts=refpts(flom), run="test_kobe_sum")
+    refpts=refpts(flom), mp="test_kobe_sum")
   
   if(nrow(result) > 0) {
     result_wide <- data.table::dcast(result, iter + year ~ statistic, value.var = "data")
@@ -497,10 +531,10 @@ test_that("Kobe quadrants (green, orange, red, yellow) sum to 1", {
 test_that("performance Kobe statistics are internally consistent across inputs", {
   x <- metrics(flom)
   result1 <- performance(x, statistics=statistics[c("green")],
-    refpts=refpts(flom), run="test_kobe_consistency1")
+    refpts=refpts(flom), mp="test_kobe_consistency1")
   
   result2 <- performance(x, statistics=statistics[c("green")],
-    refpts=refpts(flom), run="test_kobe_consistency2")
+    refpts=refpts(flom), mp="test_kobe_consistency2")
   
   expect_true(all(result1$data >= 0 & result1$data <= 1))
   expect_true(all(result2$data >= 0 & result2$data <= 1))
@@ -521,7 +555,7 @@ test_that("performance handles multiple refpt statistics simultaneously", {
   )
   
   result <- performance(x, statistics=multi_stats, refpts=refpts(flom),
-    run="test_multi_refpt")
+    mp="test_multi_refpt")
   
   expect_true(all(c("FMSY", "SBMSY", "SB0", "green") %in% result$statistic))
   expect_true(all(!is.na(result$data)))
@@ -537,7 +571,7 @@ test_that("performance handles mixed basic and refpt statistics", {
   )
   
   result <- performance(x, statistics=mixed_stats, refpts=refpts(flom),
-    run="test_mixed_stats")
+    mp="test_mixed_stats")
   
   expect_true(all(c("C", "F", "FMSY", "green") %in% result$statistic))
 })
@@ -549,14 +583,14 @@ context("performance: Output structure")
 
 test_that("performance output has required columns", {
   result <- performance(flom, statistics=statistics[1:5], refpts=refpts(flom),
-    run="test_structure")
+    mp="test_structure")
   
   expect_true(all(c("statistic", "year", "name", "desc", "data", "iter") %in% colnames(result)))
 })
 
 test_that("performance output is a data.table", {
   result <- performance(flom, statistics=statistics[1:5], 
-    run="test_datatable")
+    mp="test_datatable")
   
   expect_s3_class(result, "data.table")
   expect_true(is.data.table(result))
@@ -564,7 +598,7 @@ test_that("performance output is a data.table", {
 
 test_that("performance output has proper data types", {
   result <- performance(flom, statistics=statistics[1:3],
-    run="test_types")
+    mp="test_types")
   
   expect_true(is.numeric(result$data))
   expect_true(is.numeric(result$iter) || is.integer(result$iter) || is.character(result$iter))
@@ -589,7 +623,7 @@ test_that("performance warns if statistic variable missing", {
   x <- metrics(flom)
   expect_warning(
     performance(x, statistics=bad_stats, refpts=refpts(flom),
-      run="bad_stat"),
+      mp="bad_stat"),
     regex = "could not be computed|check metrics"
   )
 })
@@ -603,7 +637,7 @@ test_that("performance stops if statistics not unique", {
   
   expect_error(
     performance(x, statistics=dup_stats, refpts=refpts(flom),
-      run="dup_stats"),
+      mp="dup_stats"),
     regex = "unique"
   )
 })
@@ -616,11 +650,11 @@ context("performance: Data consistency")
 test_that("performance produces consistent results on repeated calls", {
   set.seed(123)
   result1 <- performance(flom, statistics=statistics[1:5],
-    refpts=refpts(flom), run="consistency1")
+    refpts=refpts(flom), mp="consistency1")
   
   set.seed(123)
   result2 <- performance(flom, statistics=statistics[1:5],
-    refpts=refpts(flom), run="consistency2")
+    refpts=refpts(flom), mp="consistency2")
   
   expect_equal(result1$data, result2$data)
 })
@@ -628,14 +662,13 @@ test_that("performance produces consistent results on repeated calls", {
 test_that("performance identifiers can be controlled", {
   x <- metrics(flom)
   result1 <- performance(x, statistics=statistics[1:3],
-    refpts=refpts(flom), om="OM1", run="run1", type="MP1")
+    refpts=refpts(flom), om="OM1", mp="MP1")
   
   result2 <- performance(x, statistics=statistics[1:3],
-    refpts=refpts(flom), om="OM2", run="run2", type="MP2")
+    refpts=refpts(flom), om="OM2", mp="MP2")
   
   expect_false(identical(result1$om, result2$om))
-  expect_false(identical(result1$run, result2$run))
-  expect_false(identical(result1$type, result2$type))
+  expect_false(identical(result1$mp, result2$mp))
 })
 # }}}
 
@@ -645,7 +678,7 @@ context("performance: Edge cases")
 
 test_that("performance handles single statistic", {
   result <- performance(flom, statistics=statistics["C"],
-    run="single_stat")
+    mp="single_stat")
   
   expect_s3_class(result, "data.table")
   expect_true("C" %in% result$statistic)
@@ -658,7 +691,7 @@ test_that("performance handles statistics with default descriptions", {
   
   x <- metrics(flom)
   result <- performance(x, statistics=minimal_stats, refpts=refpts(flom),
-    run="minimal_stat")
+    mp="minimal_stat")
   
   expect_true(all(!is.na(result$desc)))
 })
@@ -674,17 +707,17 @@ test_that("No errors in executing all major performance calls", {
     # FLQuants
     x <- metrics(flom)
     per100 <- performance(x, statistics=statistics, refpts=refpts(flom),
-      om="ple", run="r00", type="test")
+      om="ple", mp="test")
     
     # FLom with refpts
     per201 <- performance(flom, statistics=statistics, refpts=refpts(flom),
-      run="r00", type="test")
+      mp="test")
     
     # FLmse
-    per301 <- performance(flmse, statistics=statistics, run="r00", type="test")
+    per301 <- performance(flmse, statistics=statistics, mp="test")
     
     # FLmses
-    per401 <- performance(flmses, statistics=statistics, type="test")
+    per401 <- performance(flmses, statistics=statistics, mp="test")
   })
 })
 # }}}

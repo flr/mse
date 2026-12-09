@@ -1240,8 +1240,8 @@ setMethod("goFish", signature(om="FLombf"),
 #'   \code{performance()}. Required when \code{perf = TRUE}.
 #' @param metrics A list of metric functions passed to \code{performance()}.
 #'   Defaults to \code{NULL}.
-#' @param type Character string specifying the type of performance output.
-#'   Passed to \code{performance()}. Defaults to \code{character(1)}.
+#' @param type Deprecated, use the names of the runs as `mp`. When given, it is
+#'   pasted before the names of the runs, as `mp`.
 #' @param names Optional character vector of names for the runs. If a single
 #'   string is given, it is prepended to the auto-generated names. If
 #'   \code{NULL}, names are constructed automatically from the module name,
@@ -1306,7 +1306,7 @@ setMethod("goFish", signature(om="FLombf"),
 #' @author Iago Mosqueira (WMR)
 
 mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
-  statistics=NULL, metrics=NULL, type=character(1), names=NULL,
+  statistics=NULL, metrics=NULL, type=NULL, names=NULL,
   progress=handlers(global = NA), parallel=TRUE,
   perf=!is.null(statistics), ...) {
 
@@ -1390,6 +1390,15 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
       names <- paste(names, onms, sep="-")
   }
 
+  # MP identifiers of the runs, the names of the runs (type is deprecated)
+  if (!is.null(type)) {
+    warning("'type' is deprecated, the names of the runs are used as 'mp'",
+      call.=FALSE)
+    names_mp <- paste(type, names, sep="_")
+  } else {
+    names_mp <- names
+  }
+
   # LOOP over values
   # PARALLEL over MPs if workers >= options, else serial with parallel mp()
   if(parallel & nbrOfWorkers() > 1 & nbrOfWorkers() >= largs) {
@@ -1408,7 +1417,7 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
 
     res <- foreach(i = seq(largs), .errorhandling="pass", .inorder=FALSE,
       .options.future=list(globals=structure(TRUE, add=c("control", "module",
-      "mopts", "om", "oem", "iem", "args", "p", "mp_p"), seed=seed))) %dofuture% {
+      "mopts", "om", "oem", "iem", "args", "p", "mp_p", "names_mp"), seed=seed))) %dofuture% {
 
       # MODIFY module args
       args(control[[module]])[names(mopts)] <- lapply(mopts, "[[", i)
@@ -1421,7 +1430,7 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
       if(perf) {
         # COMPUTE performance
         run <- performance(run, statistics=statistics, metrics=metrics,
-          type=type, run=names[i])
+          mp=names_mp[i])
         # COMBINE with mopts
         run <- run[, cbind(.SD, as.data.table(lapply(mopts, "[", i)))]
       }
@@ -1449,8 +1458,8 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
       # RETURN performance
       if(perf) {
         # COMPUTE performance
-        run <- performance(run, statistics=statistics, metrics=metrics, type=type,
-          run=names[i])
+        run <- performance(run, statistics=statistics, metrics=metrics,
+          mp=names_mp[i])
         # COMBINE with mopts
         run <- run[, cbind(.SD, as.data.table(lapply(mopts, "[", i)))]
       }
@@ -1478,9 +1487,6 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
     # ASSEMBLE single performance table
     res <- rbindlist(res[done])
 
-    # ADD mp
-    res[, mp := paste(om, type, run, sep="_")]
-    
     return(res[])
   }
 

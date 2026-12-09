@@ -30,7 +30,6 @@ FLmses(object, performance, ...)
   statistics = "missing",
   years = "missing",
   metrics = "missing",
-  type = "NA",
   ...
 )
 
@@ -54,8 +53,6 @@ FLmses(object, performance, ...)
 \item{years}{Years to compute over, as passed to \code{performance()}.}
 
 \item{metrics}{Metrics to compute, as passed to \code{performance()}.}
-
-\item{type}{Character string, the type of run, as passed to \code{performance()}.}
 
 \item{name}{Name of the run.}
 

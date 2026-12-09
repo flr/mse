@@ -19,7 +19,6 @@
 #' @param statistics Statistics to compute, as passed to `performance()`.
 #' @param years Years to compute over, as passed to `performance()`.
 #' @param metrics Metrics to compute, as passed to `performance()`.
-#' @param type Character string, the type of run, as passed to `performance()`.
 #' @param object,x An FLmses object. For the constructor, an FLmse or FLo object, or a list of them.
 #' @param i Index of the run to extract, numeric or name.
 #' @param drop Logical, passed to `[`. Defaults to `FALSE`.
@@ -96,17 +95,17 @@ setMethod("FLmses", signature(object="list", performance="data.frame"),
 #' @rdname FLmses-class
 setMethod("FLmses", signature(object="list", performance="missing"),
  function(object, statistics="missing", years="missing", metrics="missing",
-          type="NA", ...) {
+          ...) {
 
     # COMPUTE performance IF statistics
     if(!missing(statistics)) {
       # AND for years
       if(!missing(years)) {
         perf <- performance(object, statistics=statistics, years=years,
-          metrics=metrics, type=type, ...)
+          metrics=metrics, ...)
       } else {
         perf <- performance(object, statistics=statistics,
-          metrics=metrics, type=type, ...)
+          metrics=metrics, ...)
       }
     } else {
 
@@ -242,14 +241,43 @@ setMethod("[", signature(x="FLmses", i="ANY", j="missing", drop="ANY"),
 #' @rdname FLmses-class
 setMethod("tracking", signature(object="FLmses"),
   function(object, ...) {
-    
-    # COMBINE tracking from each FLmse
+
+    # GET mp (and label, if any) of each FLmse
+    ids <- .runIds(object)
+
+    # COMBINE tracking from each FLmse, keyed by mp
     track <- rbindlist(setNames(lapply(object@.Data, tracking),
-      nm=names(object)), idcol="run")
-    
+      nm=ids$mp), idcol="mp")
+
+    if("label" %in% colnames(ids))
+      track[, label := ids$label[match(mp, ids$mp)]]
+
     return(track)
   }
 )
+
+# MP, and label if available, of each FLmse in object, in its order. Taken from
+# the stored performance table, matching labels to names, else by order of mp
+.runIds <- function(object) {
+
+  nms <- names(object)
+  perf <- slot(object, "performance")
+
+  if(nrow(perf) == 0 || !"mp" %in% colnames(perf))
+    return(data.table(mp=nms))
+
+  cols <- intersect(c("mp", "label"), colnames(perf))
+  ids <- unique(perf[, cols, with=FALSE])
+  ids[, (cols) := lapply(.SD, as.character), .SDcols=cols]
+
+  if("label" %in% cols && all(nms %in% ids$label))
+    return(ids[match(nms, ids$label)])
+
+  if(nrow(ids) == length(nms))
+    return(ids)
+
+  data.table(mp=nms)
+}
 # }}}
 
 # compare {{{
