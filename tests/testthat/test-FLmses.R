@@ -71,6 +71,9 @@ test_that("tracking(FLmses) takes mp and label from the performance table", {
 
   expect_setequal(unique(track$mp), c("test_runA", "test_runB"))
   expect_setequal(unique(track$label), c("runA", "runB"))
+  expect_true("om" %in% colnames(track))
+  expect_equal(colnames(track)[1:8], c("om", "biol", "mp", "year", "metric",
+    "iter", "data", "label"))
 })
 
 test_that("tracking(FLmses) uses the names as mp without performance", {

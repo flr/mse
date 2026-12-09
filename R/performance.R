@@ -51,24 +51,24 @@ globalVariables(c(".", "data", "mp", "om", "run", "statistic", "age", "unit",
     return(invisible(x))
 
   # DEFINE standard columns and their types
-  standard_cols <- c('om', 'biol', 'year', 'statistic', 'name', 'iter',
-    'data', 'mp', 'label', 'desc')
+  standard_cols <- c('om', 'biol', 'mp', 'year', 'statistic', 'iter', 'data',
+    'name', 'desc', 'label')
   standard_types <- list(
     om = "character",
     biol = "character",
+    mp = "character",
     year = "integer",
     statistic = "character",
-    name = "character",
     iter = "integer",
     data = "numeric",
-    mp = "character",
-    label = "character",
-    desc = "character"
+    name = "character",
+    desc = "character",
+    label = "character"
   )
 
-  # ADD missing standard columns if requested
+  # ADD missing standard columns if requested, except optional label
   if(add_missing) {
-    missing_cols <- setdiff(standard_cols, colnames(x))
+    missing_cols <- setdiff(setdiff(standard_cols, colnames(x)), "label")
     if(length(missing_cols) > 0) {
       for(col in missing_cols) {
         type <- standard_types[[col]]
@@ -486,6 +486,7 @@ setMethod("performance", signature(x="FLmse"),
     if(missing(statistics) & missing(refpts) & !is.null(res)) {
       if(is(om(x), "FLom"))
         res[, biol := name(stock(om(x)))]
+      .standardizeDT(res)
       return(res[])
 
     } else {
@@ -694,6 +695,9 @@ setMethod("performance", signature(x="FLmses"),
         if (is.null(label)) vector("list", n) else as.list(label)),
         fill=TRUE)
     }
+
+    # STANDARDIZE column order
+    .standardizeDT(res)
 
     # FILTER rows
     keep <- NULL
@@ -930,6 +934,7 @@ if(all(unlist(lapply(x, is, 'FLmses')))) {
         do.call(performance, call)
       }, i=x, j=names(x)), fill=TRUE)
 
+      .standardizeDT(res)
       return(res[])
     }
  

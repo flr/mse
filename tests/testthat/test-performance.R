@@ -333,6 +333,19 @@ test_that("mp defaults to the names of the FLmse elements", {
   expect_setequal(unique(result$mp), c("runA", "runB"))
 })
 
+test_that("performance table has standard columns first, in order", {
+  x <- FLmses(runA=flmse, runB=flmse)
+  result <- performance(x, statistics=statistics["FMSY"], mp="test")
+  expect_equal(colnames(result)[1:10],
+    c("om", "biol", "mp", "year", "statistic", "iter", "data", "name", "desc",
+      "label"))
+
+  result <- performance(metrics(flom), statistics=statistics["C"],
+    refpts=refpts(flom), om="ple", mp="test")
+  expect_equal(colnames(result)[1:9],
+    c("om", "biol", "mp", "year", "statistic", "iter", "data", "name", "desc"))
+})
+
 test_that("performance(FLmses) filters rows by label", {
   x <- FLmses(runA=flmse, runB=flmse)
   result <- performance(x, label == "runB", statistics=statistics["FMSY"],

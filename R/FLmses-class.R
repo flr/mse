@@ -249,24 +249,31 @@ setMethod("tracking", signature(object="FLmses"),
     track <- rbindlist(setNames(lapply(object@.Data, tracking),
       nm=ids$mp), idcol="mp")
 
-    if("label" %in% colnames(ids))
-      track[, label := ids$label[match(mp, ids$mp)]]
+    # ADD the other identifiers (om, label) of each mp
+    for(col in setdiff(colnames(ids), "mp"))
+      track[, (col) := ids[[col]][match(mp, ids$mp)]]
 
-    return(track)
+    # SET column order
+    setcolorder(track, intersect(c("om", "biol", "mp", "year", "metric",
+      "iter", "data", "label"), names(track)))
+
+    return(track[])
   }
 )
 
-# MP, and label if available, of each FLmse in object, in its order. Taken from
-# the stored performance table, matching labels to names, else by order of mp
+# GET mp and label, if available, of each FLmse.
 .runIds <- function(object) {
 
+  # GET names and data.table
   nms <- names(object)
   perf <- slot(object, "performance")
 
+  # IF perf empty or no mp col
   if(nrow(perf) == 0 || !"mp" %in% colnames(perf))
     return(data.table(mp=nms))
 
-  cols <- intersect(c("mp", "label"), colnames(perf))
+  # SELECt columns
+  cols <- intersect(c("om", "mp", "label"), colnames(perf))
   ids <- unique(perf[, cols, with=FALSE])
   ids[, (cols) := lapply(.SD, as.character), .SDcols=cols]
 

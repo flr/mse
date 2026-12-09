@@ -360,6 +360,10 @@ mp <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
   # SET as ordered factor
   tracking[, metric := factor(metric, levels = metric_order, ordered = TRUE)]
 
+  # SET column order
+  setcolorder(tracking, intersect(c("biol", "year", "metric", "iter", "data"),
+    names(tracking)))
+
   # END year print
   if(verbose) cat("\n")
 

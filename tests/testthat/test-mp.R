@@ -140,6 +140,10 @@ test_that("mps() tracking combines correctly", {
   expect_s3_class(track, "data.table")
   expect_true("mp" %in% colnames(track))
   expect_equal(length(unique(track$mp)), 2)
+  expect_equal(colnames(track)[1:6], c("biol", "mp", "year", "metric", "iter",
+    "data"))
+  expect_equal(colnames(tracking(result[[1]]))[1:5],
+    c("biol", "year", "metric", "iter", "data"))
 })
 
 # }}}
