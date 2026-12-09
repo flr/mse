@@ -1,3 +1,30 @@
+ mse 2.4.14.9019
+
+ NEW FEATURES
+
+- `compare()` methods for FLmse and FLmses objects. Tracking metrics `pid` and `time` are ignored in the comparison.
+- `performance(FLmses)` accepts filters on any performance column, e.g. `performance(runs, statistic == "SB")`.
+- `performance(FLmses)` accepts `period` to average over one or several named periods.
+- `performance(FLmses)` adds a `label` column with the name of each FLmse, so results can be identified even when MPs repeat.
+- `c(FLmses, FLmses)` merges the performance tables of both objects.
+- `[` on FLmses subsets the performance table to the selected runs, matching by `label` when present.
+- `performance<-` accepts a data.frame for FLmses objects.
+- `mps()` accepts a list of options for longer arguments.
+
+ USER-VISIBLE CHANGES
+
+- `c()` on FLmses rejects arguments that are not FLmses objects, and stops if an `mp` (or `mp` and `label`, when both tables have it) repeats across the objects.
+- `FLmses()` accepts FLo objects, converting each to a run.
+- The default `fy` in `mps()` is set from the maximum year of the operating model.
+- `mps()` checks module options.
+- `tracking(FLmses)` adds the object name of each run.
+- `performance(FLmse)` improved to take extra arguments.
+
+ BUG FIXES
+
+- `c()` on FLmses with an empty performance table no longer fails.
+- `performance(FLmses)` stops with an error when a given `mp` is not unique per FLmse.
+
  mse 2.4.14
 
  BUG FIXES
