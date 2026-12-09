@@ -24,8 +24,6 @@ performance(x, ...) <- value
   years = setNames(nm = dimnames(x[[1]])$year[-1]),
   om = character(0),
   mp = NULL,
-  type = NULL,
-  run = NULL,
   ...
 )
 
@@ -55,8 +53,6 @@ performance(x, ...) <- value
   years = dimnames(om(x))$year[-1],
   om = name(x@om),
   mp = NULL,
-  type = NULL,
-  run = NULL,
   control = FALSE,
   ...
 )
@@ -113,12 +109,8 @@ Defaults to last year of input if omitted.
 \item{om}{Optional name for the operating model.}
 
 \item{mp}{Optional MP identifier, a long description of the MP used. For
-\code{FLmses}, one value (pasted with the labels) or one per FLmse. Defaults to
+\code{FLmses}, one value (pasted with the names) or one per FLmse. Defaults to
 the label, or MP1, MP2, ... Must be unique per FLmse.}
-
-\item{type}{Deprecated, use \code{mp}. Combined with \code{run} into \code{mp}.}
-
-\item{run}{Deprecated, use \code{mp}.}
 
 \item{metrics}{Optional metrics object for FLStock/FLStocks input. Can be:
 \itemize{

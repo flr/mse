@@ -14,11 +14,11 @@
 ## USER-VISIBLE CHANGES
 
 - `performance` tables, including those stored in FLmses, have their standard columns first, in the order `om, biol, mp, year, statistic, iter, data, name, desc, label`, followed by any extra columns. `label` is only present when available.
-- `performance()` no longer returns `type` and `run` columns. `mp` is now the long identifier of each MP, unique per FLmse, and `label` is an optional short name used in plots. Arguments `type` and `run` are deprecated: they are warned about and combined into `mp`.
-- `performance(FLmses)` builds `mp` from a single `mp` value pasted with the labels, or from one `mp` per FLmse, defaulting to the labels or names.
+- `performance()` no longer returns `type` and `run` columns. `mp` is now the long identifier of each MP, unique per FLmse, and `label` is an optional short name used in plots. Arguments `type` and `run` have been removed: use `mp`.
+- `performance(FLmses)` builds `mp` from a single `mp` value pasted with the names of the FLmse, or from one `mp` per FLmse, defaulting to the label or names. A single `label` is pasted with the names too.
 - `tracking(FLmses)` identifies each run by its `mp`, and adds `om` and `label` when the performance table has them. It replaces the `run` column. Columns are ordered `om, biol, mp, year, metric, iter, data, label`.
 - The tracking table of an FLmse, set by `mp()`, has `biol, year, metric, iter, data` as its first columns.
-- `mps()` argument `type` is deprecated: the names of the runs are used as `mp`, prefixed by `type` if given.
+- `mps()` no longer has a `type` argument: the names of the runs are used as `mp`.
 - `performance(list(FLo))` pastes a given `mp` with the names of the list.
 - `c()` on FLmses rejects arguments that are not FLmses objects, and stops if an `mp` (or `mp` and `label`, when both tables have it) repeats across the objects.
 - `FLmses()` accepts FLo objects, converting each to a run.

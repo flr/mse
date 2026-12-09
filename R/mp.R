@@ -207,7 +207,7 @@ mp <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
   # BUILD data.table
   tracking <- do.call(CJ, list(biol=bnames,
     metric=c(metric, steps[steps %in% names(ctrl)], "fb", "fwd", "time", "pid"),
-    year=vy,
+    year=as.integer(vy),
     # TODO: SEASONAL management?
     # season="all",
     iter=1:args$it,
@@ -1244,8 +1244,6 @@ setMethod("goFish", signature(om="FLombf"),
 #'   \code{performance()}. Required when \code{perf = TRUE}.
 #' @param metrics A list of metric functions passed to \code{performance()}.
 #'   Defaults to \code{NULL}.
-#' @param type Deprecated, use the names of the runs as `mp`. When given, it is
-#'   pasted before the names of the runs, as `mp`.
 #' @param names Optional character vector of names for the runs. If a single
 #'   string is given, it is prepended to the auto-generated names. If
 #'   \code{NULL}, names are constructed automatically from the module name,
@@ -1310,7 +1308,7 @@ setMethod("goFish", signature(om="FLombf"),
 #' @author Iago Mosqueira (WMR)
 
 mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
-  statistics=NULL, metrics=NULL, type=NULL, names=NULL,
+  statistics=NULL, metrics=NULL, names=NULL,
   progress=handlers(global = NA), parallel=TRUE,
   perf=!is.null(statistics), ...) {
 
@@ -1394,14 +1392,8 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
       names <- paste(names, onms, sep="-")
   }
 
-  # MP identifiers of the runs, the names of the runs (type is deprecated)
-  if (!is.null(type)) {
-    warning("'type' is deprecated, the names of the runs are used as 'mp'",
-      call.=FALSE)
-    names_mp <- paste(type, names, sep="_")
-  } else {
-    names_mp <- names
-  }
+  # MP identifiers of the runs: their names
+  names_mp <- names
 
   # LOOP over values
   # PARALLEL over MPs if workers >= options, else serial with parallel mp()

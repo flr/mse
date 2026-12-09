@@ -68,11 +68,9 @@ test_that("performance(FLQuants) with identifier arguments", {
   expect_true(all(result$mp == "test"))
 })
 
-test_that("performance(FLQuants) deprecates type and run, building mp", {
-  expect_warning(result <- performance(x, statistics=statistics["C"],
-    refpts=refpts(flom), om="ple", run="r00", type="test"), "deprecated")
-
-  expect_true(all(result$mp == "test_r00"))
+test_that("performance(FLQuants) no longer accepts type and run", {
+  expect_error(performance(x, statistics=statistics["C"],
+    refpts=refpts(flom), om="ple", run="r00", type="test"), "removed")
 })
 
 test_that("performance(FLQuants) returns no NA data values", {
@@ -222,6 +220,16 @@ test_that("performance(FLmse) accepts reference point overrides", {
     performance(flmse, statistics=statistics["FMSY"])$data / 2)
 })
 
+test_that("performance(FLmse) does not depend on the order of tracking columns", {
+  x <- flmse
+  track <- copy(tracking(x))
+  setcolorder(track, c("biol", "year", "metric", "iter", "data"))
+  tracking(x) <- track
+
+  expect_equal(performance(x, statistics=statistics["FMSY"])$data,
+    performance(flmse, statistics=statistics["FMSY"])$data)
+})
+
 test_that("performance(FLmse) with metrics", {
   result <- performance(flmse, statistics=statistics['green'],
     mp="test_r00", metrics=list(SB=ssb, F=fbar))
@@ -315,7 +323,12 @@ test_that("a single mp is pasted with the labels, or the names", {
 
   result <- performance(x, statistics=statistics["FMSY"], mp="test",
     label=c("first", "second"))
-  expect_setequal(unique(result$mp), c("test_first", "test_second"))
+  expect_setequal(unique(result$mp), c("test_runA", "test_runB"))
+
+  result <- performance(x, statistics=statistics["FMSY"], mp="test",
+    label="set")
+  expect_setequal(unique(result$label), c("set_runA", "set_runB"))
+  expect_setequal(unique(result$mp), c("test_runA", "test_runB"))
 })
 
 test_that("mp given per FLmse is used as is, and must be unique", {
