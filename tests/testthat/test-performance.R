@@ -215,6 +215,16 @@ test_that("performance(FLmse) accepts reference point overrides", {
     performance(flmse, statistics=statistics["FMSY"])$data / 2)
 })
 
+test_that("performance(FLmse) does not depend on the order of tracking columns", {
+  x <- flmse
+  track <- copy(tracking(x))
+  setcolorder(track, c("biol", "year", "metric", "iter", "data"))
+  tracking(x) <- track
+
+  expect_equal(performance(x, statistics=statistics["FMSY"])$data,
+    performance(flmse, statistics=statistics["FMSY"])$data)
+})
+
 test_that("performance(FLmse) with metrics", {
   result <- performance(flmse, statistics=statistics['green'],
     run="r00", type="test", metrics=list(SB=ssb, F=fbar))
