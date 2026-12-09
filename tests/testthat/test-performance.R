@@ -267,6 +267,65 @@ test_that("performance(FLmses) accepts shared reference point overrides", {
 })
 # }}}
 
+# -- TEST: performance(FLmses) mp and label columns {{{
+
+context("performance: FLmses mp and label columns")
+
+test_that("performance(FLmses) adds label with the name of each FLmse", {
+  x <- FLmses(runA=flmse, runB=flmse)
+  result <- performance(x, statistics=statistics["FMSY"], type="test")
+
+  expect_true(all(c("mp", "label") %in% colnames(result)))
+  expect_setequal(unique(result$label), c("runA", "runB"))
+})
+
+test_that("label identifies the results of each FLmse, one mp per label", {
+  result <- performance(flmses, statistics=statistics["FMSY"], type="test")
+
+  expect_setequal(unique(result$label), names(flmses))
+
+  counts <- result[, list(n=length(unique(mp))), by=label]
+  expect_true(all(counts$n == 1))
+})
+
+test_that("label tells apart identical FLmse elements, mp does not", {
+  x <- FLmses(runA=flmse, runB=flmse)
+  result <- performance(x, statistics=statistics["FMSY"], type="test")
+
+  a <- result[label == "runA"]
+  b <- result[label == "runB"]
+
+  expect_gt(nrow(a), 0)
+  expect_equal(nrow(a), nrow(b))
+  expect_equal(a$data, b$data)
+  expect_equal(length(unique(result$mp)), 2)
+})
+
+test_that("performance(FLmses) filters rows by label", {
+  x <- FLmses(runA=flmse, runB=flmse)
+  result <- performance(x, label == "runB", statistics=statistics["FMSY"],
+    type="test")
+
+  expect_gt(nrow(result), 0)
+  expect_setequal(unique(result$label), "runB")
+})
+
+test_that("performance(FLmses) takes a label argument per FLmse", {
+  x <- FLmses(runA=flmse, runB=flmse)
+  result <- performance(x, statistics=statistics["FMSY"], type="test",
+    label=c("first", "second"))
+
+  expect_setequal(unique(result$label), c("first", "second"))
+})
+
+test_that("label is kept when the performance table is stored in FLmses", {
+  x <- FLmses(runA=flmse, runB=flmse)
+  performance(x) <- performance(x, statistics=statistics["FMSY"], type="test")
+
+  expect_setequal(unique(performance(x)$label), c("runA", "runB"))
+})
+# }}}
+
 # -- TEST: performance(list) - list(FLo) {{{
 
 context("performance: list(FLo) method")

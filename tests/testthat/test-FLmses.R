@@ -133,15 +133,14 @@ test_that("$ assignment works for FLmses", {
 
 context("FLmses: c() method with various object types")
 
-test_that("c(FLmses, FLmses) combines two FLmses objects", {
-  # Create second FLmses
-  flmses2 <- flmses
-  
-  # Combine
-  result <- c(flmses, flmses2)
-  
-  expect_s4_class(result, "FLmses")
-  expect_equal(length(result), length(flmses) + length(flmses2))
+test_that("c(FLmses, FLmses) stops on repeated mp when no label column", {
+  # Stored table without label: the same mp in both sets is a repeat
+  p <- performance(flmses, statistics=statistics["FMSY"], type="test")
+  p[, label := NULL]
+  x <- flmses
+  performance(x) <- p
+
+  expect_error(c(x, x), "Repeated mp and label")
 })
 
 test_that("c(FLmses, FLmses) preserves names of original objects", {
@@ -172,6 +171,64 @@ test_that("c(FLmses, FLo) is rejected", {
 
 test_that("c() rejects mixed FLmses and non-FLmses arguments", {
   expect_error(c(flmses, flmses, flom), "must be FLmses")
+})
+
+# }}}
+
+# -- TEST: performance table kept by c() and [ {{{
+
+context("FLmses: performance table with c() and [")
+
+with_perf <- function(x) {
+  performance(x) <- performance(x, statistics=statistics["FMSY"], type="test")
+  x
+}
+
+test_that("c() keeps the performance rows of both FLmses", {
+  x <- with_perf(FLmses(run1=flmse))
+  y <- with_perf(FLmses(run2=flmse))
+
+  z <- c(x, y)
+
+  expect_equal(nrow(performance(z)),
+    nrow(performance(x)) + nrow(performance(y)))
+  expect_setequal(unique(performance(z)$label), c("run1", "run2"))
+})
+
+test_that("c() keeps performance when one FLmses has none", {
+  x <- with_perf(FLmses(run1=flmse))
+
+  z <- c(FLmses(run0=flmse), x)
+
+  expect_equal(nrow(performance(z)), nrow(performance(x)))
+  expect_setequal(unique(performance(z)$label), "run1")
+})
+
+test_that("c() stops when mp and label repeat across FLmses", {
+  x <- with_perf(FLmses(run1=flmse))
+
+  expect_error(c(x, x), "Repeated mp and label")
+})
+
+test_that("[ keeps only the performance rows of the selected FLmses", {
+  x <- with_perf(FLmses(run1=flmse, run2=flmse, run3=flmse))
+
+  y <- x["run2"]
+  expect_setequal(unique(performance(y)$label), "run2")
+  expect_equal(unique(performance(y)$mp),
+    unique(performance(x)[label == "run2"]$mp))
+
+  w <- x[c(1, 3)]
+  expect_setequal(unique(performance(w)$label), c("run1", "run3"))
+  expect_equal(nrow(performance(w)),
+    nrow(performance(x)[label %in% c("run1", "run3")]))
+})
+
+test_that("[ works on an FLmses built with c()", {
+  z <- c(with_perf(FLmses(run1=flmse)), with_perf(FLmses(run2=flmse)))
+
+  expect_setequal(unique(performance(z["run2"])$label), "run2")
+  expect_setequal(unique(performance(z[2])$label), "run2")
 })
 
 # }}}
