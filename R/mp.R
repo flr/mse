@@ -351,8 +351,7 @@ mp <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
     "time", "pid"
   )
   
-  # ADD any user-defined or module-added metrics not in the standard list
-  # These will appear after the standard metrics in the order they appear
+  # ADD user-defined or module-added metrics
   current_metrics <- unique(tracking$metric)
   extra_metrics <- setdiff(current_metrics, metric_order)
   metric_order <- c(metric_order, extra_metrics)
