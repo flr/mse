@@ -238,13 +238,17 @@ setMethod("plot", signature(x="FLombf", y="list"),
 
     # COMBINE by biol
     stks <- lapply(seq(oms), function(i)
-      FLStocks(c(list(oms[[i]]), lapply(mses, "[[", i)))
+      FLStocks(setNames(c(list(oms[[i]]), lapply(mses, "[[", i)),
+        nm=c(name(x), names(mses))))
     )
 
     if(length(stks) == 1)
       .plotom(stks[[1]], window=window, ...)
     else
-      Reduce("|", lapply(stks, .plotom, window=window))
+      Reduce("|", lapply(seq_along(stks), function(i)
+      .plotom(stks[[i]], window=window) + ggtitle(names(biols(x))[i]))) +
+        patchwork::plot_layout(guides = "collect")
+
   })
 # }}}
 
@@ -275,6 +279,5 @@ setMethod("plot", signature(x="FLmse", y="missing"),
  
   # PLOT FLStocks
   plot(FLStocks(stocks), ...)
-
 }
 # }}}

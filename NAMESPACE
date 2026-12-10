@@ -32,6 +32,7 @@ importFrom("ggrepel",
   "geom_label_repel")
 
 importFrom("patchwork",
+  "plot_layout",
   "wrap_plots")
 
 importFrom("foreach",
