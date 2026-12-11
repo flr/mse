@@ -7,6 +7,8 @@
 #
 # Distributed under the terms of the European Union Public Licence (EUPL) V.1.1.
 
+globalVariables(c("label"))
+
 # FLmse {{{
 
 #' FLmse class
@@ -19,7 +21,7 @@
 #'
 #' @section Slots:
 #' \describe{
-#' \item{om}{FLo. The operating model used by the simulation.}
+#' \item{om}{The operating model used by the simulation. Of a class inherting from `FLo`.}
 #' \item{tracking}{FLQuants. Tracking structure used to record decisions and diagnostics.}
 #' \item{control}{mpCtrl. Management procedure control used for the run.}
 #' \item{oem}{FLoem. Observation error model configuration.}
@@ -34,7 +36,7 @@
 #' \dontrun{
 #' # construct minimal FLmse
 #' fm <- methods::new("FLmse")
-#' om(fm) <- methods::new("FLo")
+#' om(fm) <- methods::new("FLom")
 #' }
 
 
@@ -48,13 +50,16 @@
 #'    \item{tracking}{\code{FLQuant} with record of decisions made during the mp cycle.}
 #'    \item{args}{\code{list} with assorted arguments required to run the MSE cycle.}
 #'  }
+#' @param biol Name or index of the biological stock, character or numeric.
+#' @param i Iteration number or name.
+#' @param object,obj,name An FLmse object.
+#' @param metrics Metrics to compute, as passed to `performance()`.
 #' @template Accessors
 #' @template Constructors
 #' @docType class
 #' @name FLmse-class
 #' @rdname FLmse-class
 #' @aliases FLmse-class
-#' @examples
 #'
 
 FLmse <- setClass("FLmse",
@@ -72,7 +77,7 @@ FLmse <- setClass("FLmse",
 )
 
 #' @rdname FLmse-class
-#' @template bothargs
+#' @param ... Further arguments passed to the constructor.
 #' @aliases FLmse FLmse-methods
 setGeneric("FLmse")
 
@@ -197,12 +202,15 @@ setReplaceMethod("args", signature("FLmse", "list"), function(object, value){
 
 # @om accessors {{{
 
+#' @rdname FLmse-class
 setMethod("stock", "FLmse", function(object) stock(om(object)))
 
+#' @rdname FLmse-class
 setMethod("biols", "FLmse", function(object) biol(om(object)))
 
 setMethod("sr", "FLmse", function(object) sr(om(object)))
 
+#' @rdname FLmse-class
 setMethod("refpts", "FLmse", function(object) refpts(om(object)))
 
 # }}}
@@ -257,11 +265,13 @@ setMethod("summary", signature(object="FLmse"),
 
 # metrics {{{
 
+#' @rdname FLmse-class
 setMethod("metrics", signature(object="FLmse", metrics="ANY"),
   function(object, metrics) {
     metrics(om(object), metrics)
 })
 
+#' @rdname FLmse-class
 setMethod("metrics", signature(object="FLmse", metrics="missing"),
   function(object) {
     metrics(om(object))
@@ -269,12 +279,15 @@ setMethod("metrics", signature(object="FLmse", metrics="missing"),
 
 # standard metrics
 
+#' @rdname FLmse-class
 setMethod("ssb", "FLmse", function(object) ssb(om(object)))
 
+#' @rdname FLmse-class
 setMethod("catch", "FLmse", function(object) catch(om(object)))
 
 setMethod("fbar", "FLmse", function(object) fbar(om(object)))
 
+#' @rdname FLmse-class
 setMethod("rec", "FLmse", function(object) rec(om(object)))
 
 # }}}
@@ -289,6 +302,7 @@ setMethod("time", signature(x="FLmse"),
 # }}}
 
 # iter {{{
+#' @rdname FLmse-class
 setMethod("iter", signature(obj="FLmse"),
   function(obj, i) {
 
@@ -306,6 +320,7 @@ setMethod("iter", signature(obj="FLmse"),
 # }}}
 
 # dims {{{
+#' @rdname FLmse-class
 setMethod("dims", signature(obj="FLmse"),
   function(obj) {
     dims(om(obj))
@@ -324,3 +339,14 @@ setMethod("window", signature(x="FLmse"),
     return(x)
   }
 ) # }}}
+
+# compare {{{
+setMethod("compare", signature(result = "FLmse", target = "FLmse"),
+  function(result, target) {
+
+  slot(result, "tracking") <- slot(result, "tracking")[!metric %in% c("pid", "time")]
+  slot(target, "tracking") <- slot(target, "tracking")[!metric %in% c("pid", "time")]
+  
+  all.equal(result, target)
+})
+# }}}

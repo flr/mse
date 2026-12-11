@@ -7,16 +7,21 @@
 \alias{initialize,FLiem-method}
 \alias{FLiem-methods}
 \alias{iter,FLiem-method}
+\alias{iter,NULL-method}
 \title{S4 class \code{FLiem}}
 \usage{
 \S4method{initialize}{FLiem}(.Object, ...)
 
 \S4method{iter}{FLiem}(obj, i)
+
+\S4method{iter}{NULL}(obj, i)
 }
 \arguments{
-\item{...}{additional argument list that might never be used}
+\item{.Object, obj}{An FLiem object.}
 
-\item{object}{object of relevant class (see signature of method)}
+\item{...}{Further arguments passed to the initialize method.}
+
+\item{i}{Iteration number or name, passed to \code{FLCore::iter()}.}
 }
 \description{
 The \code{FLiem} class stores the information relative to the implementation error model of the MSE.
@@ -28,17 +33,6 @@ The \code{FLiem} class stores the information relative to the implementation err
 
 \item{\code{args}}{Arguments to be used when \code{method} is called, class list.}
 }}
-
-\section{Accessors}{
-
-All slots in the class have accessor and replacement methods defined that
-allow retrieving and substituting individual slots.
-
-The values passed for replacement need to be of the class of that slot.
-A numeric vector can also be used when replacing FLQuant slots, and the
-vector will be used to substitute the values in the slot, but not its other
-attributes.
-}
 
 \section{Constructor}{
 

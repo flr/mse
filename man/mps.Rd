@@ -13,7 +13,6 @@ mps(
   args,
   statistics = NULL,
   metrics = NULL,
-  type = character(1),
   names = NULL,
   progress = handlers(global = NA),
   parallel = TRUE,
@@ -46,13 +45,12 @@ random seed for reproducibility.}
 \item{metrics}{A list of metric functions passed to \code{performance()}.
 Defaults to \code{NULL}.}
 
-\item{type}{Character string specifying the type of performance output.
-Passed to \code{performance()}. Defaults to \code{character(1)}.}
-
 \item{names}{Optional character vector of names for the runs. If a single
 string is given, it is prepended to the auto-generated names. If
 \code{NULL}, names are constructed automatically from the module name,
 argument name(s), and rounded values.}
+
+\item{progress}{Progress reporting handler, see \code{progressr}.}
 
 \item{parallel}{Logical. Should individual MP runs be parallelised using
 \code{future}/\code{doFuture}? Defaults to \code{TRUE}. Ignored if only
@@ -115,6 +113,9 @@ res <- mps(om, oem = oem, control = control, args = list(iy = 2021),
 # Run without performance statistics, returning FLmses
 res <- mps(om, oem = oem, control = control, args = list(iy = 2021),
   hcr = list(Ftarget = c(0.2, 0.3, 0.4)))
+# Modify more than one element of the hcr module
+res <- mps(om, oem = oem, control = control, args = list(iy = 2021),
+  hcr = list(Ftarget = c(0.2, 0.3, 0.4), Btrigger = c(5000, 10000, 20000)))
 }
 }
 \seealso{

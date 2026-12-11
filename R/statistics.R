@@ -39,15 +39,15 @@
 #'   \item{SB}{Spawner biomass in tonnes (\eqn{SB}), from the `SB` metric.}
 #'   \item{SB0}{Spawner biomass relative to unfished (\eqn{SB/SB0}), requires the `SB0` refpt.}
 #'   \item{minSB0}{Minimum spawner biomass relative to unfished (\eqn{min(SB/SB0)}) requires the `SB0` refpt..}
-#'   \item{SBMSY}{Spawner biomass relative to \eqn{SB[MSY]} (\eqn{SB/SB[MSY]}) requires the `SBMSY` refpt..}
+#'   \item{SBMSY}{Spawner biomass relative to \eqn{SB[MSY]} (\eqn{SB/SB[MSY]}) requires the `SBMSY` refpt.}
 #'   \item{R}{Recruitment (\eqn{R}), from the `R` metric.}
 #'   \item{F}{Fishing mortality (\eqn{F}), from the `F` metric.}
 #'   \item{Ftarget}{Fishing mortality relative to target (\eqn{F/F[target]}) requires the `Ftarget` refpt.}
 #'   \item{FMSY}{Fishing mortality relative to \eqn{F[MSY]} (\eqn{F/F[MSY]}) requires the `FMSY` refpt.}
 #'   \item{green}{Probability of being in the Kobe green quadrant (\eqn{P(Green)}),  requires the `SBMSY` and `FMSY` refpts.}
 #'   \item{orange}{Probability of being in the Kobe orange quadrant (\eqn{P(Orange)}),  requires the `SBMSY` and `FMSY` refpts.}
-#'   \item{yellow}{Probability of bein,  requires the `SBMSY` and `FMSY` refptsg in the Kobe yellow quadrant (\eqn{P(Yellow)}),  requires the `SBMSY` and `FMSY` refpts.}
-#' #'   \item{red}{Probability of being in the Kobe red quadrant (\eqn{P(Red)}),  requires the `SBMSY` and `FMSY` refpts.}
+#'   \item{yellow}{Probability of being in the Kobe yellow quadrant (\eqn{P(Yellow)}),  requires the `SBMSY` and `FMSY` refpts.}
+#'   \item{red}{Probability of being in the Kobe red quadrant (\eqn{P(Red)}),  requires the `SBMSY` and `FMSY` refpts.}
 #'   \item{PSBMSY}{Probability that spawner biomass is greater than or equal to \eqn{SB[MSY]} (\eqn{P(SB>=SB[MSY])}),  requires the `SBMSY` refpt.}
 #'   \item{PSBlim}{Probability that spawner biomass is above \eqn{SB[lim]} (\eqn{P(SB>SB[lim])}),  requires the `SBlim` refpt.}
 #'   \item{PSB20B0}{Probability that spawner biomass is above 20% of \eqn{SB0} (\eqn{P(SB > 0.20 %*% SB0)}),  requires the `SB0`refpt.}

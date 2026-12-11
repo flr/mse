@@ -7,6 +7,14 @@ Modify on the fly the arguments on any mpCtrl module}
 \usage{
 setcontrol(control, ...)
 }
+\arguments{
+\item{control}{An mpCtrl object with the MP modules to modify.}
+
+\item{...}{Named arguments, one per module, with the arguments to set.}
+}
+\value{
+The modified mpCtrl object.
+}
 \description{
 DEFINITION
 }

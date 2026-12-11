@@ -44,9 +44,10 @@
 #' @param dlow A limit for the decrease in the output variable, e.g. 0.85 for a maximum decrease of 15%, numeric. No limit is applied if NULL.
 #' @param dupp A limit for the increase in the output variable, e.g. 1.15 for a maximum increase of 15%, numeric. No limit is applied if NULL.
 #' @param all If `TRUE`, upper and lower limits (`dupp` and `dlow`) are applied unconditionally, otherwise only when metric > trigger, logical.
-#' @param initial. Initial value of 'output' to use when applying 'dlow' and 'dupp' limits, numeric of FLQuant.
+#' @param initial Initial value of 'output' to use when applying 'dlow' and 'dupp' limits, numeric of FLQuant. of 'output' to use when applying 'dlow' and 'dupp' limits, numeric of FLQuant.
 #' @param args A list containing dimensionality arguments, passed on by mp().
 #' @param tracking An FLQuant used for tracking indicators, intermediate values, and decisions during MP evaluation.
+#' @param ... Unused.
 #'
 #' @return A list containing elements 'ctrl', a fwdControl object, and 'tracking'.
 #' Three elements in *tracking* report on the steps inside *hockeystick.hcr*:

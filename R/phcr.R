@@ -8,6 +8,22 @@
 # Distributed under the terms of the European Union Public Licence (EUPL) V.1.1.
 
 # movingF.phcr {{{
+#' Moving F parametric harvest control rule
+#'
+#' Sets the harvest control rule parameter as the fishing mortality at a
+#' reference point (e.g. F0.1), recomputed every `interval` years from the
+#' stock. A stock-recruitment model is fitted if `model` is given.
+#'
+#' @param stk An FLStock object.
+#' @param frp Name of the reference point used as target, e.g. `"f0.1"`.
+#' @param model Stock-recruitment model used to compute the reference point.
+#'   If missing, the reference point is computed without a stock-recruitment fit.
+#' @param interval Number of years between updates of the parameter.
+#' @param args A list with `ay` (assessment year) and `iy` (initial year).
+#' @param hcrpars Harvest control rule parameters, returned if no update is made.
+#' @param tracking Tracking information, returned unchanged.
+#'
+#' @return A list with `hcrpars`, the updated parameter, and `tracking`.
 movingF.phcr <- function(stk, frp="f0.1", model="missing", interval, args, hcrpars, tracking) {
 
   # args

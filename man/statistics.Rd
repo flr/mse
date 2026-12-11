@@ -20,7 +20,7 @@ A named list with elements of class list, each containing three elements: a form
 \item{red}{P(Red): Probability of being in Kobe red quadrant}
 \item{PSBMSY}{P(SB>=SB[MSY]): Probability of SB greater or equal to SBMSY}
 \item{PSBlim}{P(SB>SB[limit]): Probability that spawner biomass is above SBlim}
-\item{PSB20B0}{P(SB > 0.20 \%*\% SB[0]): Probability that spawner biomass is above 20\% SB\link{0}}
+\item{PSB20B0}{P(SB > 0.20 \%*\% SB[0]): Probability that spawner biomass is above 20\% SB[0]}
 \item{risk1}{mean(P(SB<B[limit])): ICES Risk 1, mean probability that spawner biomass is below Blim}
 \item{risk2}{once(P(SB<B[limit])): ICES Risk 2, probability that spawner biomass is above Blim once}
 \item{risk3}{max(P(SB>B[limit])): ICES Risk 3, max probability that spawner biomass is above Blim}
@@ -71,15 +71,15 @@ The statistics currently included are:
 \item{SB}{Spawner biomass in tonnes (\eqn{SB}), from the \code{SB} metric.}
 \item{SB0}{Spawner biomass relative to unfished (\eqn{SB/SB0}), requires the \code{SB0} refpt.}
 \item{minSB0}{Minimum spawner biomass relative to unfished (\eqn{min(SB/SB0)}) requires the \code{SB0} refpt..}
-\item{SBMSY}{Spawner biomass relative to \eqn{SB[MSY]} (\eqn{SB/SB[MSY]}) requires the \code{SBMSY} refpt..}
+\item{SBMSY}{Spawner biomass relative to \eqn{SB[MSY]} (\eqn{SB/SB[MSY]}) requires the \code{SBMSY} refpt.}
 \item{R}{Recruitment (\eqn{R}), from the \code{R} metric.}
 \item{F}{Fishing mortality (\eqn{F}), from the \code{F} metric.}
 \item{Ftarget}{Fishing mortality relative to target (\eqn{F/F[target]}) requires the \code{Ftarget} refpt.}
 \item{FMSY}{Fishing mortality relative to \eqn{F[MSY]} (\eqn{F/F[MSY]}) requires the \code{FMSY} refpt.}
 \item{green}{Probability of being in the Kobe green quadrant (\eqn{P(Green)}),  requires the \code{SBMSY} and \code{FMSY} refpts.}
 \item{orange}{Probability of being in the Kobe orange quadrant (\eqn{P(Orange)}),  requires the \code{SBMSY} and \code{FMSY} refpts.}
-\item{yellow}{Probability of bein,  requires the \code{SBMSY} and \code{FMSY} refptsg in the Kobe yellow quadrant (\eqn{P(Yellow)}),  requires the \code{SBMSY} and \code{FMSY} refpts.}
-#'   \item{red}{Probability of being in the Kobe red quadrant (\eqn{P(Red)}),  requires the \code{SBMSY} and \code{FMSY} refpts.}
+\item{yellow}{Probability of being in the Kobe yellow quadrant (\eqn{P(Yellow)}),  requires the \code{SBMSY} and \code{FMSY} refpts.}
+\item{red}{Probability of being in the Kobe red quadrant (\eqn{P(Red)}),  requires the \code{SBMSY} and \code{FMSY} refpts.}
 \item{PSBMSY}{Probability that spawner biomass is greater than or equal to \eqn{SB[MSY]} (\eqn{P(SB>=SB[MSY])}),  requires the \code{SBMSY} refpt.}
 \item{PSBlim}{Probability that spawner biomass is above \eqn{SB[lim]} (\eqn{P(SB>SB[lim])}),  requires the \code{SBlim} refpt.}
 \item{PSB20B0}{Probability that spawner biomass is above 20\% of \eqn{SB0} (\eqn{P(SB > 0.20 \%*\% SB0)}),  requires the \code{SB0}refpt.}

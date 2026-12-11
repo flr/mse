@@ -27,6 +27,8 @@ mp(
 
 \item{iem}{The implementation error model (IEM), an object of class \emph{FLiem}.}
 
+\item{control}{An \emph{mpCtrl} object, alias of \code{ctrl}.}
+
 \item{ctrl}{A control structure for the MP run, an object of class \emph{mpCtrl}.}
 
 \item{args}{MSE arguments, \emph{list}. Only 'iy', the intermediate (starting) year, is required.}
@@ -36,6 +38,14 @@ mp(
 \item{tracking}{Extra elements (rows) to add to the standard tracking \emph{FLQuant} in its first dimensions, \emph{character}. Elements can also be added by individual control modules.}
 
 \item{verbose}{Should output be verbose (year being executed) or not, \emph{logical}.}
+
+\item{progress}{Progress reporting handler, see \code{progressr}.}
+
+\item{parallel}{Logical. Should the iterations be run in parallel?}
+
+\item{window}{Logical. Should the output be trimmed to start in year \code{iy}?}
+
+\item{.DEBUG}{Logical. Enables debugging output for development.}
 }
 \value{
 An object of class \emph{FLmse}, trimmed to start in year \code{iy} unless \code{window} is set to\code{FALSE}.

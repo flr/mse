@@ -1,3 +1,35 @@
+# mse 2.4.15
+
+## NEW FEATURES
+
+- `compare()` methods for FLmse and FLmses objects. Tracking metrics `pid` and `time` are ignored in the comparison.
+- `performance(FLmses)` accepts filters on any performance column, e.g. `performance(runs, statistic == "SB")`.
+- `performance(FLmses)` accepts `period` to average over one or several named periods.
+- `performance(FLmses)` adds an optional `label` column, from the names of the FLmse elements or the `label` argument.
+- `c(FLmses, FLmses)` merges the performance tables of both objects.
+- `[` on FLmses subsets the performance table to the selected runs, matching by `label` when present.
+- `performance<-` accepts a data.frame for FLmses objects.
+- `mps()` accepts a list of options for longer arguments.
+
+## USER-VISIBLE CHANGES
+
+- `performance` tables, including those stored in FLmses, have their standard columns first, in the order `om, biol, mp, year, statistic, iter, data, name, desc, label`, followed by any extra columns. `label` is only present when available.
+- `performance()` no longer returns `type` and `run` columns. `mp` is now the long identifier of each MP, unique per FLmse, and `label` is an optional short name used in plots. Arguments `type` and `run` have been removed: use `mp`.
+- `performance(FLmses)` builds `mp` from a single `mp` value pasted with the names of the FLmse, or from one `mp` per FLmse, defaulting to the label or names. A single `label` is pasted with the names too.
+- `tracking(FLmses)` identifies each run by its `mp`, and adds `om` and `label` when the performance table has them. It replaces the `run` column. Columns are ordered `om, biol, mp, year, metric, iter, data, label`.
+- The tracking table of an FLmse, set by `mp()`, has `biol, year, metric, iter, data` as its first columns.
+- `mps()` no longer has a `type` argument: the names of the runs are used as `mp`.
+- `performance(list(FLo))` pastes a given `mp` with the names of the list.
+- `c()` on FLmses rejects arguments that are not FLmses objects, and stops if an `mp` (or `mp` and `label`, when both tables have it) repeats across the objects.
+- `FLmses()` accepts FLo objects, converting each to a run.
+- `mps()` checks module options.
+- `performance(FLmse)` improved to take extra arguments.
+
+## BUG FIXES
+
+- `c()` on FLmses with an empty performance table no longer fails.
+- `performance(FLmses)` stops with an error when a given `mp` is not unique per FLmse.
+
 # mse 2.4.14
 
 ## BUG FIXES

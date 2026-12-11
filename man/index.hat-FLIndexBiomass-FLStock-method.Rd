@@ -2,6 +2,7 @@
 % Please edit documentation in R/FLombf-class.R
 \name{index.hat,FLIndexBiomass,FLStock-method}
 \alias{index.hat,FLIndexBiomass,FLStock-method}
+\alias{index.hat}
 \title{Predicted index of abundance from abundance estimates}
 \usage{
 \S4method{index.hat}{FLIndexBiomass,FLStock}(object, stock)

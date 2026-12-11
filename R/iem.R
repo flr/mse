@@ -9,6 +9,21 @@
 
 # noise.iem {{{
 
+#' Add noise to the implementation of control targets
+#'
+#' Applies noise to the target values of a control object, to simulate
+#' errors in the implementation of management decisions.
+#'
+#' @param ctrl An FLasher `fwdControl` object with the targets.
+#' @param noise Noise values, either numeric or an FLQuant with dimensions
+#'   `year` and `iter`. If missing, no noise is added.
+#' @param multiplicative Logical. If `TRUE` (default) the noise multiplies
+#'   the target values, otherwise it is added to them.
+#' @param fishery Unused.
+#' @param args Additional arguments, unused.
+#' @param tracking Tracking information, returned unchanged.
+#'
+#' @return A list with `ctrl`, the updated control, and `tracking`.
 noise.iem <- function(ctrl, noise, multiplicative=TRUE, fishery=NULL,
   args, tracking){
 

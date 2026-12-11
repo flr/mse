@@ -45,6 +45,11 @@
 #' @param scenario Name of the scenario tested in this run, *character*.
 #' @param tracking Extra elements (rows) to add to the standard tracking *FLQuant* in its first dimensions, *character*. Elements can also be added by individual control modules.
 #' @param verbose Should output be verbose (year being executed) or not, *logical*.
+#' @param control An *mpCtrl* object, alias of `ctrl`.
+#' @param progress Progress reporting handler, see `progressr`.
+#' @param parallel Logical. Should the iterations be run in parallel?
+#' @param window Logical. Should the output be trimmed to start in year `iy`?
+#' @param .DEBUG Logical. Enables debugging output for development.
 #'
 #' @return An object of class *FLmse*, trimmed to start in year `iy` unless `window` is set to`FALSE`. 
 #'
@@ -202,7 +207,7 @@ mp <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
   # BUILD data.table
   tracking <- do.call(CJ, list(biol=bnames,
     metric=c(metric, steps[steps %in% names(ctrl)], "fb", "fwd", "time", "pid"),
-    year=vy,
+    year=as.integer(vy),
     # TODO: SEASONAL management?
     # season="all",
     iter=1:args$it,
@@ -346,14 +351,17 @@ mp <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
     "time", "pid"
   )
   
-  # ADD any user-defined or module-added metrics not in the standard list
-  # These will appear after the standard metrics in the order they appear
+  # ADD user-defined or module-added metrics
   current_metrics <- unique(tracking$metric)
   extra_metrics <- setdiff(current_metrics, metric_order)
   metric_order <- c(metric_order, extra_metrics)
   
   # SET as ordered factor
   tracking[, metric := factor(metric, levels = metric_order, ordered = TRUE)]
+
+  # SET column order
+  setcolorder(tracking, intersect(c("biol", "year", "metric", "iter", "data"),
+    names(tracking)))
 
   # END year print
   if(verbose) cat("\n")
@@ -369,6 +377,7 @@ mp <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
 
 # goFish(FLom) {{{
 
+#' @rdname goFish
 setMethod("goFish", signature(om="FLom"),
   function(om, fb, projection, oem, iem, tracking, ctrl, args,
     verbose, p, .DEBUG) {
@@ -705,6 +714,7 @@ setMethod("goFish", signature(om="FLom"),
 
 # goFish(FLombf) {{{
 
+#' @rdname goFish
 setMethod("goFish", signature(om="FLombf"),
   function(om, fb, projection, oem, iem, tracking, ctrl, args,
     verbose, p, .DEBUG) {
@@ -1233,12 +1243,11 @@ setMethod("goFish", signature(om="FLombf"),
 #'   \code{performance()}. Required when \code{perf = TRUE}.
 #' @param metrics A list of metric functions passed to \code{performance()}.
 #'   Defaults to \code{NULL}.
-#' @param type Character string specifying the type of performance output.
-#'   Passed to \code{performance()}. Defaults to \code{character(1)}.
 #' @param names Optional character vector of names for the runs. If a single
 #'   string is given, it is prepended to the auto-generated names. If
 #'   \code{NULL}, names are constructed automatically from the module name,
 #'   argument name(s), and rounded values.
+#' @param progress Progress reporting handler, see `progressr`.
 #' @param parallel Logical. Should individual MP runs be parallelised using
 #'   \code{future}/\code{doFuture}? Defaults to \code{TRUE}. Ignored if only
 #'   one worker is available.
@@ -1291,17 +1300,23 @@ setMethod("goFish", signature(om="FLombf"),
 #' # Run without performance statistics, returning FLmses
 #' res <- mps(om, oem = oem, control = control, args = list(iy = 2021),
 #'   hcr = list(Ftarget = c(0.2, 0.3, 0.4)))
+#' # Modify more than one element of the hcr module
+#' res <- mps(om, oem = oem, control = control, args = list(iy = 2021),
+#'   hcr = list(Ftarget = c(0.2, 0.3, 0.4), Btrigger = c(5000, 10000, 20000)))
 #' }
 #' @author Iago Mosqueira (WMR)
 
 mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
-  statistics=NULL, metrics=NULL, type=character(1), names=NULL,
+  statistics=NULL, metrics=NULL, names=NULL,
   progress=handlers(global = NA), parallel=TRUE,
   perf=!is.null(statistics), ...) {
 
   # GET ... arguments
   opts <- list(...)
- 
+
+
+  # TODO: PARSE opts and assemble ctrl list
+
   # ARE opts being given?
   if(length(opts) == 0) {
     return(FLmses(RUN=mp(om=om, oem=oem, iem=iem, control=control, args=args,
@@ -1319,10 +1334,21 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
   if(!module %in% names(control))
     stop("options refer to modules not present in control")
 
+  # CHECK option names are arguments of the module's method
+  mmeth <- method(control[[module]])
+  bad <- setdiff(names(opts[[module]]), formalArgs(mmeth))
+  if(length(bad) > 0)
+    stop("mps(): module '", module, "' (method '",
+      sub(".*::", "", attr(mmeth, ".name")), "') has no argument(s): ",
+      paste(bad, collapse=", "), call.=FALSE)
+
    # CONVERT opts if by run to by arg
   .opts_by_arg <- function(x) {
     args <- unique(unlist(lapply(x, names)))
-    lapply(setNames(nm=args), function(a) unlist(lapply(x, `[[`, a)))
+    lapply(setNames(nm=args), function(a) {
+      v <- lapply(x, `[[`, a)
+      if(all(lengths(v) == 1)) unlist(v) else v
+    })
   }
 
   if(!all(names(opts[[1]]) %in% formalArgs(method(control[[module]])))) {
@@ -1350,7 +1376,8 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
 
   # CREATE standard names for single argument
   if(length(mopts) == 1)
-    onms <- paste(module, names(mopts)[1], round(mopts[[1]], 2), sep='_')
+    onms <- paste(module, names(mopts)[1],
+      if(is.list(mopts[[1]])) seq(largs) else round(mopts[[1]], 2), sep='_')
   else
     onms <- paste(paste(names(mopts), collapse='-'), seq(largs), sep='_')
   
@@ -1364,36 +1391,41 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
       names <- paste(names, onms, sep="-")
   }
 
-  message("Running mps() over module '", module, "' with ", largs,
-    " argument sets.")
+  # MP identifiers of the runs: their names
+  names_mp <- names
 
   # LOOP over values
   # PARALLEL over MPs if workers >= options, else serial with parallel mp()
   if(parallel & nbrOfWorkers() > 1 & nbrOfWorkers() >= largs) {
 
-    message("Running on ", nbrOfWorkers(), " nodes.")
+    message("Running mps() over module '", module, "' with ", largs,
+      " argument sets, on ", nbrOfWorkers(), " nodes.")
 
-    p <- progressor(steps=largs)
+    # ONE shared bar: each run's mp() reports its years into it
+    nyrs <- if(!is.null(args$iy) && !is.null(args$fy))
+      length(seq(args$iy, args$fy)) else 1
+    p <- progressor(steps=largs * (nyrs + 1))
+
+    mp_p <- mp
+    environment(mp_p) <- list2env(list(progressor=function(...) p),
+      parent=environment(mp))
 
     res <- foreach(i = seq(largs), .errorhandling="pass", .inorder=FALSE,
       .options.future=list(globals=structure(TRUE, add=c("control", "module",
-      "mopts", "om", "oem", "iem", "args", "p"), seed=seed))) %dofuture% {
+      "mopts", "om", "oem", "iem", "args", "p", "mp_p", "names_mp"), seed=seed))) %dofuture% {
 
       # MODIFY module args
-      args(control[[module]])[names(mopts)] <- lapply(mopts, "[", i)
+      args(control[[module]])[names(mopts)] <- lapply(mopts, "[[", i)
 
-      # PROGRESS
-      p(message = sprintf("MP: %i / %i", i, largs))
-
-      # CALL mp, parallel left to work along MPs
-      run <- mp(om, oem=oem, iem=iem, control=control, args=args,
-        parallel=FALSE, progress=FALSE, verbose=FALSE)
+      # CALL mp, reports by year into the shared progressor
+      run <- mp_p(om, oem=oem, iem=iem, control=control, args=args,
+        parallel=FALSE, progress=TRUE, verbose=FALSE)
 
       # RETURN performance
       if(perf) {
         # COMPUTE performance
         run <- performance(run, statistics=statistics, metrics=metrics,
-          type=type, run=names[i])
+          mp=names_mp[i])
         # COMBINE with mopts
         run <- run[, cbind(.SD, as.data.table(lapply(mopts, "[", i)))]
       }
@@ -1401,22 +1433,28 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
     }
   } else {
 
+    message("Running mps() over module '", module, "' with ", largs,
+      " argument sets.")
+    p <- progressor(steps=largs)
+
     res <- lapply(seq(largs), function(i) {
 
-      message(paste("MP:", i))
 
       # MODIFY module args
-      args(control[[module]])[names(mopts)] <- lapply(mopts, '[', i)
+      args(control[[module]])[names(mopts)] <- lapply(mopts, '[[', i)
 
       # CALL mp, parallel left to work along MPs
-      run <- mp(om, oem=oem, iem=iem, control=control, args=args, parallel=parallel,
-         verbose=FALSE, progress=TRUE)
+      run <- mp(om, oem=oem, iem=iem, control=control, args=args, 
+        parallel=parallel, verbose=FALSE, progress=FALSE)
+
+      # PROGRESS
+      p(message = sprintf("MP: %i / %i", i, largs))
 
       # RETURN performance
       if(perf) {
         # COMPUTE performance
-        run <- performance(run, statistics=statistics, metrics=metrics, type=type,
-          run=names[i])
+        run <- performance(run, statistics=statistics, metrics=metrics,
+          mp=names_mp[i])
         # COMBINE with mopts
         run <- run[, cbind(.SD, as.data.table(lapply(mopts, "[", i)))]
       }
@@ -1429,8 +1467,11 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
   # STOP or WARN if missing runs
   done <- unlist(lapply(res, function(x) any(c("FLmse", "data.table") %in% is(x))))
 
-  if(sum(done) == 0)
-    stop("None of the calls to mp() returned results, check inputs")
+  if(sum(done) == 0) {
+    errs <- Filter(function(x) inherits(x, "error"), res)
+    stop("None of the calls to mp() returned results, check inputs",
+      if(length(errs)) paste0(". First error: ", conditionMessage(errs[[1]])))
+  }
 
   if(sum(done) < largs)
     warning(paste("Some calls to mp() did not run:"), seq(largs)[!done])
@@ -1441,9 +1482,6 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
     # ASSEMBLE single performance table
     res <- rbindlist(res[done])
 
-    # ADD mp
-    res[, mp := paste(om, type, run, sep="_")]
-    
     return(res[])
   }
 

@@ -39,11 +39,11 @@ floval <- list(object="om", test="!is(object, \"FLo\")",
 
 #' Title
 #'
-#' @param ioval
-#' @param ...
-#' @param step
+#' @param ioval The observed value passed to the module, as an mseCtrl input.
+#' @param ... Further arguments passed to the module.
+#' @param step The module step being dispatched, character.
 #'
-#' @return
+#' @return The output of the dispatched module.
 #' @export
 
 mpDispatch <- function(ioval, ..., step){

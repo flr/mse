@@ -8,6 +8,7 @@
 
 # track<-(data.table, numeric) {{{
 
+#' @rdname track-set
 setReplaceMethod("track", signature(object="data.table", value="numeric"),
   function(object, step, year=dimnames(value)$year, biol=1, ..., value) {
 
@@ -31,6 +32,7 @@ setReplaceMethod("track", signature(object="data.table", value="numeric"),
 
 # track<-(data.table, FLQuant) {{{
 
+#' @rdname track-set
 setReplaceMethod("track", signature(object="data.table", value="FLQuant"),
   function(object, step, year=dimnames(value)$year, biol=1, ..., value) {
 
@@ -51,6 +53,7 @@ setReplaceMethod("track", signature(object="data.table", value="FLQuant"),
 
 # track<-(data.table, fwdControl) {{{
 
+#' @rdname track-set
 setReplaceMethod("track", signature(object="data.table", value="fwdControl"),
   function(object, step, year=unique(value$year), biol=1, ..., value) {
 
@@ -96,6 +99,7 @@ setReplaceMethod("track", signature(object="data.table", value="fwdControl"),
 
 # track<-(data.table, FLQuants) {{{
 
+#' @rdname track-set
 setReplaceMethod("track", signature(object="data.table", value="FLQuants"),
   function(object, step, year=dimnames(value)$year, ..., value) {
 

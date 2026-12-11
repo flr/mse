@@ -96,8 +96,8 @@ out <- cpues.ind(stk=ple4, idx=ple4.indices, refyrs=2005:2010,
 }
 }
 \seealso{
-\link[mse]{mp}, \link{weighted.mean}, \link{smooth_index},
-\link{zscore}
+\link[mse]{mp}, \link{weighted.mean}, \code{smooth_index},
+\code{zscore}
 }
 \author{
 Iago Mosqueira (WMR), FLR Team.

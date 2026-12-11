@@ -9,6 +9,37 @@
 
 # CLASS FLombf {{{
 
+#' A class for an operating model (OM) with biological and fishery components
+#'
+#' An operating model with one or more biological stocks (`biols`) and
+#' fisheries (`fisheries`), each linked through the FCB array.
+#'
+#' @name FLombf
+#' @rdname FLombf-class
+#' @docType class
+#' @aliases FLombf-class
+#'
+#' @slot biols The biological stocks, `FLBiols`.
+#' @slot fisheries The fisheries exploiting the stocks, `FLFisheries`.
+#' @slot refpts The reference points of each stock, `FLPars`.
+#' @slot FCB Array linking fisheries, catch and biological stocks.
+#' @param stock An FLombf object.
+#' @param biol Name or index of the biological stock.
+#' @param by Output by `"catch"` or `"fishery"`.
+#' @param sel Selectivity or selection values.
+#' @param object,obj,x An FLombf object. For `append`, `x` is used up to year `after`.
+#' @param control A fwdControl object with the targets and constraints.
+#' @param deviances Deviances to apply in the projection.
+#' @param window Logical. Should the object be trimmed to the years of the projection?
+#' @param i,j,k,l,m,n Indices of the dimensions to subset.
+#' @param drop Logical, passed to `[`.
+#' @param metrics Metrics to compute, as passed to `metrics()`.
+#' @param named Logical. Should the output be named by biological stock?
+#' @param names Names of the output elements.
+#' @param full Logical. Should the full stock be returned?
+#' @param byfishery Logical. Should the output be split by fishery?
+#' @param value Object to assign in the slot.
+#' @keywords classes
 FLombf <- setClass("FLombf", 
 	representation("FLo",
     biols="FLBiols",
@@ -18,7 +49,7 @@ FLombf <- setClass("FLombf",
 ) 
 
 #' @rdname FLombf-class
-#' @template bothargs
+#' @param ... Further arguments passed to the constructor.
 #' @aliases FLombf FLombf-methods
 setGeneric("FLombf")
 
@@ -98,8 +129,11 @@ setValidity("FLombf",
 
 # accessors: biols, fisheries, refpts, sr, FCB {{{
 
+#' @rdname FLombf-class
+#' @aliases biol
 setGeneric("biol", function(object, ...) standardGeneric("biol"))
 
+#' @rdname FLombf-class
 setMethod("biol", signature(object="FLombf"),
   function(object, stock="missing") {
 
@@ -111,8 +145,11 @@ setMethod("biol", signature(object="FLombf"),
       stop("FLombf object contains more than one biol, but none was selected.")
   })
 
+#' @rdname FLombf-class
+#' @aliases biol<-
 setGeneric("biol<-", function(object, ..., value) standardGeneric("biol<-"))
 
+#' @rdname FLombf-class
 setReplaceMethod("biol", signature(object="FLombf", value="FLBiol"),
   function(object, stock="missing", value) {
 
@@ -126,36 +163,49 @@ setReplaceMethod("biol", signature(object="FLombf", value="FLBiol"),
       stop("FLombf object contains more than one biol, but none was selected.")
   })
 
+#' @rdname FLombf-class
+#' @aliases biols
 setGeneric("biols", function(object, ...) standardGeneric("biols"))
 
+#' @rdname FLombf-class
 setMethod("biols", signature(object="FLombf"),
   function(object, stock="missing") {
     return(object@biols)
   })
 
+#' @rdname FLombf-class
+#' @aliases biols<-
 setGeneric("biols<-", function(object, value) standardGeneric("biols<-"))
 
+#' @rdname FLombf-class
 setReplaceMethod("biols", signature(object="FLombf", value="list"),
   function(object, value) {
     object@biols <- FLBiols(value)
     return(object)
   })
 
+#' @rdname FLombf-class
+#' @aliases fisheries
 setGeneric("fisheries", function(object, ...) standardGeneric("fisheries"))
 
+#' @rdname FLombf-class
 setMethod("fisheries", signature(object="FLombf"),
   function(object) {
     return(object@fisheries)
   })
 
+#' @rdname FLombf-class
+#' @aliases fisheries<-
 setGeneric("fisheries<-", function(object, value) standardGeneric("fisheries<-"))
 
+#' @rdname FLombf-class
 setReplaceMethod("fisheries", signature(object="FLombf", value="list"),
   function(object, value) {
     object@fisheries <- FLFisheries(value)
     return(object)
   })
 
+#' @rdname FLombf-class
 setMethod("refpts", signature(object="FLombf"),
   function(object, biol="missing") {
     if(missing(biol))
@@ -169,12 +219,14 @@ setMethod("refpts", signature(object="FLombf"),
 
 setGeneric("refpts<-", function(object, ..., value) standardGeneric("refpts<-"))
 
+#' @rdname FLombf-class
 setReplaceMethod("refpts", signature(object="FLombf", value="FLPars"),
   function(object, value) {
     object@refpts <- value
     return(object)
   })
 
+#' @rdname FLombf-class
 setReplaceMethod("refpts", signature(object="FLombf", value="FLPar"),
   function(object, biol="missing", value) {
     
@@ -187,11 +239,13 @@ setReplaceMethod("refpts", signature(object="FLombf", value="FLPar"),
     return(object)
   }) 
 
+#' @rdname FLombf-class
 setMethod("FCB", signature(object="FLombf"),
   function(object) {
     return(object@FCB)
 })
 
+#' @rdname FLombf-class
 setReplaceMethod("FCB", signature(object="FLombf"),
   function(object, value) {
     object@FCB <- value
@@ -216,6 +270,7 @@ setReplaceMethod("FCB", signature(object="FLombf"),
 }
 
 # n
+#' @rdname FLombf-class
 setMethod("n", signature(object="FLombf"),
   function(object, biol=NULL) {
     .get_biolslotFLombf(object, "n", biol=biol)
@@ -223,6 +278,7 @@ setMethod("n", signature(object="FLombf"),
 )
 
 # m
+#' @rdname FLombf-class
 setMethod("m", signature(object="FLombf"),
   function(object, biol="missing") {
     .get_biolslotFLombf(object, "m", biol)
@@ -230,6 +286,7 @@ setMethod("m", signature(object="FLombf"),
 )
 
 # wt
+#' @rdname FLombf-class
 setMethod("wt", signature(object="FLombf"),
   function(object, biol="missing") {
     .get_biolslotFLombf(object, "wt", biol)
@@ -237,6 +294,7 @@ setMethod("wt", signature(object="FLombf"),
 )
 
 # mat
+#' @rdname FLombf-class
 setMethod("mat", signature(object="FLombf"),
   function(object, biol="missing") {
     .get_biolslotFLombf(object, "mat", biol)
@@ -244,6 +302,7 @@ setMethod("mat", signature(object="FLombf"),
 )
 
 # fec
+#' @rdname FLombf-class
 setMethod("fec", signature(object="FLombf"),
   function(object, biol="missing") {
     .get_biolslotFLombf(object, "fec", biol)
@@ -274,18 +333,21 @@ setMethod("sr", signature(object="FLombf"),
 
 # catch, landings, discards {{{
 
+#' @rdname FLombf-class
 setMethod("catch", signature(object="FLombf"),
   function(object, by="catch") {
     return(catch(fisheries(object), by=by))
   }
 )
 
+#' @rdname FLombf-class
 setMethod("landings", signature(object="FLombf"),
   function(object, by="catch") {
     return(landings(fisheries(object), by=by))
   }
 )
 
+#' @rdname FLombf-class
 setMethod("discards", signature(object="FLombf"),
   function(object, by="catch") {
     return(discards(fisheries(object), by=by))
@@ -295,6 +357,7 @@ setMethod("discards", signature(object="FLombf"),
 
 # ssb, tsb {{{
 
+#' @rdname FLombf-class
 setMethod("ssb", signature(object="FLombf"),
   function(object, biol=NULL) {
 
@@ -309,6 +372,7 @@ setMethod("ssb", signature(object="FLombf"),
   }
 )
 
+#' @rdname FLombf-class
 setMethod("tsb", signature(object="FLombf"),
   function(object, biol=NULL) {
 
@@ -333,6 +397,7 @@ setMethod("tb", signature(object="FLombf"),
 
 # vb {{{
 
+#' @rdname FLombf-class
 setMethod("vb", signature(x = "FLombf"),
   function(x, ...) {
 
@@ -372,6 +437,7 @@ setMethod("vb", signature(x = "FLombf"),
 
 # rec {{{
 
+#' @rdname FLombf-class
 setMethod("rec", signature(object="FLombf"),
   function(object, biol=NULL) {
     
@@ -386,6 +452,7 @@ setMethod("rec", signature(object="FLombf"),
 
 # harvest, partialF, computeHarvest {{{
 
+#' @rdname FLombf-class
 setMethod("harvest", signature(object="FLombf", catch="missing"),
   function(object, biol=seq(biols(object))) {
 
@@ -534,8 +601,6 @@ partialHR <- function(om) {
 #' @param object An \code{FLombf} object.
 #' @return An FLQuant (or aggregated FLQuant) that is the sum of the partial
 #'   harvest rates across fisheries.
-#' @examples
-
 setMethod("hr", signature(object="FLombf"), 
   function(object) {
 
@@ -641,6 +706,7 @@ setMethod("fwdWindow", signature(x="FLombf", y="missing"),
 ) # }}}
 
 # dims {{{
+#' @rdname FLombf-class
 setMethod("dims", signature(obj="FLombf"),
   function(obj) {
     dis <- lapply(biols(obj), dims)
@@ -656,6 +722,7 @@ setMethod("dims", signature(obj="FLombf"),
 ) # }}}
 
 # dimnames {{{
+#' @rdname FLombf-class
 setMethod("dimnames", signature(x="FLombf"),
   function(x) {
     dimnames(biols(x)[[1]])
@@ -664,6 +731,7 @@ setMethod("dimnames", signature(x="FLombf"),
 
 # fwd (FLombf) {{{
 
+#' @rdname FLombf-class
 setMethod("fwd", signature(object="FLombf", fishery="missing", 
   control="fwdControl"), 
   function(object, control, deviances="missing", window=FALSE, ...) {
@@ -713,6 +781,7 @@ setGeneric('index.hat', function(object, stock, ...)
 #' @param stock An FLStock object with estimated abundances, *stock.n*.
 #'
 #' @return An FLQuant for the precited index of abundance in biomass.
+#' @aliases index.hat
 
 setMethod("index.hat", signature(object="FLIndexBiomass", stock="FLStock"),
   function(object, stock) {
@@ -735,6 +804,7 @@ setMethod("project", signature(object="FLombf"),
 ) # }}}
 
 # [ {{{
+#' @rdname FLombf-class
 setMethod("[", signature(x="FLombf"),
     function(x, i, j, k, l, m, n, ..., drop=FALSE) {
 
@@ -758,12 +828,14 @@ setMethod("[", signature(x="FLombf"),
 
 # metrics {{{
 
+#' @rdname FLombf-class
 setMethod("metrics", signature(object="FLombf", metrics="NULL"),
   function(object, metrics, named=TRUE) {
     metrics(object, named=named)
   }
 )
 
+#' @rdname FLombf-class
 setMethod("metrics", signature(object="FLombf", metrics="missing"),
   function(object, named=TRUE, ...) {
  
@@ -805,6 +877,7 @@ setMethod("metrics", signature(object="FLombf", metrics="missing"),
     return(mets)
 })
 
+#' @rdname FLombf-class
 setMethod("metrics", signature(object="FLombf", metrics="list"),
   function(object, metrics, names=NULL) {
 
@@ -876,6 +949,7 @@ setMethod("metrics", signature(object="FLombf", metrics="list"),
 
 # stock {{{
 
+#' @rdname FLombf-class
 setMethod("stock", signature(object="FLombf"),
   function(object, full=TRUE, byfishery=FALSE) {
 
@@ -934,6 +1008,7 @@ setMethod("propagate", signature(object="FLombf"),
 ) # }}}
 
 # iter {{{
+#' @rdname FLombf-class
 setMethod("iter", signature(obj="FLombf"),
   function(obj, i) {
 
@@ -991,7 +1066,6 @@ setMethod("combine", signature(x = "FLombf", y = "FLombf"), function(x, y, ...){
 #' year. The two windowed pieces are then combined using \code{FLCore::append}
 #' on the underlying \code{FLBiols} and \code{FLFisheries} slots.
 #'
-#' @param x An \code{FLombf} object, used up to year \code{after}.
 #' @param values An \code{FLombf} object, used from year \code{after + 1}.
 #' @param after Integer year. The last year taken from \code{x}. Defaults to
 #'   the last year of \code{x}.
@@ -1039,6 +1113,7 @@ setMethod("append", signature(x="FLombf", values="FLombf"),
 
 # deviances {{{
 
+#' @rdname FLombf-class
 setMethod("deviances", signature(object="FLombf"),
   function(object, biol=names(biols(object))) {
 
@@ -1050,6 +1125,7 @@ setMethod("deviances", signature(object="FLombf"),
       return(res[biol])
   })
 
+#' @rdname FLombf-class
 setReplaceMethod("deviances", signature(object="FLombf", value="FLQuant"),
   function(object, biol=names(biols(object)), value) {
     
@@ -1070,6 +1146,7 @@ setReplaceMethod("deviances", signature(object="FLombf", value="FLQuant"),
     return(object)
   })
 
+#' @rdname FLombf-class
 setReplaceMethod("deviances", signature(object="FLombf", value="FLQuants"),
   function(object, biol=names(biols(object)), value) {
 
