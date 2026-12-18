@@ -15,6 +15,7 @@ Depends:
   data.table,
   ggplot2(>= 4.0.0),
   FLCore(>= 2.6.22),
+  FLasher(>= 0.7.1),
   ggplotFL(>= 2.7.2),
   future
 Imports:
@@ -22,7 +23,6 @@ Imports:
   progressr,
   foreach,
   FLFishery,
-  FLasher(>= 0.7.1),
   FLBRP(>= 2.5.8),
   ggrepel,
   patchwork,
