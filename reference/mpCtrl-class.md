@@ -10,6 +10,8 @@ for those modules required by the defined MP.
 # S4 method for class 'mpCtrl'
 initialize(.Object, ...)
 
+est(object, ...)
+
 # S4 method for class 'mpCtrl'
 est(object)
 
@@ -23,6 +25,8 @@ est(object) <- value
 
 # S4 method for class 'mpCtrl,list'
 est(object) <- value
+
+phcr(object, ...)
 
 # S4 method for class 'mpCtrl'
 phcr(object)
@@ -38,6 +42,8 @@ phcr(object) <- value
 # S4 method for class 'mpCtrl,list'
 phcr(object) <- value
 
+hcr(object, ...)
+
 # S4 method for class 'mpCtrl'
 hcr(object)
 
@@ -52,6 +58,8 @@ hcr(object) <- value
 # S4 method for class 'mpCtrl,list'
 hcr(object) <- value
 
+isys(object, ...)
+
 # S4 method for class 'mpCtrl'
 isys(object)
 
@@ -65,6 +73,8 @@ isys(object) <- value
 
 # S4 method for class 'mpCtrl,list'
 isys(object) <- value
+
+tm(object, ...)
 
 # S4 method for class 'mpCtrl'
 tm(object)
@@ -90,6 +100,9 @@ iters(object, i)
 iter(obj, i)
 
 # S4 method for class 'mpCtrl'
+exists(x)
+
+# S4 method for class 'mpCtrl'
 method(object, element)
 
 # S4 method for class 'mpCtrl'
@@ -101,42 +114,42 @@ method(object, element) <- value
 # S4 method for class 'mpCtrl,ANY'
 args(object, element) <- value
 
-# S4 method for class 'mpCtrl,character'
-debug(fun, text)
+# S4 method for class 'mpCtrl,ANY,missing,missing'
+x[i]
 ```
 
 ## Arguments
 
+- .Object, object, obj, x:
+
+  An mpCtrl object.
+
 - ...:
 
-  additional argument list that might never be used
+  Further arguments passed to the constructor.
 
-- object:
+- value:
 
-  object of relevant class (see signature of method)
+  Object to assign in the module.
+
+- i:
+
+  Iteration number or name.
+
+- element:
+
+  Name of the module, e.g. `"est"`.
+
+- name:
+
+  Name of the module, e.g. `"est"`.
 
 ## Slots
 
-- `est`:
+- `.Data`:
 
-  Specification for the stock status estimator, class *mseCtrl*.
-
-- `phcr`:
-
-  Specification for the harvest control rule parametrization, class
-  *mseCtrl*.
-
-- `hcr`:
-
-  Specification for the harvest control rule, class *mseCtrl*.
-
-- `isys`:
-
-  Specification for the implementation system, class *mseCtrl*.
-
-- `tm`:
-
-  Specification for technical measures, class *mseCtrl*.
+  A list of mseCtrl objects, one for each module: `est`, `phcr`, `hcr`,
+  `isys` and `tm`.
 
 ## Accessors
 

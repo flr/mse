@@ -88,6 +88,12 @@ hockeystick.hcr(
   If `TRUE`, upper and lower limits (`dupp` and `dlow`) are applied
   unconditionally, otherwise only when metric \> trigger, logical.
 
+- initial:
+
+  Initial value of 'output' to use when applying 'dlow' and 'dupp'
+  limits, numeric of FLQuant. of 'output' to use when applying 'dlow'
+  and 'dupp' limits, numeric of FLQuant.
+
 - args:
 
   A list containing dimensionality arguments, passed on by mp().
@@ -97,10 +103,9 @@ hockeystick.hcr(
   An FLQuant used for tracking indicators, intermediate values, and
   decisions during MP evaluation.
 
-- initial.:
+- ...:
 
-  Initial value of 'output' to use when applying 'dlow' and 'dupp'
-  limits, numeric of FLQuant.
+  Unused.
 
 ## Value
 

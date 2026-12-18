@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14.9026</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,38 +42,59 @@
 
       <dl><dt>
 
-          <code><a href="FLiem-class.html">initialize(<i>&lt;FLiem&gt;</i>)</a></code> <code><a href="FLiem-class.html">iter(<i>&lt;FLiem&gt;</i>)</a></code>
+          <code><a href="FLiem-class.html">initialize(<i>&lt;FLiem&gt;</i>)</a></code> <code><a href="FLiem-class.html">iter(<i>&lt;FLiem&gt;</i>)</a></code> <code><a href="FLiem-class.html">iter(<i>&lt;NULL&gt;</i>)</a></code>
 
         </dt>
         <dd>S4 class <code>FLiem</code></dd>
 
         <dt>
 
-          <code><a href="FLmse-class.html">FLmse()</a></code> <code><a href="FLmse-class.html">om()</a></code> <code><a href="FLmse-class.html">`om&lt;-`()</a></code> <code><a href="FLmse-class.html">tracking()</a></code> <code><a href="FLmse-class.html">`tracking&lt;-`()</a></code> <code><a href="FLmse-class.html">control(<i>&lt;FLmse&gt;</i>)</a></code> <code><a href="FLmse-class.html">oem()</a></code> <code><a href="FLmse-class.html">`oem&lt;-`()</a></code> <code><a href="FLmse-class.html">args(<i>&lt;FLmse&gt;</i>)</a></code> <code><a href="FLmse-class.html">`args&lt;-`(<i>&lt;FLmse&gt;</i>,<i>&lt;list&gt;</i>)</a></code>
+          <code><a href="FLmse-class.html">FLmse()</a></code> <code><a href="FLmse-class.html">om()</a></code> <code><a href="FLmse-class.html">`om&lt;-`()</a></code> <code><a href="FLmse-class.html">tracking()</a></code> <code><a href="FLmse-class.html">`tracking&lt;-`()</a></code> <code><a href="FLmse-class.html">control(<i>&lt;FLmse&gt;</i>)</a></code> <code><a href="FLmse-class.html">oem()</a></code> <code><a href="FLmse-class.html">`oem&lt;-`()</a></code> <code><a href="FLmse-class.html">args(<i>&lt;FLmse&gt;</i>)</a></code> <code><a href="FLmse-class.html">`args&lt;-`(<i>&lt;FLmse&gt;</i>,<i>&lt;list&gt;</i>)</a></code> <code><a href="FLmse-class.html">stock(<i>&lt;FLmse&gt;</i>)</a></code> <code><a href="FLmse-class.html">biols(<i>&lt;FLmse&gt;</i>)</a></code> <code><a href="FLmse-class.html">refpts(<i>&lt;FLmse&gt;</i>)</a></code> <code><a href="FLmse-class.html">metrics(<i>&lt;FLmse&gt;</i>,<i>&lt;ANY&gt;</i>)</a></code> <code><a href="FLmse-class.html">metrics(<i>&lt;FLmse&gt;</i>,<i>&lt;missing&gt;</i>)</a></code> <code><a href="FLmse-class.html">ssb(<i>&lt;FLmse&gt;</i>)</a></code> <code><a href="FLmse-class.html">catch(<i>&lt;FLmse&gt;</i>)</a></code> <code><a href="FLmse-class.html">rec(<i>&lt;FLmse&gt;</i>)</a></code> <code><a href="FLmse-class.html">iter(<i>&lt;FLmse&gt;</i>)</a></code> <code><a href="FLmse-class.html">dims(<i>&lt;FLmse&gt;</i>)</a></code>
 
         </dt>
         <dd>S4 class <code>FLmse</code></dd>
 
         <dt>
 
-          <code><a href="FLoem-class.html">FLoem()</a></code> <code><a href="FLoem-class.html">observations()</a></code> <code><a href="FLoem-class.html">`observations&lt;-`()</a></code> <code><a href="FLoem-class.html">deviances(<i>&lt;FLoem&gt;</i>)</a></code> <code><a href="FLoem-class.html">`deviances&lt;-`(<i>&lt;FLoem&gt;</i>,<i>&lt;list&gt;</i>)</a></code> <code><a href="FLoem-class.html">show(<i>&lt;FLoem&gt;</i>)</a></code> <code><a href="FLoem-class.html">iter(<i>&lt;FLoem&gt;</i>)</a></code> <code><a href="FLoem-class.html">combine(<i>&lt;FLoem&gt;</i>,<i>&lt;FLoem&gt;</i>)</a></code>
+          <code><a href="FLmses-class.html">FLmses()</a></code> <code><a href="FLmses-class.html">c(<i>&lt;FLmses&gt;</i>)</a></code> <code><a href="FLmses-class.html">`$&lt;-`(<i>&lt;FLmses&gt;</i>,<i>&lt;FLmse&gt;</i>)</a></code> <code><a href="FLmses-class.html">`[`(<i>&lt;FLmses&gt;</i>,<i>&lt;ANY&gt;</i>,<i>&lt;missing&gt;</i>,<i>&lt;ANY&gt;</i>)</a></code> <code><a href="FLmses-class.html">tracking(<i>&lt;FLmses&gt;</i>)</a></code>
+
+        </dt>
+        <dd>A class for the results of multiple MSE runs</dd>
+
+        <dt>
+
+          <code><a href="FLo-class.html">name(<i>&lt;FLo&gt;</i>)</a></code> <code><a href="FLo-class.html">`name&lt;-`(<i>&lt;FLo&gt;</i>,<i>&lt;character&gt;</i>)</a></code> <code><a href="FLo-class.html">refpts(<i>&lt;FLo&gt;</i>)</a></code> <code><a href="FLo-class.html">`refpts&lt;-`(<i>&lt;FLo&gt;</i>,<i>&lt;FLPar&gt;</i>)</a></code> <code><a href="FLo-class.html">fleetBehaviour()</a></code> <code><a href="FLo-class.html">`fleetBehaviour&lt;-`()</a></code> <code><a href="FLo-class.html">projection()</a></code> <code><a href="FLo-class.html">`projection&lt;-`()</a></code>
+
+        </dt>
+        <dd>A virtual parent class for operating models (OM)</dd>
+
+        <dt>
+
+          <code><a href="FLoem-class.html">FLoem()</a></code> <code><a href="FLoem-class.html">observations()</a></code> <code><a href="FLoem-class.html">`observations&lt;-`()</a></code> <code><a href="FLoem-class.html">`deviances&lt;-`()</a></code> <code><a href="FLoem-class.html">deviances(<i>&lt;FLoem&gt;</i>)</a></code> <code><a href="FLoem-class.html">show(<i>&lt;FLoem&gt;</i>)</a></code> <code><a href="FLoem-class.html">iter(<i>&lt;FLoem&gt;</i>)</a></code> <code><a href="FLoem-class.html">combine(<i>&lt;FLoem&gt;</i>,<i>&lt;FLoem&gt;</i>)</a></code>
 
         </dt>
         <dd>Specification for the observation error model (OEM).</dd>
 
         <dt>
 
-          <code><a href="FLom-class.html">FLom()</a></code> <code><a href="FLom-class.html">stock(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">`stock&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLStock&gt;</i>)</a></code> <code><a href="FLom-class.html">sr(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">`sr&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLSR&gt;</i>)</a></code> <code><a href="FLom-class.html">combine(<i>&lt;FLom&gt;</i>,<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">`om&lt;-`(<i>&lt;FLmse&gt;</i>,<i>&lt;FLo&gt;</i>)</a></code> <code><a href="FLom-class.html">`tracking&lt;-`(<i>&lt;FLmse&gt;</i>,<i>&lt;data.table&gt;</i>)</a></code> <code><a href="FLom-class.html">`control&lt;-`(<i>&lt;FLmse&gt;</i>,<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="FLom-class.html">`oem&lt;-`(<i>&lt;FLmse&gt;</i>,<i>&lt;FLoem&gt;</i>)</a></code>
+          <code><a href="FLom-class.html">FLom()</a></code> <code><a href="FLom-class.html">stock(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">`stock&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLStock&gt;</i>)</a></code> <code><a href="FLom-class.html">sr(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">`sr&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLSR&gt;</i>)</a></code> <code><a href="FLom-class.html">`sr&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLQuant&gt;</i>)</a></code> <code><a href="FLom-class.html">catch(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">catch.n(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">catch.wt(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">landings(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">discards(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">discards.n(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">discards.wt(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">m(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">m.spwn(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">mat(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">harvest(<i>&lt;FLom&gt;</i>,<i>&lt;ANY&gt;</i>)</a></code> <code><a href="FLom-class.html">stock.n(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">stock.wt(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">`catch&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLQuant&gt;</i>)</a></code> <code><a href="FLom-class.html">`catch.n&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLQuant&gt;</i>)</a></code> <code><a href="FLom-class.html">`catch.wt&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLQuant&gt;</i>)</a></code> <code><a href="FLom-class.html">`landings&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLQuant&gt;</i>)</a></code> <code><a href="FLom-class.html">`discards&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLQuant&gt;</i>)</a></code> <code><a href="FLom-class.html">`discards.n&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLQuant&gt;</i>)</a></code> <code><a href="FLom-class.html">`discards.wt&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLQuant&gt;</i>)</a></code> <code><a href="FLom-class.html">`m&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLQuant&gt;</i>)</a></code> <code><a href="FLom-class.html">`m.spwn&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLQuant&gt;</i>)</a></code> <code><a href="FLom-class.html">`mat&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLQuant&gt;</i>)</a></code> <code><a href="FLom-class.html">`harvest&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLQuant&gt;</i>)</a></code> <code><a href="FLom-class.html">`stock.n&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLQuant&gt;</i>)</a></code> <code><a href="FLom-class.html">`stock.wt&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLQuant&gt;</i>)</a></code> <code><a href="FLom-class.html">model(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">`model&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;formula&gt;</i>)</a></code> <code><a href="FLom-class.html">`model&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;list&gt;</i>)</a></code> <code><a href="FLom-class.html">`model&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;function&gt;</i>)</a></code> <code><a href="FLom-class.html">ssb(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">tsb(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">hr(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">rec(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">dims(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">dimnames(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">fwd(<i>&lt;FLom&gt;</i>,<i>&lt;missing&gt;</i>,<i>&lt;fwdControl&gt;</i>)</a></code> <code><a href="FLom-class.html">fwd(<i>&lt;FLom&gt;</i>,<i>&lt;ANY&gt;</i>,<i>&lt;missing&gt;</i>)</a></code> <code><a href="FLom-class.html">iter(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">combine(<i>&lt;FLom&gt;</i>,<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">metrics(<i>&lt;FLom&gt;</i>,<i>&lt;missing&gt;</i>)</a></code> <code><a href="FLom-class.html">metrics(<i>&lt;FLom&gt;</i>,<i>&lt;NULL&gt;</i>)</a></code> <code><a href="FLom-class.html">metrics(<i>&lt;FLom&gt;</i>,<i>&lt;list&gt;</i>)</a></code> <code><a href="FLom-class.html">dim(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">deviances(<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">`deviances&lt;-`(<i>&lt;FLom&gt;</i>,<i>&lt;FLQuant&gt;</i>)</a></code> <code><a href="FLom-class.html">append(<i>&lt;FLom&gt;</i>,<i>&lt;FLom&gt;</i>)</a></code> <code><a href="FLom-class.html">`om&lt;-`(<i>&lt;FLmse&gt;</i>,<i>&lt;FLo&gt;</i>)</a></code> <code><a href="FLom-class.html">`tracking&lt;-`(<i>&lt;FLmse&gt;</i>,<i>&lt;data.table&gt;</i>)</a></code> <code><a href="FLom-class.html">`control&lt;-`(<i>&lt;FLmse&gt;</i>,<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="FLom-class.html">`oem&lt;-`(<i>&lt;FLmse&gt;</i>,<i>&lt;FLoem&gt;</i>)</a></code>
 
         </dt>
         <dd>A class for an operating model (OM)</dd>
 
         <dt>
 
-          <code><a href="FLombf-class.html">FLombf()</a></code> <code><a href="FLombf-class.html">append(<i>&lt;FLombf&gt;</i>,<i>&lt;FLombf&gt;</i>)</a></code>
+          <code><a href="FLombf-class.html">FLombf()</a></code> <code><a href="FLombf-class.html">biol()</a></code> <code><a href="FLombf-class.html">`biol&lt;-`()</a></code> <code><a href="FLombf-class.html">biols()</a></code> <code><a href="FLombf-class.html">`biols&lt;-`()</a></code> <code><a href="FLombf-class.html">fisheries()</a></code> <code><a href="FLombf-class.html">`fisheries&lt;-`()</a></code> <code><a href="FLombf-class.html">refpts(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">`refpts&lt;-`(<i>&lt;FLombf&gt;</i>,<i>&lt;FLPars&gt;</i>)</a></code> <code><a href="FLombf-class.html">`refpts&lt;-`(<i>&lt;FLombf&gt;</i>,<i>&lt;FLPar&gt;</i>)</a></code> <code><a href="FLombf-class.html">FCB(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">`FCB&lt;-`(<i>&lt;FLombf&gt;</i>,<i>&lt;ANY&gt;</i>)</a></code> <code><a href="FLombf-class.html">n(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">m(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">wt(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">mat(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">fec(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">catch(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">landings(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">discards(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">ssb(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">tsb(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">vb(<i>&lt;FLombf&gt;</i>,<i>&lt;ANY&gt;</i>)</a></code> <code><a href="FLombf-class.html">rec(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">harvest(<i>&lt;FLombf&gt;</i>,<i>&lt;missing&gt;</i>)</a></code> <code><a href="FLombf-class.html">dims(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">dimnames(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">fwd(<i>&lt;FLombf&gt;</i>,<i>&lt;missing&gt;</i>,<i>&lt;fwdControl&gt;</i>)</a></code> <code><a href="FLombf-class.html">`[`(<i>&lt;FLombf&gt;</i>,<i>&lt;ANY&gt;</i>,<i>&lt;ANY&gt;</i>,<i>&lt;ANY&gt;</i>)</a></code> <code><a href="FLombf-class.html">metrics(<i>&lt;FLombf&gt;</i>,<i>&lt;NULL&gt;</i>)</a></code> <code><a href="FLombf-class.html">metrics(<i>&lt;FLombf&gt;</i>,<i>&lt;missing&gt;</i>)</a></code> <code><a href="FLombf-class.html">metrics(<i>&lt;FLombf&gt;</i>,<i>&lt;list&gt;</i>)</a></code> <code><a href="FLombf-class.html">stock(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">iter(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">append(<i>&lt;FLombf&gt;</i>,<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">deviances(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="FLombf-class.html">`deviances&lt;-`(<i>&lt;FLombf&gt;</i>,<i>&lt;FLQuant&gt;</i>)</a></code> <code><a href="FLombf-class.html">`deviances&lt;-`(<i>&lt;FLombf&gt;</i>,<i>&lt;FLQuants&gt;</i>)</a></code>
 
         </dt>
-        <dd>Append two FLombf objects along the year dimension</dd>
+        <dd>A class for an operating model (OM) with biological and fishery components</dd>
+
+        <dt>
+
+          <code><a href="combinations.html">combinations()</a></code>
+
+        </dt>
+        <dd>Generate all combinations of a set of values</dd>
 
         <dt>
 
@@ -98,6 +119,20 @@
 
         <dt>
 
+          <code><a href="default.oem.html">default.oem()</a></code>
+
+        </dt>
+        <dd>Default observation error model</dd>
+
+        <dt>
+
+          <code><a href="effortlimit.fb.html">effortlimit.fb()</a></code>
+
+        </dt>
+        <dd>Maximum effort limit</dd>
+
+        <dt>
+
           <code><a href="fixedC.hcr.html">fixedC.hcr()</a></code>
 
         </dt>
@@ -119,6 +154,13 @@
 
         <dt>
 
+          <code><a href="goFish.html">goFish()</a></code>
+
+        </dt>
+        <dd>Run the management cycle of an operating model</dd>
+
+        <dt>
+
           <code><a href="hockeystick.hcr.html">hockeystick.hcr()</a></code>
 
         </dt>
@@ -130,6 +172,13 @@
 
         </dt>
         <dd>hr method for FLombf</dd>
+
+        <dt>
+
+          <code><a href="hyperstability.fb.html">hyperstability.fb()</a></code>
+
+        </dt>
+        <dd>Hyperstability relationship between fishing effort and F</dd>
 
         <dt>
 
@@ -147,6 +196,27 @@
 
         <dt>
 
+          <code><a href="loadlist.html">loadlist()</a></code>
+
+        </dt>
+        <dd>Load the objects stored in an RData file as a list</dd>
+
+        <dt>
+
+          <code><a href="merge-FLQuant-data.table-method.html">merge(<i>&lt;FLQuant&gt;</i>,<i>&lt;data.table&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Merge an FLQuant with a data.table</dd>
+
+        <dt>
+
+          <code><a href="movingF.phcr.html">movingF.phcr()</a></code>
+
+        </dt>
+        <dd>Moving F parametric harvest control rule</dd>
+
+        <dt>
+
           <code><a href="mp.html">mp()</a></code>
 
         </dt>
@@ -154,7 +224,7 @@
 
         <dt>
 
-          <code><a href="mpCtrl-class.html">initialize(<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">est(<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">`est&lt;-`()</a></code> <code><a href="mpCtrl-class.html">phcr(<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">`phcr&lt;-`()</a></code> <code><a href="mpCtrl-class.html">hcr(<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">`hcr&lt;-`()</a></code> <code><a href="mpCtrl-class.html">isys(<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">`isys&lt;-`()</a></code> <code><a href="mpCtrl-class.html">tm(<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">`tm&lt;-`()</a></code> <code><a href="mpCtrl-class.html">show(<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">iters(<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">iter(<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">method(<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">args(<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">`method&lt;-`(<i>&lt;mpCtrl&gt;</i>,<i>&lt;function&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">`args&lt;-`(<i>&lt;mpCtrl&gt;</i>,<i>&lt;ANY&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">debug(<i>&lt;mpCtrl&gt;</i>,<i>&lt;character&gt;</i>)</a></code>
+          <code><a href="mpCtrl-class.html">initialize(<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">est()</a></code> <code><a href="mpCtrl-class.html">`est&lt;-`()</a></code> <code><a href="mpCtrl-class.html">phcr()</a></code> <code><a href="mpCtrl-class.html">`phcr&lt;-`()</a></code> <code><a href="mpCtrl-class.html">hcr()</a></code> <code><a href="mpCtrl-class.html">`hcr&lt;-`()</a></code> <code><a href="mpCtrl-class.html">isys()</a></code> <code><a href="mpCtrl-class.html">`isys&lt;-`()</a></code> <code><a href="mpCtrl-class.html">tm()</a></code> <code><a href="mpCtrl-class.html">`tm&lt;-`()</a></code> <code><a href="mpCtrl-class.html">show(<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">iters(<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">iter(<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">exists(<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">method(<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">args(<i>&lt;mpCtrl&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">`method&lt;-`(<i>&lt;mpCtrl&gt;</i>,<i>&lt;function&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">`args&lt;-`(<i>&lt;mpCtrl&gt;</i>,<i>&lt;ANY&gt;</i>)</a></code> <code><a href="mpCtrl-class.html">`[`(<i>&lt;mpCtrl&gt;</i>,<i>&lt;ANY&gt;</i>,<i>&lt;missing&gt;</i>,<i>&lt;missing&gt;</i>)</a></code>
 
         </dt>
         <dd>S4 class <code>mpCtrl</code></dd>
@@ -168,6 +238,13 @@
 
         <dt>
 
+          <code><a href="mpa.tm.html">mpa.tm()</a></code>
+
+        </dt>
+        <dd>Marine protected area technical measure</dd>
+
+        <dt>
+
           <code><a href="mps.html">mps()</a></code>
 
         </dt>
@@ -175,10 +252,17 @@
 
         <dt>
 
-          <code><a href="mseCtrl-class.html">initialize(<i>&lt;mseCtrl&gt;</i>)</a></code> <code><a href="mseCtrl-class.html">method()</a></code> <code><a href="mseCtrl-class.html">`method&lt;-`()</a></code> <code><a href="mseCtrl-class.html">args()</a></code> <code><a href="mseCtrl-class.html">`args&lt;-`()</a></code> <code><a href="mseCtrl-class.html">show(<i>&lt;mseCtrl&gt;</i>)</a></code> <code><a href="mseCtrl-class.html">summary(<i>&lt;mseCtrl&gt;</i>)</a></code> <code><a href="mseCtrl-class.html">exists()</a></code>
+          <code><a href="mseCtrl-class.html">initialize(<i>&lt;mseCtrl&gt;</i>)</a></code> <code><a href="mseCtrl-class.html">method()</a></code> <code><a href="mseCtrl-class.html">`method&lt;-`()</a></code> <code><a href="mseCtrl-class.html">args()</a></code> <code><a href="mseCtrl-class.html">`args&lt;-`()</a></code> <code><a href="mseCtrl-class.html">show(<i>&lt;mseCtrl&gt;</i>)</a></code> <code><a href="mseCtrl-class.html">summary(<i>&lt;mseCtrl&gt;</i>)</a></code> <code><a href="mseCtrl-class.html">exists()</a></code> <code><a href="mseCtrl-class.html">iter(<i>&lt;mseCtrl&gt;</i>)</a></code>
 
         </dt>
         <dd>S4 class <code>mseCtrl</code></dd>
+
+        <dt>
+
+          <code><a href="noise.iem.html">noise.iem()</a></code>
+
+        </dt>
+        <dd>Add noise to the implementation of control targets</dd>
 
         <dt>
 
@@ -203,7 +287,7 @@
 
         <dt>
 
-          <code><a href="performance.html">performance(<i>&lt;FLQuants&gt;</i>)</a></code> <code><a href="performance.html">performance(<i>&lt;FLo&gt;</i>)</a></code> <code><a href="performance.html">performance(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="performance.html">performance(<i>&lt;FLmse&gt;</i>)</a></code> <code><a href="performance.html">performance(<i>&lt;FLmses&gt;</i>)</a></code> <code><a href="performance.html">performance(<i>&lt;list&gt;</i>)</a></code> <code><a href="performance.html">performance(<i>&lt;FLStock&gt;</i>)</a></code> <code><a href="performance.html">performance(<i>&lt;FLStocks&gt;</i>)</a></code>
+          <code><a href="performance.html">`performance&lt;-`()</a></code> <code><a href="performance.html">performance(<i>&lt;FLQuants&gt;</i>)</a></code> <code><a href="performance.html">performance(<i>&lt;FLo&gt;</i>)</a></code> <code><a href="performance.html">performance(<i>&lt;FLombf&gt;</i>)</a></code> <code><a href="performance.html">performance(<i>&lt;FLmse&gt;</i>)</a></code> <code><a href="performance.html">performance(<i>&lt;FLmses&gt;</i>)</a></code> <code><a href="performance.html">performance(<i>&lt;list&gt;</i>)</a></code> <code><a href="performance.html">performance(<i>&lt;FLStock&gt;</i>)</a></code> <code><a href="performance.html">performance(<i>&lt;FLStocks&gt;</i>)</a></code>
 
         </dt>
         <dd>Compute Performance Statistics for Management Procedure Evaluation</dd>
@@ -224,10 +308,24 @@
 
         <dt>
 
+          <code><a href="response.fb.html">response.fb()</a></code>
+
+        </dt>
+        <dd>Minimum effort response to the TAC</dd>
+
+        <dt>
+
           <code><a href="sampling.oem.html">sampling.oem()</a></code>
 
         </dt>
         <dd>sampling.oem</dd>
+
+        <dt>
+
+          <code><a href="seasonal.is.html">seasonal.is()</a></code>
+
+        </dt>
+        <dd>Split a target across seasons</dd>
 
         <dt>
 
@@ -245,10 +343,38 @@
 
         <dt>
 
-          <code><a href="split.is.html">split.is()</a></code>
+          <code><a href="setdeviances.html">setdeviances()</a></code>
 
         </dt>
-        <dd>Split a biol target across fleets by setting relative 'quant' proportions</dd>
+        <dd>Set the deviances of an operating model or observation model</dd>
+
+        <dt>
+
+          <code><a href="setmethod.html">setmethod()</a></code>
+
+        </dt>
+        <dd>Set the method of a control object</dd>
+
+        <dt>
+
+          <code><a href="shortcut.oem.html">shortcut.oem()</a></code>
+
+        </dt>
+        <dd>Shortcut observation error model</dd>
+
+        <dt>
+
+          <code><a href="sp.is.html">sp.is()</a></code>
+
+        </dt>
+        <dd>Set a target from a stock metric and a reference F</dd>
+
+        <dt>
+
+          <code><a href="splitQuant.is.html">splitQuant.is()</a></code>
+
+        </dt>
+        <dd>Split a target across fisheries</dd>
 
         <dt>
 
@@ -263,6 +389,13 @@
 
         </dt>
         <dd>TAC implementation system module</dd>
+
+        <dt>
+
+          <code><a href="track-set.html">`track&lt;-`()</a></code>
+
+        </dt>
+        <dd>Set values in the tracking table of an MSE run</dd>
 
         <dt>
 

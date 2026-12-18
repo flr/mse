@@ -11,17 +11,25 @@ initialize(.Object, ...)
 
 # S4 method for class 'FLiem'
 iter(obj, i)
+
+# S4 method for class 'NULL'
+iter(obj, i)
 ```
 
 ## Arguments
 
+- .Object, obj:
+
+  An FLiem object.
+
 - ...:
 
-  additional argument list that might never be used
+  Further arguments passed to the initialize method.
 
-- object:
+- i:
 
-  object of relevant class (see signature of method)
+  Iteration number or name, passed to
+  [`FLCore::iter()`](http://flrproject.org/FLCore/reference/iter.md).
 
 ## Slots
 
@@ -32,16 +40,6 @@ iter(obj, i)
 - `args`:
 
   Arguments to be used when `method` is called, class list.
-
-## Accessors
-
-All slots in the class have accessor and replacement methods defined
-that allow retrieving and substituting individual slots.
-
-The values passed for replacement need to be of the class of that slot.
-A numeric vector can also be used when replacing FLQuant slots, and the
-vector will be used to substitute the values in the slot, but not its
-other attributes.
 
 ## Constructor
 

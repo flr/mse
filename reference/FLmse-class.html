@@ -13,7 +13,7 @@ The FLmse class stores information relative to the MSE's management procedure'."
 
     <a class="navbar-brand me-2" href="../index.html">mse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14.9026</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,7 +79,37 @@ are provided for om, tracking, control and oem.</p>
 <span><span class="fu"><a href="mseCtrl-class.html">args</a></span><span class="op">(</span><span class="va">name</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S4 method for class 'FLmse,list'</span></span>
-<span><span class="fu"><a href="mseCtrl-class.html">args</a></span><span class="op">(</span><span class="va">object</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span></code></pre></div>
+<span><span class="fu"><a href="mseCtrl-class.html">args</a></span><span class="op">(</span><span class="va">object</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLmse'</span></span>
+<span><span class="fu">stock</span><span class="op">(</span><span class="va">object</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLmse'</span></span>
+<span><span class="fu"><a href="FLombf-class.html">biols</a></span><span class="op">(</span><span class="va">object</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLmse'</span></span>
+<span><span class="fu">refpts</span><span class="op">(</span><span class="va">object</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLmse,ANY'</span></span>
+<span><span class="fu">metrics</span><span class="op">(</span><span class="va">object</span>, <span class="va">metrics</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLmse,missing'</span></span>
+<span><span class="fu">metrics</span><span class="op">(</span><span class="va">object</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLmse'</span></span>
+<span><span class="fu">ssb</span><span class="op">(</span><span class="va">object</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLmse'</span></span>
+<span><span class="fu">catch</span><span class="op">(</span><span class="va">object</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLmse'</span></span>
+<span><span class="fu">rec</span><span class="op">(</span><span class="va">object</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLmse'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">obj</span>, <span class="va">i</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLmse'</span></span>
+<span><span class="fu">dims</span><span class="op">(</span><span class="va">obj</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -87,15 +117,27 @@ are provided for om, tracking, control and oem.</p>
 
 
 <dl><dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>additional argument list that might never be used</p></dd>
+<dd><p>Further arguments passed to the constructor.</p></dd>
 
 
-<dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
-<dd><p>object of relevant class (see signature of method)</p></dd>
+<dt id="arg-object-obj-name">object, obj, name<a class="anchor" aria-label="anchor" href="#arg-object-obj-name"></a></dt>
+<dd><p>An FLmse object.</p></dd>
 
 
 <dt id="arg-value">value<a class="anchor" aria-label="anchor" href="#arg-value"></a></dt>
 <dd><p>the new object</p></dd>
+
+
+<dt id="arg-biol">biol<a class="anchor" aria-label="anchor" href="#arg-biol"></a></dt>
+<dd><p>Name or index of the biological stock, character or numeric.</p></dd>
+
+
+<dt id="arg-i">i<a class="anchor" aria-label="anchor" href="#arg-i"></a></dt>
+<dd><p>Iteration number or name.</p></dd>
+
+
+<dt id="arg-metrics">metrics<a class="anchor" aria-label="anchor" href="#arg-metrics"></a></dt>
+<dd><p>Metrics to compute, as passed to <code><a href="performance.html">performance()</a></code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -111,7 +153,7 @@ iteration slices for contained objects.</p>
 
 
 <dl><dt>om</dt>
-<dd><p>FLo. The operating model used by the simulation.</p></dd>
+<dd><p>The operating model used by the simulation. Of a class inherting from <code>FLo</code>.</p></dd>
 
 <dt>tracking</dt>
 <dd><p>FLQuants. Tracking structure used to record decisions and diagnostics.</p></dd>
@@ -163,7 +205,7 @@ for sizing, but not for populating any slot.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="co"># construct minimal FLmse</span></span></span>
 <span class="r-in"><span><span class="va">fm</span> <span class="op">&lt;-</span> <span class="fu">methods</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/methods/new.html" class="external-link">new</a></span><span class="op">(</span><span class="st">"FLmse"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">om</span><span class="op">(</span><span class="va">fm</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu">methods</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/methods/new.html" class="external-link">new</a></span><span class="op">(</span><span class="st">"FLo"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">om</span><span class="op">(</span><span class="va">fm</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu">methods</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/methods/new.html" class="external-link">new</a></span><span class="op">(</span><span class="st">"FLom"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

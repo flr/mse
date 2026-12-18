@@ -205,7 +205,7 @@ All source files should include:
 - Tracking object uses `data.table` for performance with large iteration
   counts
 - Module functions can be debugged using custom
-  [`debug()`](https://rdrr.io/r/base/debug.html) method on `mseCtrl`
-  objects (requires `parallel=FALSE`)
+  [`debug()`](https://flrproject.org/mse/reference/debug-mse.md) method
+  on `mseCtrl` objects (requires `parallel=FALSE`)
 - The `stamp.fun()` internal function adds metadata to module functions
   for provenance tracking

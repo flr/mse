@@ -76,7 +76,7 @@ both of type 'character':
 - PSB20B0:
 
   P(SB \> 0.20 %\*% SB\[0\]): Probability that spawner biomass is above
-  20% SB0
+  20% SB\[0\]
 
 - risk1:
 
@@ -167,7 +167,7 @@ The statistics currently included are:
 - SBMSY:
 
   Spawner biomass relative to \\SB\[MSY\]\\ (\\SB/SB\[MSY\]\\) requires
-  the `SBMSY` refpt..
+  the `SBMSY` refpt.
 
 - R:
 
@@ -199,9 +199,8 @@ The statistics currently included are:
 
 - yellow:
 
-  Probability of bein, requires the `SBMSY` and `FMSY` refptsg in the
-  Kobe yellow quadrant (\\P(Yellow)\\), requires the `SBMSY` and `FMSY`
-  refpts.
+  Probability of being in the Kobe yellow quadrant (\\P(Yellow)\\),
+  requires the `SBMSY` and `FMSY` refpts.
 
 - red:
 

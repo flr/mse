@@ -8,6 +8,20 @@ DEFINITION
 setcontrol(control, ...)
 ```
 
+## Arguments
+
+- control:
+
+  An mpCtrl object with the MP modules to modify.
+
+- ...:
+
+  Named arguments, one per module, with the arguments to set.
+
+## Value
+
+The modified mpCtrl object.
+
 ## Examples
 
 ``` r

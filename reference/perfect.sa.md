@@ -28,6 +28,10 @@ perfect.sa(stk, idx, args, tracking, ...)
 
   Structure for tracking modules outputs.
 
+- ...:
+
+  Unused.
+
 ## Value
 
 A *list* with elements *stk* and *tracking*.

@@ -66,8 +66,9 @@ rather than absolute targets.
 
 ## See also
 
-[`tac.is`](https://flrproject.org/mse/reference/tac.is.md), `sp.is`,
-`seasonal.is`
+[`tac.is`](https://flrproject.org/mse/reference/tac.is.md),
+[`sp.is`](https://flrproject.org/mse/reference/sp.is.md),
+[`seasonal.is`](https://flrproject.org/mse/reference/seasonal.is.md)
 
 ## Author
 

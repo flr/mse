@@ -117,7 +117,7 @@ that do have data.
 
 [mp](https://flrproject.org/mse/reference/mp.md),
 [weighted.mean](https://rdrr.io/r/stats/weighted.mean.html),
-smooth_index, zscore
+`smooth_index`, `zscore`
 
 ## Author
 

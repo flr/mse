@@ -5,13 +5,13 @@ It uses a bisection algorithm to iteratively adjust the parameter value unitl it
 achieves specified probability value for a given management objective overn a
 selected time frame. For example, it can try to find a value for the target
 argument of a hocketstick.hcr that obtains a 60% mean probability of SSB being above
-SSBMSY over the 2032 to 2042 period."><meta property="og:description" content="The tunebisect function is designed to tune a single parameter of a single
+SSB[MSY] over the 2032 to 2042 period."><meta property="og:description" content="The tunebisect function is designed to tune a single parameter of a single
 modules in a Management Procedure (MP), typically in the Harvest Control Rule (hcr).
 It uses a bisection algorithm to iteratively adjust the parameter value unitl it
 achieves specified probability value for a given management objective overn a
 selected time frame. For example, it can try to find a value for the target
 argument of a hocketstick.hcr that obtains a 60% mean probability of SSB being above
-SSBMSY over the 2032 to 2042 period."><meta property="og:image" content="https://flrproject.org/mse/logo.png"></head><body>
+SSB[MSY] over the 2032 to 2042 period."><meta property="og:image" content="https://flrproject.org/mse/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -19,7 +19,7 @@ SSBMSY over the 2032 to 2042 period."><meta property="og:image" content="https:/
 
     <a class="navbar-brand me-2" href="../index.html">mse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14.9026</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,7 +51,7 @@ It uses a bisection algorithm to iteratively adjust the parameter value unitl it
 achieves specified probability value for a given management objective overn a
 selected time frame. For example, it can try to find a value for the <code>target</code>
 argument of a <code>hocketstick.hcr</code> that obtains a 60% mean probability of SSB being above
-SSBMSY over the 2032 to 2042 period.</p>
+SSB[MSY] over the 2032 to 2042 period.</p>
     </div>
 
     <div class="section level2">
@@ -81,11 +81,15 @@ SSBMSY over the 2032 to 2042 period.</p>
 
 
 <dl><dt id="arg-om">om<a class="anchor" aria-label="anchor" href="#arg-om"></a></dt>
-<dd><p>An object representing the Operating Model, of class <a href="FLom-class.html">FLom</a> or FLombf.</p></dd>
+<dd><p>An object representing the Operating Model, of class <a href="FLom-class.html">FLom</a> or <a href="FLombf-class.html">FLombf</a>.</p></dd>
 
 
 <dt id="arg-oem">oem<a class="anchor" aria-label="anchor" href="#arg-oem"></a></dt>
 <dd><p>Observation Error Model, class <a href="FLoem-class.html">FLoem</a> or missing, the default.</p></dd>
+
+
+<dt id="arg-iem">iem<a class="anchor" aria-label="anchor" href="#arg-iem"></a></dt>
+<dd><p>An FLiem object for the Implementation Error Model.</p></dd>
 
 
 <dt id="arg-control">control<a class="anchor" aria-label="anchor" href="#arg-control"></a></dt>
@@ -128,6 +132,26 @@ SSBMSY over the 2032 to 2042 period.</p>
 
 <dt id="arg-maxit">maxit<a class="anchor" aria-label="anchor" href="#arg-maxit"></a></dt>
 <dd><p>Maximum number of iterations, defaults to 12.</p></dd>
+
+
+<dt id="arg-years">years<a class="anchor" aria-label="anchor" href="#arg-years"></a></dt>
+<dd><p>Years over which the statistic is computed, character.</p></dd>
+
+
+<dt id="arg-parallel">parallel<a class="anchor" aria-label="anchor" href="#arg-parallel"></a></dt>
+<dd><p>Logical. Should the runs be parallelised?</p></dd>
+
+
+<dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
+<dd><p>Logical. Should progress be printed?</p></dd>
+
+
+<dt id="arg-window">window<a class="anchor" aria-label="anchor" href="#arg-window"></a></dt>
+<dd><p>Logical. Should the output be trimmed to start in year <code>iy</code>?</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Further arguments passed to <code><a href="mp.html">mp()</a></code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

@@ -157,7 +157,7 @@ sampling.oem(stock(om), deviances=deviances(oem),
 #> 
 #> Metrics: 
 #>   rec: NA - NA  (1000) 
-#>   ssb: 0 - 39518  (t) 
+#>   ssb: NA - NA  (t) 
 #>   catch: NA - NA  (t) 
 #>   fbar: 0.01 - 0.81  (f) 
 #> 

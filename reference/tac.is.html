@@ -9,7 +9,7 @@ obtain the corresponding catch."><meta property="og:image" content="https://flrp
 
     <a class="navbar-brand me-2" href="../index.html">mse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14.9026</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -74,8 +74,16 @@ obtain the corresponding catch.</p>
 <dd><p>The MSE run arguments.</p></dd>
 
 
+<dt id="arg-output">output<a class="anchor" aria-label="anchor" href="#arg-output"></a></dt>
+<dd><p>Quantity to control, e.g. <code>"catch"</code> or <code>"landings"</code>.</p></dd>
+
+
 <dt id="arg-recyrs">recyrs<a class="anchor" aria-label="anchor" href="#arg-recyrs"></a></dt>
 <dd><p>Years to use for geometric mean recruitment if projection. Defaults to all years minus the last two.</p></dd>
+
+
+<dt id="arg-fsqyrs">fsqyrs<a class="anchor" aria-label="anchor" href="#arg-fsqyrs"></a></dt>
+<dd><p>Number of years over which the status-quo F is averaged.</p></dd>
 
 
 <dt id="arg-fdevs">Fdevs<a class="anchor" aria-label="anchor" href="#arg-fdevs"></a></dt>
@@ -94,17 +102,10 @@ obtain the corresponding catch.</p>
 <dd><p>Minimum fbar to apply when catch change limits are use.</p></dd>
 
 
-<dt id="arg-initac">initac<a class="anchor" aria-label="anchor" href="#arg-initac"></a></dt>
-<dd><p>Initial catch from which to compute catch change limits. Defaults to previous observed catch.</p></dd>
-
-
-<dt id="arg-tracking">tracking<a class="anchor" aria-label="anchor" href="#arg-tracking"></a></dt>
-<dd><p>The tracking object.</p></dd>
-
-</dl></div>
-    <div class="section level2">
-    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>A <code>fwdControl</code> object obtained from the 'hcr' step is applied in the
+<dt id="arg-reuse">reuse<a class="anchor" aria-label="anchor" href="#arg-reuse"></a></dt>
+<dd><p>Logical or character. Should the short term forecast be reused
+from the previous step?</p>
+<p>A <code>fwdControl</code> object obtained from the 'hcr' step is applied in the
 management year (<code>ay + mlag</code>) or years (<code>seq(ay + mlag, ay + mlag + freq</code>).
 An assumption is made on the mortality in the assessment year (<code>ay</code>), which
 becomes the intermediate year in this projection. By default this is set
@@ -116,8 +117,17 @@ are included in the calculation. An specific set of years can be employed,
 by specifying a character vector of year names, or two values can be given
 for the number of years to be inlcuded, counting from the last, and how many
 years to exclude at the end. For example, <code>c(30, 2)</code> will use the last 30
-years but excluding the last two, usually worst estimated.</p>
-    </div>
+years but excluding the last two, usually worst estimated.</p></dd>
+
+
+<dt id="arg-initac">initac<a class="anchor" aria-label="anchor" href="#arg-initac"></a></dt>
+<dd><p>Initial catch from which to compute catch change limits. Defaults to previous observed catch.</p></dd>
+
+
+<dt id="arg-tracking">tracking<a class="anchor" aria-label="anchor" href="#arg-tracking"></a></dt>
+<dd><p>The tracking object.</p></dd>
+
+</dl></div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>

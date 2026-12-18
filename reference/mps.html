@@ -19,7 +19,7 @@ single data.table of performance statistics."><meta property="og:image" content=
 
     <a class="navbar-brand me-2" href="../index.html">mse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14.9026</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -65,7 +65,6 @@ single <code>data.table</code> of performance statistics.</p>
 <span>  <span class="va">args</span>,</span>
 <span>  statistics <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  metrics <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>,</span>
 <span>  names <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  progress <span class="op">=</span> <span class="fu">handlers</span><span class="op">(</span>global <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span>,</span>
 <span>  parallel <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -118,16 +117,15 @@ random seed for reproducibility.</p></dd>
 Defaults to <code>NULL</code>.</p></dd>
 
 
-<dt id="arg-type">type<a class="anchor" aria-label="anchor" href="#arg-type"></a></dt>
-<dd><p>Character string specifying the type of performance output.
-Passed to <code><a href="performance.html">performance()</a></code>. Defaults to <code>character(1)</code>.</p></dd>
-
-
 <dt id="arg-names">names<a class="anchor" aria-label="anchor" href="#arg-names"></a></dt>
 <dd><p>Optional character vector of names for the runs. If a single
 string is given, it is prepended to the auto-generated names. If
 <code>NULL</code>, names are constructed automatically from the module name,
 argument name(s), and rounded values.</p></dd>
+
+
+<dt id="arg-progress">progress<a class="anchor" aria-label="anchor" href="#arg-progress"></a></dt>
+<dd><p>Progress reporting handler, see <code>progressr</code>.</p></dd>
 
 
 <dt id="arg-parallel">parallel<a class="anchor" aria-label="anchor" href="#arg-parallel"></a></dt>
@@ -175,7 +173,7 @@ fail, an error is raised.</p>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="mp.html">mp</a></code>, <code><a href="performance.html">performance</a></code>, <code><a href="mpCtrl-class.html">mpCtrl</a></code>,
-<code>FLmses</code></p></div>
+<code><a href="FLmses-class.html">FLmses</a></code></p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
@@ -199,6 +197,9 @@ fail, an error is raised.</p>
 <span class="r-in"><span><span class="co"># Run without performance statistics, returning FLmses</span></span></span>
 <span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">mps</span><span class="op">(</span><span class="va">om</span>, oem <span class="op">=</span> <span class="va">oem</span>, control <span class="op">=</span> <span class="va">control</span>, args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>iy <span class="op">=</span> <span class="fl">2021</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  hcr <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Ftarget <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.4</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># Modify more than one element of the hcr module</span></span></span>
+<span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">mps</span><span class="op">(</span><span class="va">om</span>, oem <span class="op">=</span> <span class="va">oem</span>, control <span class="op">=</span> <span class="va">control</span>, args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>iy <span class="op">=</span> <span class="fl">2021</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  hcr <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Ftarget <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.4</span><span class="op">)</span>, Btrigger <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5000</span>, <span class="fl">10000</span>, <span class="fl">20000</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

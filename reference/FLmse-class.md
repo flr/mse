@@ -43,21 +43,64 @@ args(name)
 
 # S4 method for class 'FLmse,list'
 args(object) <- value
+
+# S4 method for class 'FLmse'
+stock(object)
+
+# S4 method for class 'FLmse'
+biols(object)
+
+# S4 method for class 'FLmse'
+refpts(object)
+
+# S4 method for class 'FLmse,ANY'
+metrics(object, metrics)
+
+# S4 method for class 'FLmse,missing'
+metrics(object)
+
+# S4 method for class 'FLmse'
+ssb(object)
+
+# S4 method for class 'FLmse'
+catch(object)
+
+# S4 method for class 'FLmse'
+rec(object)
+
+# S4 method for class 'FLmse'
+iter(obj, i)
+
+# S4 method for class 'FLmse'
+dims(obj)
 ```
 
 ## Arguments
 
 - ...:
 
-  additional argument list that might never be used
+  Further arguments passed to the constructor.
 
-- object:
+- object, obj, name:
 
-  object of relevant class (see signature of method)
+  An FLmse object.
 
 - value:
 
   the new object
+
+- biol:
+
+  Name or index of the biological stock, character or numeric.
+
+- i:
+
+  Iteration number or name.
+
+- metrics:
+
+  Metrics to compute, as passed to
+  [`performance()`](https://flrproject.org/mse/reference/performance.md).
 
 ## Details
 
@@ -74,7 +117,8 @@ iteration slices for contained objects.
 
 - om:
 
-  FLo. The operating model used by the simulation.
+  The operating model used by the simulation. Of a class inherting from
+  `FLo`.
 
 - tracking:
 
@@ -130,6 +174,6 @@ provided, this is used for sizing, but not for populating any slot.
 if (FALSE) { # \dontrun{
 # construct minimal FLmse
 fm <- methods::new("FLmse")
-om(fm) <- methods::new("FLo")
+om(fm) <- methods::new("FLom")
 } # }
 ```

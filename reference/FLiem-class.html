@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14.9026</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,9 @@
 <span><span class="fu">initialize</span><span class="op">(</span><span class="va">.Object</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S4 method for class 'FLiem'</span></span>
+<span><span class="fu">iter</span><span class="op">(</span><span class="va">obj</span>, <span class="va">i</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'NULL'</span></span>
 <span><span class="fu">iter</span><span class="op">(</span><span class="va">obj</span>, <span class="va">i</span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -49,12 +52,16 @@
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
 
 
-<dl><dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>additional argument list that might never be used</p></dd>
+<dl><dt id="arg--object-obj">.Object, obj<a class="anchor" aria-label="anchor" href="#arg--object-obj"></a></dt>
+<dd><p>An FLiem object.</p></dd>
 
 
-<dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
-<dd><p>object of relevant class (see signature of method)</p></dd>
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Further arguments passed to the initialize method.</p></dd>
+
+
+<dt id="arg-i">i<a class="anchor" aria-label="anchor" href="#arg-i"></a></dt>
+<dd><p>Iteration number or name, passed to <code><a href="http://flrproject.org/FLCore/reference/iter.html" class="external-link">FLCore::iter()</a></code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -70,17 +77,6 @@
 
 
 </dl></div>
-    <div class="section level2">
-    <h2 id="accessors">Accessors<a class="anchor" aria-label="anchor" href="#accessors"></a></h2>
-
-
-<p>All slots in the class have accessor and replacement methods defined that
-allow retrieving and substituting individual slots.</p>
-<p>The values passed for replacement need to be of the class of that slot.
-A numeric vector can also be used when replacing FLQuant slots, and the
-vector will be used to substitute the values in the slot, but not its other
-attributes.</p>
-    </div>
     <div class="section level2">
     <h2 id="constructor">Constructor<a class="anchor" aria-label="anchor" href="#constructor"></a></h2>
 

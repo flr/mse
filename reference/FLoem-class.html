@@ -15,7 +15,7 @@ observations, and deviances to use on each step in the observation process."><me
 
     <a class="navbar-brand me-2" href="../index.html">mse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14.9026</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -67,6 +67,20 @@ observations, and deviances to use on each step in the observation process.</p>
 <span><span class="co"># S4 method for class 'FLoem,ANY,FLStock'</span></span>
 <span><span class="fu">observations</span><span class="op">(</span><span class="va">object</span>, <span class="va">i</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
 <span></span>
+<span><span class="co"># S4 method for class 'FLoem,ANY,FLStocks'</span></span>
+<span><span class="fu">observations</span><span class="op">(</span><span class="va">object</span>, <span class="va">i</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLoem,ANY,FLIndex'</span></span>
+<span><span class="fu">observations</span><span class="op">(</span><span class="va">object</span>, <span class="va">i</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLoem,ANY,FLIndices'</span></span>
+<span><span class="fu">observations</span><span class="op">(</span><span class="va">object</span>, <span class="va">i</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'FLoem,ANY,ANY'</span></span>
+<span><span class="fu">observations</span><span class="op">(</span><span class="va">object</span>, <span class="va">i</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="fu">deviances</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
 <span><span class="co"># S4 method for class 'FLoem'</span></span>
 <span><span class="fu">deviances</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
@@ -88,15 +102,31 @@ observations, and deviances to use on each step in the observation process.</p>
 
 
 <dl><dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>additional argument list that might never be used</p></dd>
+<dd><p>Further arguments passed to the constructor.</p></dd>
 
 
-<dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
-<dd><p>object of relevant class (see signature of method)</p></dd>
+<dt id="arg-object-obj-x">object, obj, x<a class="anchor" aria-label="anchor" href="#arg-object-obj-x"></a></dt>
+<dd><p>An FLoem object.</p></dd>
+
+
+<dt id="arg-i">i<a class="anchor" aria-label="anchor" href="#arg-i"></a></dt>
+<dd><p>Index of the observation to assign to, or its name.</p></dd>
 
 
 <dt id="arg-value">value<a class="anchor" aria-label="anchor" href="#arg-value"></a></dt>
 <dd><p>the new object</p></dd>
+
+
+<dt id="arg-iter">iter<a class="anchor" aria-label="anchor" href="#arg-iter"></a></dt>
+<dd><p>Iteration number or name, passed to <code><a href="http://flrproject.org/FLCore/reference/iter.html" class="external-link">FLCore::iter()</a></code>.</p></dd>
+
+
+<dt id="arg-y">y<a class="anchor" aria-label="anchor" href="#arg-y"></a></dt>
+<dd><p>An FLoem object.</p></dd>
+
+
+<dt id="arg-check">check<a class="anchor" aria-label="anchor" href="#arg-check"></a></dt>
+<dd><p>Logical. Should the iterations of <code>x</code> and <code>y</code> be checked to match?</p></dd>
 
 </dl></div>
     <div class="section level2">

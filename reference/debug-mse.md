@@ -15,6 +15,9 @@ debug(fun)
 undebug(fun)
 
 # S4 method for class 'mpCtrl,character'
+debug(fun, text)
+
+# S4 method for class 'mpCtrl,character'
 undebug(fun, signature = NULL)
 
 # S4 method for class 'mpCtrl,missing'
@@ -57,6 +60,10 @@ function, the *debug* method will start a browser session next time it
 is called. Debugging functions requires the parallel flag to be set to
 FALSE, or that no parallel backend is loaded.
 
+Objects of class mpCtrl contain one or more modules (mseCtrl). The
+module to debug is specified as a character argument matching its name,
+e.g. *debug(mpCtrl, "est")*.
+
 Calling *undebug* on an mpCtrl without specifying a module will check
 for the debugging status of each of them, and undebug if TRUE.
 
@@ -66,7 +73,7 @@ set and unset the debugging flag on the function stored in the
 
 ## See also
 
-[`debug`](https://rdrr.io/r/base/debug.html)
+`debug`
 
 ## Author
 

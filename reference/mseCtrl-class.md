@@ -51,6 +51,9 @@ exists(
 # S4 method for class 'mseCtrl'
 exists(x)
 
+# S4 method for class 'mseCtrl'
+iter(obj, i)
+
 exists(
   x,
   where = -1,
@@ -63,13 +66,33 @@ exists(
 
 ## Arguments
 
+- .Object, object, x, name, obj:
+
+  An *mseCtrl* object.
+
 - ...:
 
-  additional argument list that might never be used
+  Further arguments, currently unused.
 
-- object:
+- method:
 
-  object of relevant class (see signature of method)
+  The *function* to be run in the module call.
+
+- args:
+
+  Arguments to be passed to the method, class *list*.
+
+- value:
+
+  Object to assign in slot.
+
+- where, envir, frame, mode, inherits:
+
+  Arguments passed on to `exists()`.
+
+- i:
+
+  Iteration number or name.
 
 ## Slots
 
@@ -107,7 +130,7 @@ ctl
 #> Method:
 #> function (stk, args, alpha) 
 #> ssb(stk) * alpha
-#> <environment: 0x63845ceda218>
+#> <environment: 0x55c4bd4e0098>
 #> attr(,".name")
 #> [1] "NULL"
 #> Arguments:
@@ -117,7 +140,7 @@ ctl
 method(ctl)
 #> function (stk, args, alpha) 
 #> ssb(stk) * alpha
-#> <environment: 0x63845ceda218>
+#> <environment: 0x55c4bd4e0098>
 #> attr(,".name")
 #> [1] "NULL"
 method(ctl) <- function(stk, args, beta) ssb(stk) * beta

@@ -25,8 +25,149 @@ sr(object)
 # S4 method for class 'FLom,FLSR'
 sr(object) <- value
 
+# S4 method for class 'FLom,FLQuant'
+sr(object) <- value
+
+# S4 method for class 'FLom'
+catch(object)
+
+# S4 method for class 'FLom'
+catch.n(object)
+
+# S4 method for class 'FLom'
+catch.wt(object)
+
+# S4 method for class 'FLom'
+landings(object)
+
+# S4 method for class 'FLom'
+discards(object)
+
+# S4 method for class 'FLom'
+discards.n(object)
+
+# S4 method for class 'FLom'
+discards.wt(object)
+
+# S4 method for class 'FLom'
+m(object)
+
+# S4 method for class 'FLom'
+m.spwn(object)
+
+# S4 method for class 'FLom'
+mat(object)
+
+# S4 method for class 'FLom,ANY'
+harvest(object)
+
+# S4 method for class 'FLom'
+stock.n(object)
+
+# S4 method for class 'FLom'
+stock.wt(object)
+
+# S4 method for class 'FLom,FLQuant'
+catch(object) <- value
+
+# S4 method for class 'FLom,FLQuant'
+catch.n(object) <- value
+
+# S4 method for class 'FLom,FLQuant'
+catch.wt(object) <- value
+
+# S4 method for class 'FLom,FLQuant'
+landings(object) <- value
+
+# S4 method for class 'FLom,FLQuant'
+discards(object) <- value
+
+# S4 method for class 'FLom,FLQuant'
+discards.n(object) <- value
+
+# S4 method for class 'FLom,FLQuant'
+discards.wt(object) <- value
+
+# S4 method for class 'FLom,FLQuant'
+m(object) <- value
+
+# S4 method for class 'FLom,FLQuant'
+m.spwn(object) <- value
+
+# S4 method for class 'FLom,FLQuant'
+mat(object) <- value
+
+# S4 method for class 'FLom,FLQuant'
+harvest(object) <- value
+
+# S4 method for class 'FLom,FLQuant'
+stock.n(object) <- value
+
+# S4 method for class 'FLom,FLQuant'
+stock.wt(object) <- value
+
+# S4 method for class 'FLom'
+model(object)
+
+# S4 method for class 'FLom,formula'
+model(object) <- value
+
+# S4 method for class 'FLom,list'
+model(object) <- value
+
+# S4 method for class 'FLom,function'
+model(object) <- value
+
+# S4 method for class 'FLom'
+ssb(object)
+
+# S4 method for class 'FLom'
+tsb(object)
+
+# S4 method for class 'FLom'
+hr(object)
+
+# S4 method for class 'FLom'
+rec(object)
+
+# S4 method for class 'FLom'
+dims(obj)
+
+# S4 method for class 'FLom'
+dimnames(x)
+
+# S4 method for class 'FLom,missing,fwdControl'
+fwd(object, control, sr = object@sr, deviances = NULL, maxF = 4, ...)
+
+# S4 method for class 'FLom,ANY,missing'
+fwd(object, fishery = NULL, sr = object@sr, deviances = NULL, maxF = 4, ...)
+
+# S4 method for class 'FLom'
+iter(obj, i)
+
 # S4 method for class 'FLom,FLom'
 combine(x, y, ...)
+
+# S4 method for class 'FLom,missing'
+metrics(object)
+
+# S4 method for class 'FLom,NULL'
+metrics(object, metrics)
+
+# S4 method for class 'FLom,list'
+metrics(object, metrics)
+
+# S4 method for class 'FLom'
+dim(x)
+
+# S4 method for class 'FLom'
+deviances(object)
+
+# S4 method for class 'FLom,FLQuant'
+deviances(object) <- value
+
+# S4 method for class 'FLom,FLom'
+append(x, values, after = dims(values)$minyear)
 
 # S4 method for class 'FLmse,FLo'
 om(object) <- value
@@ -45,15 +186,55 @@ oem(object) <- value
 
 - ...:
 
-  additional argument list that might never be used
+  Further arguments passed to the constructor.
 
-- object:
+- object, obj, x:
 
-  object of relevant class (see signature of method)
+  An FLom object.
 
 - value:
 
   Object to assign in slot
+
+- control:
+
+  A fwdControl object with the targets and constraints.
+
+- sr:
+
+  The stock-recruitment relationship, an FLSR object.
+
+- deviances:
+
+  Deviances to apply in the projection.
+
+- maxF:
+
+  Maximum fishing mortality allowed in the projection.
+
+- fishery:
+
+  Fishery index, numeric or name.
+
+- i:
+
+  Iteration number or name.
+
+- y:
+
+  An FLom object.
+
+- metrics:
+
+  Metrics to compute, as passed to `metrics()`.
+
+- values:
+
+  An FLom object to append.
+
+- after:
+
+  Year after which the values are appended.
 
 ## Slots
 
@@ -113,7 +294,8 @@ class:
 
 ## See also
 
-FLComp
+[FLStock](http://flrproject.org/FLCore/reference/FLStock.md),
+[FLSR](http://flrproject.org/FLCore/reference/FLSR.md)
 
 ## Author
 

@@ -13,7 +13,7 @@ model (om). Particular observation error (oem), and implementation error model
 
     <a class="navbar-brand me-2" href="../index.html">mse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14.9026</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,6 +80,10 @@ model (<code>om</code>). Particular observation error (<code>oem</code>), and im
 <dd><p>The implementation error model (IEM), an object of class <em>FLiem</em>.</p></dd>
 
 
+<dt id="arg-control">control<a class="anchor" aria-label="anchor" href="#arg-control"></a></dt>
+<dd><p>An <em>mpCtrl</em> object, alias of <code>ctrl</code>.</p></dd>
+
+
 <dt id="arg-ctrl">ctrl<a class="anchor" aria-label="anchor" href="#arg-ctrl"></a></dt>
 <dd><p>A control structure for the MP run, an object of class <em>mpCtrl</em>.</p></dd>
 
@@ -98,6 +102,22 @@ model (<code>om</code>). Particular observation error (<code>oem</code>), and im
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
 <dd><p>Should output be verbose (year being executed) or not, <em>logical</em>.</p></dd>
+
+
+<dt id="arg-progress">progress<a class="anchor" aria-label="anchor" href="#arg-progress"></a></dt>
+<dd><p>Progress reporting handler, see <code>progressr</code>.</p></dd>
+
+
+<dt id="arg-parallel">parallel<a class="anchor" aria-label="anchor" href="#arg-parallel"></a></dt>
+<dd><p>Logical. Should the iterations be run in parallel?</p></dd>
+
+
+<dt id="arg-window">window<a class="anchor" aria-label="anchor" href="#arg-window"></a></dt>
+<dd><p>Logical. Should the output be trimmed to start in year <code>iy</code>?</p></dd>
+
+
+<dt id="arg--debug">.DEBUG<a class="anchor" aria-label="anchor" href="#arg--debug"></a></dt>
+<dd><p>Logical. Enables debugging output for development.</p></dd>
 
 </dl></div>
     <div class="section level2">

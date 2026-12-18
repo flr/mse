@@ -6,8 +6,8 @@ Control Rule (hcr). It uses a bisection algorithm to iteratively adjust
 the parameter value unitl it achieves specified probability value for a
 given management objective overn a selected time frame. For example, it
 can try to find a value for the `target` argument of a `hocketstick.hcr`
-that obtains a 60% mean probability of SSB being above SSBMSY over the
-2032 to 2042 period.
+that obtains a 60% mean probability of SSB being above SSB\[MSY\] over
+the 2032 to 2042 period.
 
 ## Usage
 
@@ -37,13 +37,18 @@ tunebisect(
 - om:
 
   An object representing the Operating Model, of class
-  [FLom](https://flrproject.org/mse/reference/FLom-class.md) or FLombf.
+  [FLom](https://flrproject.org/mse/reference/FLom-class.md) or
+  [FLombf](https://flrproject.org/mse/reference/FLombf-class.md).
 
 - oem:
 
   Observation Error Model, class
   [FLoem](https://flrproject.org/mse/reference/FLoem-class.md) or
   missing, the default.
+
+- iem:
+
+  An FLiem object for the Implementation Error Model.
 
 - control:
 
@@ -97,6 +102,27 @@ tunebisect(
 - maxit:
 
   Maximum number of iterations, defaults to 12.
+
+- years:
+
+  Years over which the statistic is computed, character.
+
+- parallel:
+
+  Logical. Should the runs be parallelised?
+
+- verbose:
+
+  Logical. Should progress be printed?
+
+- window:
+
+  Logical. Should the output be trimmed to start in year `iy`?
+
+- ...:
+
+  Further arguments passed to
+  [`mp()`](https://flrproject.org/mse/reference/mp.md).
 
 ## Details
 

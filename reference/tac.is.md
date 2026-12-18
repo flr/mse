@@ -37,10 +37,18 @@ tac.is(
 
   The MSE run arguments.
 
+- output:
+
+  Quantity to control, e.g. `"catch"` or `"landings"`.
+
 - recyrs:
 
   Years to use for geometric mean recruitment if projection. Defaults to
   all years minus the last two.
+
+- fsqyrs:
+
+  Number of years over which the status-quo F is averaged.
 
 - Fdevs:
 
@@ -61,6 +69,28 @@ tac.is(
 
   Minimum fbar to apply when catch change limits are use.
 
+- reuse:
+
+  Logical or character. Should the short term forecast be reused from
+  the previous step?
+
+  A `fwdControl` object obtained from the 'hcr' step is applied in the
+  management year (`ay + mlag`) or years
+  (`seq(ay + mlag, ay + mlag + freq`). An assumption is made on the
+  mortality in the assessment year (`ay`), which becomes the
+  intermediate year in this projection. By default this is set to Fbar =
+  Fsq, that is, the same fishing mortality estimated in the last data
+  year (`ay - data_lag`).
+
+  The projection applies a constant recruitment, equal to the geometric
+  mean over an specified number of years. By default all years minus the
+  last two are included in the calculation. An specific set of years can
+  be employed, by specifying a character vector of year names, or two
+  values can be given for the number of years to be inlcuded, counting
+  from the last, and how many years to exclude at the end. For example,
+  `c(30, 2)` will use the last 30 years but excluding the last two,
+  usually worst estimated.
+
 - initac:
 
   Initial catch from which to compute catch change limits. Defaults to
@@ -69,25 +99,6 @@ tac.is(
 - tracking:
 
   The tracking object.
-
-## Details
-
-A `fwdControl` object obtained from the 'hcr' step is applied in the
-management year (`ay + mlag`) or years
-(`seq(ay + mlag, ay + mlag + freq`). An assumption is made on the
-mortality in the assessment year (`ay`), which becomes the intermediate
-year in this projection. By default this is set to Fbar = Fsq, that is,
-the same fishing mortality estimated in the last data year
-(`ay - data_lag`).
-
-The projection applies a constant recruitment, equal to the geometric
-mean over an specified number of years. By default all years minus the
-last two are included in the calculation. An specific set of years can
-be employed, by specifying a character vector of year names, or two
-values can be given for the number of years to be inlcuded, counting
-from the last, and how many years to exclude at the end. For example,
-`c(30, 2)` will use the last 30 years but excluding the last two,
-usually worst estimated.
 
 ## Examples
 

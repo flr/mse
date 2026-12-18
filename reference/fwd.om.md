@@ -14,10 +14,14 @@ fwd.om(om, ctrl, ...)
 
 ## Arguments
 
+- om:
+
+  the OM as an FLo object.
+
 - ctrl:
 
   the fwdControl object with objectives and constraints
 
-- object:
+- ...:
 
-  the OM as a FLStock
+  Further arguments passed to `fwd()`.

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14.9026</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -31,6 +31,59 @@
       <small>Source: <a href="https://github.com/flr/mse/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2.4.15" id="mse-2415">mse 2.4.15<a class="anchor" aria-label="anchor" href="#mse-2415"></a></h2>
+<div class="section level3">
+<h3 id="new-features-2-4-15">NEW FEATURES<a class="anchor" aria-label="anchor" href="#new-features-2-4-15"></a></h3>
+<ul><li>
+<code>compare()</code> methods for FLmse and FLmses objects. Tracking metrics <code>pid</code> and <code>time</code> are ignored in the comparison.</li>
+<li>
+<code>performance(FLmses)</code> accepts filters on any performance column, e.g. <code>performance(runs, statistic == "SB")</code>.</li>
+<li>
+<code>performance(FLmses)</code> accepts <code>period</code> to average over one or several named periods.</li>
+<li>
+<code>performance(FLmses)</code> adds an optional <code>label</code> column, from the names of the FLmse elements or the <code>label</code> argument.</li>
+<li>
+<code>c(FLmses, FLmses)</code> merges the performance tables of both objects.</li>
+<li>
+<code>[</code> on FLmses subsets the performance table to the selected runs, matching by <code>label</code> when present.</li>
+<li>
+<code>performance&lt;-</code> accepts a data.frame for FLmses objects.</li>
+<li>
+<code><a href="../reference/mps.html">mps()</a></code> accepts a list of options for longer arguments.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="user-visible-changes-2-4-15">USER-VISIBLE CHANGES<a class="anchor" aria-label="anchor" href="#user-visible-changes-2-4-15"></a></h3>
+<ul><li>
+<code>performance</code> tables, including those stored in FLmses, have their standard columns first, in the order <code>om, biol, mp, year, statistic, iter, data, name, desc, label</code>, followed by any extra columns. <code>label</code> is only present when available.</li>
+<li>
+<code><a href="../reference/performance.html">performance()</a></code> no longer returns <code>type</code> and <code>run</code> columns. <code>mp</code> is now the long identifier of each MP, unique per FLmse, and <code>label</code> is an optional short name used in plots. Arguments <code>type</code> and <code>run</code> have been removed: use <code>mp</code>.</li>
+<li>
+<code>performance(FLmses)</code> builds <code>mp</code> from a single <code>mp</code> value pasted with the names of the FLmse, or from one <code>mp</code> per FLmse, defaulting to the label or names. A single <code>label</code> is pasted with the names too.</li>
+<li>
+<code>tracking(FLmses)</code> identifies each run by its <code>mp</code>, and adds <code>om</code> and <code>label</code> when the performance table has them. It replaces the <code>run</code> column. Columns are ordered <code>om, biol, mp, year, metric, iter, data, label</code>.</li>
+<li>The tracking table of an FLmse, set by <code><a href="../reference/mp.html">mp()</a></code>, has <code>biol, year, metric, iter, data</code> as its first columns.</li>
+<li>
+<code><a href="../reference/mps.html">mps()</a></code> no longer has a <code>type</code> argument: the names of the runs are used as <code>mp</code>.</li>
+<li>
+<code>performance(list(FLo))</code> pastes a given <code>mp</code> with the names of the list.</li>
+<li>
+<code><a href="https://rdrr.io/r/base/c.html" class="external-link">c()</a></code> on FLmses rejects arguments that are not FLmses objects, and stops if an <code>mp</code> (or <code>mp</code> and <code>label</code>, when both tables have it) repeats across the objects.</li>
+<li>
+<code><a href="../reference/FLmses-class.html">FLmses()</a></code> accepts FLo objects, converting each to a run.</li>
+<li>
+<code><a href="../reference/mps.html">mps()</a></code> checks module options.</li>
+<li>
+<code>performance(FLmse)</code> improved to take extra arguments.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-2-4-15">BUG FIXES<a class="anchor" aria-label="anchor" href="#bug-fixes-2-4-15"></a></h3>
+<ul><li>
+<code><a href="https://rdrr.io/r/base/c.html" class="external-link">c()</a></code> on FLmses with an empty performance table no longer fails.</li>
+<li>
+<code>performance(FLmses)</code> stops with an error when a given <code>mp</code> is not unique per FLmse.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.4.14" id="mse-2414">mse 2.4.14<a class="anchor" aria-label="anchor" href="#mse-2414"></a></h2>
 <div class="section level3">

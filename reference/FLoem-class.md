@@ -27,6 +27,20 @@ observations(object) <- value
 # S4 method for class 'FLoem,ANY,FLStock'
 observations(object, i) <- value
 
+# S4 method for class 'FLoem,ANY,FLStocks'
+observations(object, i) <- value
+
+# S4 method for class 'FLoem,ANY,FLIndex'
+observations(object, i) <- value
+
+# S4 method for class 'FLoem,ANY,FLIndices'
+observations(object, i) <- value
+
+# S4 method for class 'FLoem,ANY,ANY'
+observations(object, i) <- value
+
+deviances(object, ...) <- value
+
 # S4 method for class 'FLoem'
 deviances(object, ...)
 
@@ -47,15 +61,32 @@ combine(x, y, ..., check = FALSE)
 
 - ...:
 
-  additional argument list that might never be used
+  Further arguments passed to the constructor.
 
-- object:
+- object, obj, x:
 
-  object of relevant class (see signature of method)
+  An FLoem object.
+
+- i:
+
+  Index of the observation to assign to, or its name.
 
 - value:
 
   the new object
+
+- iter:
+
+  Iteration number or name, passed to
+  [`FLCore::iter()`](http://flrproject.org/FLCore/reference/iter.md).
+
+- y:
+
+  An FLoem object.
+
+- check:
+
+  Logical. Should the iterations of `x` and `y` be checked to match?
 
 ## Slots
 

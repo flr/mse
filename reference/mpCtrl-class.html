@@ -11,7 +11,7 @@ only for those modules required by the defined MP."><meta property="og:image" co
 
     <a class="navbar-brand me-2" href="../index.html">mse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.4.14.9026</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -47,6 +47,8 @@ only for those modules required by the defined MP.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># S4 method for class 'mpCtrl'</span></span>
 <span><span class="fu">initialize</span><span class="op">(</span><span class="va">.Object</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
+<span><span class="fu">est</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
 <span><span class="co"># S4 method for class 'mpCtrl'</span></span>
 <span><span class="fu">est</span><span class="op">(</span><span class="va">object</span><span class="op">)</span></span>
 <span></span>
@@ -60,6 +62,8 @@ only for those modules required by the defined MP.</p>
 <span></span>
 <span><span class="co"># S4 method for class 'mpCtrl,list'</span></span>
 <span><span class="fu">est</span><span class="op">(</span><span class="va">object</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="fu">phcr</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S4 method for class 'mpCtrl'</span></span>
 <span><span class="fu">phcr</span><span class="op">(</span><span class="va">object</span><span class="op">)</span></span>
@@ -75,6 +79,8 @@ only for those modules required by the defined MP.</p>
 <span><span class="co"># S4 method for class 'mpCtrl,list'</span></span>
 <span><span class="fu">phcr</span><span class="op">(</span><span class="va">object</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
 <span></span>
+<span><span class="fu">hcr</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
 <span><span class="co"># S4 method for class 'mpCtrl'</span></span>
 <span><span class="fu">hcr</span><span class="op">(</span><span class="va">object</span><span class="op">)</span></span>
 <span></span>
@@ -89,6 +95,8 @@ only for those modules required by the defined MP.</p>
 <span><span class="co"># S4 method for class 'mpCtrl,list'</span></span>
 <span><span class="fu">hcr</span><span class="op">(</span><span class="va">object</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
 <span></span>
+<span><span class="fu">isys</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
 <span><span class="co"># S4 method for class 'mpCtrl'</span></span>
 <span><span class="fu">isys</span><span class="op">(</span><span class="va">object</span><span class="op">)</span></span>
 <span></span>
@@ -102,6 +110,8 @@ only for those modules required by the defined MP.</p>
 <span></span>
 <span><span class="co"># S4 method for class 'mpCtrl,list'</span></span>
 <span><span class="fu">isys</span><span class="op">(</span><span class="va">object</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
+<span></span>
+<span><span class="fu">tm</span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S4 method for class 'mpCtrl'</span></span>
 <span><span class="fu">tm</span><span class="op">(</span><span class="va">object</span><span class="op">)</span></span>
@@ -127,6 +137,9 @@ only for those modules required by the defined MP.</p>
 <span><span class="fu">iter</span><span class="op">(</span><span class="va">obj</span>, <span class="va">i</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S4 method for class 'mpCtrl'</span></span>
+<span><span class="fu"><a href="mseCtrl-class.html">exists</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S4 method for class 'mpCtrl'</span></span>
 <span><span class="fu"><a href="mseCtrl-class.html">method</a></span><span class="op">(</span><span class="va">object</span>, <span class="va">element</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S4 method for class 'mpCtrl'</span></span>
@@ -138,44 +151,45 @@ only for those modules required by the defined MP.</p>
 <span><span class="co"># S4 method for class 'mpCtrl,ANY'</span></span>
 <span><span class="fu"><a href="mseCtrl-class.html">args</a></span><span class="op">(</span><span class="va">object</span>, <span class="va">element</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">value</span></span>
 <span></span>
-<span><span class="co"># S4 method for class 'mpCtrl,character'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/debug.html" class="external-link">debug</a></span><span class="op">(</span><span class="va">fun</span>, <span class="va">text</span><span class="op">)</span></span></code></pre></div>
+<span><span class="co"># S4 method for class 'mpCtrl,ANY,missing,missing'</span></span>
+<span><span class="va">x</span><span class="op">[</span><span class="va">i</span><span class="op">]</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
 
 
-<dl><dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>additional argument list that might never be used</p></dd>
+<dl><dt id="arg--object-object-obj-x">.Object, object, obj, x<a class="anchor" aria-label="anchor" href="#arg--object-object-obj-x"></a></dt>
+<dd><p>An mpCtrl object.</p></dd>
 
 
-<dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
-<dd><p>object of relevant class (see signature of method)</p></dd>
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Further arguments passed to the constructor.</p></dd>
+
+
+<dt id="arg-value">value<a class="anchor" aria-label="anchor" href="#arg-value"></a></dt>
+<dd><p>Object to assign in the module.</p></dd>
+
+
+<dt id="arg-i">i<a class="anchor" aria-label="anchor" href="#arg-i"></a></dt>
+<dd><p>Iteration number or name.</p></dd>
+
+
+<dt id="arg-element">element<a class="anchor" aria-label="anchor" href="#arg-element"></a></dt>
+<dd><p>Name of the module, e.g. <code>"est"</code>.</p></dd>
+
+
+<dt id="arg-name">name<a class="anchor" aria-label="anchor" href="#arg-name"></a></dt>
+<dd><p>Name of the module, e.g. <code>"est"</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="slots">Slots<a class="anchor" aria-label="anchor" href="#slots"></a></h2>
 
 
-<dl><dt><code>est</code></dt>
-<dd><p>Specification for the stock status estimator, class <em>mseCtrl</em>.</p></dd>
-
-
-<dt><code>phcr</code></dt>
-<dd><p>Specification for the harvest control rule parametrization, class <em>mseCtrl</em>.</p></dd>
-
-
-<dt><code>hcr</code></dt>
-<dd><p>Specification for the harvest control rule, class <em>mseCtrl</em>.</p></dd>
-
-
-<dt><code>isys</code></dt>
-<dd><p>Specification for the implementation system, class <em>mseCtrl</em>.</p></dd>
-
-
-<dt><code>tm</code></dt>
-<dd><p>Specification for technical measures, class <em>mseCtrl</em>.</p></dd>
+<dl><dt><code>.Data</code></dt>
+<dd><p>A list of mseCtrl objects, one for each module: <code>est</code>, <code>phcr</code>,
+<code>hcr</code>, <code>isys</code> and <code>tm</code>.</p></dd>
 
 
 </dl></div>

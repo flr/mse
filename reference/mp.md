@@ -40,6 +40,10 @@ mp(
 
   The implementation error model (IEM), an object of class *FLiem*.
 
+- control:
+
+  An *mpCtrl* object, alias of `ctrl`.
+
 - ctrl:
 
   A control structure for the MP run, an object of class *mpCtrl*.
@@ -62,6 +66,22 @@ mp(
 - verbose:
 
   Should output be verbose (year being executed) or not, *logical*.
+
+- progress:
+
+  Progress reporting handler, see `progressr`.
+
+- parallel:
+
+  Logical. Should the iterations be run in parallel?
+
+- window:
+
+  Logical. Should the output be trimmed to start in year `iy`?
+
+- .DEBUG:
+
+  Logical. Enables debugging output for development.
 
 ## Value
 
