@@ -325,7 +325,7 @@ sp.is <- function(stk, ctrl, Ftarget=refpts(stk)$Ftarget,
 
 # }}}
 
-# split.is {{{
+# splitQuant.is {{{
 
 #' Split a target across fisheries
 #'
@@ -352,7 +352,7 @@ sp.is <- function(stk, ctrl, Ftarget=refpts(stk)$Ftarget,
 #'   }
 #' @param tracking Tracking information to be returned unchanged.
 #'
-#' @usage split.is(stk, ctrl, split, quant, args, tracking)
+#' @usage splitQuant.is(stk, ctrl, split, quant, args, tracking)
 #'
 #' @return A list containing:
 #'   \describe{
@@ -373,7 +373,7 @@ sp.is <- function(stk, ctrl, Ftarget=refpts(stk)$Ftarget,
 #'
 #' @seealso [FLasher::fwdControl()]
 
-split.is <- function(stk, ctrl, split, quant=unique(ctrl$quant)[1],
+splitQuant.is <- function(stk, ctrl, split, quant=unique(ctrl$quant)[1],
   args, tracking) {
 
   # DIMS

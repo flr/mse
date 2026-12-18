@@ -1,12 +1,10 @@
 import("methods")
 import("data.table")
 import("FLCore")
-import("ggplotFL")
 import("FLFishery")
 import("FLasher")
 
 importFrom("progressr",
-  "handler_cli",
   "handler_rstudio",
   "handler_txtprogressbar",
   "handlers",
@@ -16,17 +14,19 @@ importFrom("ggplot2",
   "aes",
   "annotate",
   "coord_cartesian",
+  "expand_limits",
   "geom_label",
   "geom_line",
   "geom_path",
   "geom_point",
   "geom_polygon",
   "geom_vline",
+  "ggtitle",
   "theme",
   "xlab",
-  "ylab",
-  "xlim",
-  "ylim")
+  "ylab")
+
+import("ggplotFL")
   
 importFrom("ggrepel",
   "geom_label_repel")
@@ -42,15 +42,7 @@ importFrom("foreach",
 importFrom("doFuture",
   "%dofuture%")
 
-importFrom("future",
-  "availableCores",
-  "cluster",
-  "multicore",
-  "multisession",
-  "nbrOfWorkers",
-  "plan",
-  "sequential",
-  "tweak")
+importFrom("future", "nbrOfWorkers")
 
 importFrom("FLBRP",
   "brp",
@@ -72,6 +64,9 @@ importFrom("stats",
   "setNames",
   "rf",
   "uniroot")
+
+importFrom("utils",
+  "globalVariables")
 
 export(
   "combinations",
@@ -108,7 +103,7 @@ export(
   "setmethod",
   "shortcut.oem",
   "sp.is",
-  "split.is",
+  "splitQuant.is",
   "statistics",
   "tac.is",
   "tunebisect")
