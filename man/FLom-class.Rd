@@ -268,7 +268,7 @@ comb <- combine(iter(om, 1:50), iter(om, 51:100))
 all.equal(om, comb)
 }
 \seealso{
-\link{FLComp}
+\link[FLCore]{FLStock}, \link[FLCore]{FLSR}
 }
 \author{
 The FLR Team

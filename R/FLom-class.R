@@ -69,7 +69,7 @@
 #' }
 #'
 #' @author The FLR Team
-#' @seealso \link{FLComp}
+#' @seealso \link[FLCore]{FLStock}, \link[FLCore]{FLSR}
 #' @keywords classes
 #'
 FLom <- setClass("FLom", 
