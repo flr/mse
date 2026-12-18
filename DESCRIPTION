@@ -13,19 +13,21 @@ Depends:
   R(>= 4.0),
   methods,
   data.table,
+  ggplot2(>= 4.0.0),
   FLCore(>= 2.6.22),
-  FLasher(>= 0.7.1),
-  future,
-  progressr,
+  ggplotFL(>= 2.7.2),
+  future
 Imports:
-  doFuture,
+  doFuture(>= 1.0.0),
+  progressr,
   foreach,
   FLFishery,
+  FLasher(>= 0.7.1),
   FLBRP(>= 2.5.8),
-  ggplot2,
-  ggplotFL(>= 2.7.2),
   ggrepel,
-  patchwork
+  patchwork,
+  stats,
+  utils
 Additional_repositories: https://flr.r-universe.dev
 Suggests:
   testthat,
@@ -68,5 +70,5 @@ LazyLoad: true
 LazyData: false
 BugReports: https://github.com/flr/mse/issues
 Encoding: UTF-8
-Roxygen: list(markdown = TRUE)
+Roxygen: list(markdown = TRUE, roclets = "rd")
 Config/roxygen2/version: 8.1.1

@@ -88,7 +88,7 @@ mp <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
   # SET future.globals.maxSize if not set already
   if(is.null(options('future.globals.maxSize')[[1]])) {
     oldopt <- options(future.globals.maxSize=1500 * 1024 ^ 2)
-    on.exit(options(oldopt))
+    on.exit(options(oldopt), add=TRUE)
   }
    
   # SETUP default oem
