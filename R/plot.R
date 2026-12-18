@@ -1,25 +1,26 @@
 # plot.R - DESC
 # mse/R/plot.R
 
-# Copyright (c) WUR, 2022.
+# Copyright (c) WUR, 2022
 # Author: Iago MOSQUEIRA (WMR) <iago.mosqueira@wur.nl>
 #
 # Distributed under the terms of the EUPL-1.2
 
 # FLo {{{
 setMethod("plot", signature(x="FLo", y="missing"),
-  function(x, ..., metrics=list(Rec=rec, SSB=ssb, Catch=catch, F=fbar), window=TRUE) {
+  function(x, ..., metrics=list(Rec=rec, SSB=ssb, Catch=catch, F=fbar), 
+    window=TRUE) {
 
     args <- list(...)
 
-    # IF args, plot list
+    # IF args, plot as list
     if(length(args) >= 1)
       return(plot(x, args, metrics=metrics, window=window))
 
     # COMPUTE metrics
     mets <- do.call("metrics", list(object=x, metrics=metrics))
 
-    return(plot(mets) + ylim(c(0, NA)))
+    return(plot(mets) + expand_limits(y = 0))
   }
 )
 # }}}
@@ -55,6 +56,23 @@ setMethod("plot", signature(x="FLo", y="FLmse"),
     y <- c(list(y), list(...))
 
     plot(x, y, metrics=metrics, window=window)
+  }
+)
+# }}}
+
+# FLmses {{{
+
+setMethod("plot", signature(x="FLmses", y="missing"),
+  function(x, ..., metrics=list(Rec=rec, SSB=ssb, Catch=catch, F=fbar)){
+
+    # PARSE args
+    args <- list(...)
+
+    # COMPUTE metrics
+    mets <- lapply(x, metrics, metrics=metrics)
+
+    # PLOT
+    do.call(plotListFLQuants, c(list(x=mets), args))
   }
 )
 # }}}
@@ -135,20 +153,20 @@ setMethod("plot", signature(x="FLombf", y="missing"),
       bs <- lapply(ssb(x), unitSums)
       ubs <- units(bs[[1]])
       bs <- lapply(bs, function(u) {units(u) <- ""; return(u)})
-      p1 <- plot(bs) + ylim(c(0,NA)) +
+      p1 <- plot(bs) + expand_limits(y=0) +
         ylab(paste0("SSB (", ubs , ")"))
 
       # 2. F
       fs <- lapply(fbar(x), unitMeans)
       fs <- lapply(fs, function(u) {units(u) <- ""; return(u)})
-      p2 <- plot(fs) + ylim(c(0,NA)) +
+      p2 <- plot(fs) + expand_limits(y=0) +
         ylab(paste0("F"))
 
       # 3. F
       rs <- lapply(rec(x), unitSums)
       urs <- units(rs[[1]])
       rs <- lapply(rs, function(u) {units(u) <- ""; return(u)})
-      p3 <- plot(rs) + ylim(c(0,NA)) +
+      p3 <- plot(rs) + expand_limits(y=0) +
         ylab(paste0("Rec (", urs , ")"))
 
       # 4. catch by fleet
@@ -158,7 +176,7 @@ setMethod("plot", signature(x="FLombf", y="missing"),
           colour=qname)) +
         geom_flquantiles(probs=c(0.25, 0.50, 0.75), alpha=0.3) +
         geom_flquantiles(probs=c(0.05, 0.50, 0.95), alpha=0.3) +
-        ylim(c(0, NA)) +
+        expand_limits(y=0) +
         ylab(paste0("Catch (", units(cas[[1]]), ")")) +
         xlab("") +
         # TODO: WRITE geom_label_end
@@ -248,7 +266,6 @@ setMethod("plot", signature(x="FLombf", y="list"),
       Reduce("|", lapply(seq_along(stks), function(i)
       .plotom(stks[[i]], window=window) + ggtitle(names(biols(x))[i]))) +
         patchwork::plot_layout(guides = "collect")
-
   })
 # }}}
 
