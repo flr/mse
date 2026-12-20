@@ -132,7 +132,7 @@ Performance statistics are used by the
 method to compute time series, or aggregates along time, of quantities
 of interest related to the result of applying a particular management
 procedure to an operating model. They combione
-[`metrics()`](http://flrproject.org/FLCore/reference/metrics.md)
+[`metrics()`](https://flrproject.org/FLCore/reference/metrics.html)
 computed from the projected stocks, populations and fisheries, with
 biological, economic or other reference points, but can also use the
 results of calculations and decisions carried out by the MP.
@@ -142,7 +142,7 @@ first unnamed element, of class 'formula' is the one evaluated by
 [`performance()`](https://flrproject.org/mse/reference/performance.md).
 The formula is evaluated with access to the reference points of the OM,
 contained in the `refpts` slot, a set of
-[metrics](http://flrproject.org/FLCore/reference/metrics.md) obtained
+[metrics](https://flrproject.org/FLCore/reference/metrics.html) obtained
 from the projected OM, the contents of the
 [tracking](https://flrproject.org/mse/reference/FLmse-class.md) table
 with decisions and outputs from the MP internal calcultions, as well as

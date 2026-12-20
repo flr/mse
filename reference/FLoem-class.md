@@ -78,7 +78,7 @@ combine(x, y, ..., check = FALSE)
 - iter:
 
   Iteration number or name, passed to
-  [`FLCore::iter()`](http://flrproject.org/FLCore/reference/iter.md).
+  [`FLCore::iter()`](https://flrproject.org/FLCore/reference/iter.html).
 
 - y:
 

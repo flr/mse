@@ -195,7 +195,7 @@ Statistics formulas can reference:
 
 [statistics](https://flrproject.org/mse/reference/statistics.md),
 `refpts()`,
-[`metrics()`](http://flrproject.org/FLCore/reference/metrics.md)
+[`metrics()`](https://flrproject.org/FLCore/reference/metrics.html)
 
 ## Author
 

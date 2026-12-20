@@ -294,8 +294,8 @@ class:
 
 ## See also
 
-[FLStock](http://flrproject.org/FLCore/reference/FLStock.md),
-[FLSR](http://flrproject.org/FLCore/reference/FLSR.md)
+[FLStock](https://flrproject.org/FLCore/reference/FLStock.html),
+[FLSR](https://flrproject.org/FLCore/reference/FLSR.html)
 
 ## Author
 
