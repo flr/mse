@@ -15,9 +15,6 @@ statistics <- list(
   # SB0
   SB0 = list(~SB/SB0, name = "SB/SB[0]",
     desc = "Spawner biomass relative to unfished"),
-  # minSB0
-  minSB0 = list(~apply(SB/SB0, c(1, 3:6), min), name = "min(SB/SB[0])",
-    desc = "Minimum spawner biomass relative to unfished"),
   # SBMSY
   SBMSY = list(~SB/SBMSY, name = "SB/SB[MSY]",
     desc = "Spawnwer biomass relative to SBMSY"),

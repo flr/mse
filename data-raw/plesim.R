@@ -168,11 +168,10 @@ rule <- mpCtrl(list(
 pleruns <- mps(om, ctrl=rule, args=list(iy=2025),
   hcr=list(trigger=seq(10000, 14000, length=3)))
 
+performance(pleruns) <- performance(pleruns, statistics=statistics)
+
 # PLOT
 # plot(om, pleruns)
-
-performance(pleruns) <- performance(pleruns, statistics=statistics[c('SB', 'SBMSY',
-  'PSBlim', 'R', 'F', 'FMSY', 'Ftarget', 'C', 'IACC')])
 
 # SAVE
 save(pleruns, file="../data/pleruns.rda", compress="xz")
