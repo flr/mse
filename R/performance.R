@@ -179,6 +179,30 @@ globalVariables(c(".", "data", "mp", "om", "run", "statistic", "age", "unit",
   return(TRUE)
 }
 
+.funSlots <- c(apply="FUN", sapply="FUN", lapply="FUN", vapply="FUN",
+  tapply="FUN", mapply="FUN", outer="FUN", Map="f", Reduce="f",
+  Filter="f", do.call="what")
+
+.fixFUN <- function(e, data, env=baseenv()) {
+  if(!is.call(e)) return(e)
+  for(k in seq_along(e))
+    if(!identical(e[[k]], quote(expr=)))
+      e[[k]] <- .fixFUN(e[[k]], data, env)
+  head <- if(is.symbol(e[[1]])) as.character(e[[1]]) else ""
+  if(head %in% names(.funSlots)) {
+    mc <- match.call(get(head), e)
+    arg <- .funSlots[[head]]
+    a <- mc[[arg]]
+    if(is.symbol(a) && as.character(a) %in% names(data) &&
+       exists(as.character(a), envir=env, mode="function"))
+      mc[[arg]] <- get(as.character(a), envir=env, mode="function")
+    return(mc)
+  }
+  e
+}
+
+
+
 # }}}
 
 # performance {{{
@@ -353,6 +377,7 @@ setMethod("performance", signature(x="FLQuants"),
 
           res <- as.data.table(as.data.frame(eval(.fixFUN(j$expr, inp),
             inp), drop=FALSE))
+
           setkeyv(res, c("age", "unit", "season", "area", "iter"))
 
           # COMPUTE mean across years
@@ -387,31 +412,6 @@ setMethod("performance", signature(x="FLQuants"),
     return(res[])
   }
 )
-
-.funSlots <- c(apply="FUN", sapply="FUN", lapply="FUN", vapply="FUN",
-  tapply="FUN", mapply="FUN", outer="FUN", Map="f", Reduce="f",
-  Filter="f", do.call="what")
-
-.fixFUN <- function(e, data, env=baseenv()) {
-  if(!is.call(e)) return(e)
-  for(k in seq_along(e))
-    if(!identical(e[[k]], quote(expr=)))
-      e[[k]] <- .fixFUN(e[[k]], data, env)
-  head <- if(is.symbol(e[[1]])) as.character(e[[1]]) else ""
-  if(head %in% names(.funSlots)) {
-    mc <- match.call(get(head), e)
-    arg <- .funSlots[[head]]
-    a <- mc[[arg]]
-    if(is.symbol(a) && as.character(a) %in% names(data) &&
-       exists(as.character(a), envir=env, mode="function"))
-      mc[[arg]] <- get(as.character(a), envir=env, mode="function")
-    return(mc)
-  }
-  e
-}
-
-
-
 
 # }}}
 
