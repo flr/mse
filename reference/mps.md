@@ -143,7 +143,7 @@ Iago Mosqueira (WMR)
 
 ``` r
 if (FALSE) { # \dontrun{
-data(plesim)
+data(pleom)
 control <- mpCtrl(list(
   est = mseCtrl(method = perfect.sa),
   hcr = mseCtrl(method = catchSSB.hcr, args = list(Ftarget = 0.3, Btrigger = 0))

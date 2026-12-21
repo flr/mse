@@ -77,7 +77,7 @@ Ernesto Jardim, Iago Mosqueira
 ## Examples
 
 ``` r
-data(plesim)
+data(pleom)
 # Setup control with indicator.is using output system (catch-based)
 control <- mpCtrl(list(est=mseCtrl(method=perfect.sa),
   hcr=mseCtrl(method=hockeystick.hcr,

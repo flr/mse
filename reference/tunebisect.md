@@ -142,7 +142,7 @@ Algorithm", Numerical Analysis (10th ed.), Cenage Learning, ISBN
 
 ``` r
 # dataset contains both OM (FLom) and OEM (FLoem)
-data(plesim)
+data(pleom)
 # choose sa and hcr
 control <- mpCtrl(list(
   est = mseCtrl(method=perfect.sa),
@@ -154,23 +154,17 @@ tun <- tunebisect(om, oem=oem, control=control, args=list(iy=2021, fy=2035),
 tune=list(target=c(0.12, 0.32)),
 metrics=list(SB=ssb), statistic=statistics['PSBMSY'], years=2025:2034)
 #> [1] target: 0.12
-#> [1] diff: 0.33, prob: 0.83
+#> [1] diff: 0.32, prob: 0.82
 #> [2] target: 0.32
 #> [2] diff: -0.5, prob: 0.002
 #> [3] target: 0.22
 #> [3] diff: -0.11, prob: 0.39
 #> [4] target: 0.17
-#> [4] diff: 0.25, prob: 0.75
+#> [4] diff: 0.21, prob: 0.71
 #> [5] target: 0.195
-#> [5] diff: 0.13, prob: 0.63
+#> [5] diff: 0.1, prob: 0.6
 #> [6] target: 0.208
-#> [6] diff: 0.014, prob: 0.51
-#> [7] target: 0.214
-#> [7] diff: -0.053, prob: 0.45
-#> [8] target: 0.211
-#> [8] diff: -0.017, prob: 0.48
-#> [9] target: 0.209
-#> [9] diff: -0.006, prob: 0.49
+#> [6] diff: -0.003, prob: 0.5
 # Plot tuned MP
 plot(om, tun)
 ```

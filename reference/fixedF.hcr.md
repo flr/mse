@@ -60,7 +60,7 @@ year and iteration structure.
 
 ``` r
 # Example dataset
-data(plesim)
+data(pleom)
 
 # Sets up an mpCtrl for fixed F at Fmsy
 ctrl <- mpCtrl(est = mseCtrl(method=perfect.sa),
@@ -83,10 +83,10 @@ fbar(run)
 #> 
 #>      year
 #> age   2020            2021            2022            2023           
-#>   all 0.243(8.48e-02) 0.240(8.62e-02) 0.180(4.12e-17) 0.180(4.12e-17)
+#>   all 0.260(8.10e-02) 0.257(6.37e-02) 0.180(2.06e-17) 0.180(0.00e+00)
 #>      year
 #> age   2024            2025            2026            2027           
-#>   all 0.180(0.00e+00) 0.180(2.06e-17) 0.180(0.00e+00) 0.180(0.00e+00)
+#>   all 0.180(4.12e-17) 0.180(0.00e+00) 0.180(0.00e+00) 0.180(0.00e+00)
 #>      year
 #> age   2028            2029            2030            2031           
 #>   all 0.180(0.00e+00) 0.180(0.00e+00) 0.180(0.00e+00) 0.180(0.00e+00)

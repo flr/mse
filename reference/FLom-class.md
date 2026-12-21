@@ -304,7 +304,7 @@ The FLR Team
 ## Examples
 
 ``` r
-data(plesim)
+data(pleom)
 comb <- combine(iter(om, 1:50), iter(om, 51:100))
 all.equal(om, comb)
 #>  [1] "Attributes: < Component “sr”: Attributes: < Component “fitted”: Attributes: < Component “dim”: Mean relative difference: 99 > > >"                        

@@ -78,7 +78,7 @@ Iago Mosqueira (WUR) & Ernesto Jardim (MSC).
 ## Examples
 
 ``` r
-data(plesim)
+data(pleom)
 # Generate samples from year 2000:2016
 sampling.oem(stock(om), deviances=deviances(oem),
   observations=observations(oem),
@@ -96,10 +96,10 @@ sampling.oem(stock(om), deviances=deviances(oem),
 #>  1   10  10  2000    2021    2   6   
 #> 
 #> Metrics: 
-#>   rec: 10186 - 12063  (1000) 
-#>   ssb: 6120 - 10574  (t) 
-#>   catch: 1141 - 1611  (t) 
-#>   fbar: 0.24 - 0.36  (f) 
+#>   rec: 9971 - 11965  (1000) 
+#>   ssb: 6820 - 11717  (t) 
+#>   catch: 1205 - 1692  (t) 
+#>   fbar: 0.25 - 0.36  (f) 
 #> 
 #> $idx
 #> An object of class "FLIndices"

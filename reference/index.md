@@ -291,7 +291,9 @@
   [`performance(`*`<FLStocks>`*`)`](https://flrproject.org/mse/reference/performance.md)
   : Compute Performance Statistics for Management Procedure Evaluation
 
-- [`plesim`](https://flrproject.org/mse/reference/plesim.md) : FLom
+- [`pleom`](https://flrproject.org/mse/reference/pleom.md) : FLom object
+
+- [`pleruns`](https://flrproject.org/mse/reference/pleruns.md) : FLmse
   object
 
 - [`plot_hockeystick.hcr()`](https://flrproject.org/mse/reference/plot_hockeystick.hcr.md)
