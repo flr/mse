@@ -35,7 +35,7 @@ and years) or as an FLQuant object with possible year and iteration structure.
 }
 \examples{
 # Example dataset
-data(plesim)
+data(pleom)
 
 # Sets up an mpCtrl for fixed catch at MSY level
 ctrl <- mpCtrl(est = mseCtrl(method=perfect.sa),

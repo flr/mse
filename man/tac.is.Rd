@@ -68,7 +68,7 @@ Performs a short term forecast (STF) for the target fishing mortality to
 obtain the corresponding catch.
 }
 \examples{
-data(plesim)
+data(pleom)
 # Setup control with tac.is
 control <- mpCtrl(list(est=mseCtrl(method=perfect.sa),
   hcr=mseCtrl(method=hockeystick.hcr,

@@ -40,7 +40,7 @@ status-quo years. When \code{system="input"}, it scales by the mean fishing mort
 This approach allows MPs to work with relative rather than absolute targets.
 }
 \examples{
-data(plesim)
+data(pleom)
 # Setup control with indicator.is using output system (catch-based)
 control <- mpCtrl(list(est=mseCtrl(method=perfect.sa),
   hcr=mseCtrl(method=hockeystick.hcr,

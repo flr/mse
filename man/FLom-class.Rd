@@ -263,7 +263,7 @@ Methods exist for various calculations based on values stored in the class:
 }
 
 \examples{
-data(plesim)
+data(pleom)
 comb <- combine(iter(om, 1:50), iter(om, 51:100))
 all.equal(om, comb)
 }

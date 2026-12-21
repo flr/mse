@@ -113,14 +113,14 @@ for sizing, but not for populating any slot.
 }
 
 \examples{
-data(plesim)
+data(pleom)
 deviances(oem)
 deviances(oem, "stk")
 deviances(oem, "stk", "catch.n")
-data(plesim)
+data(pleom)
 x <- iter(oem, 1:50)
 dims(observations(x)$stk)$iter
 dims(deviances(x)$stk$catch.n)$iter
-data(plesim)
+data(pleom)
 iter(oem, 1:50)
 }

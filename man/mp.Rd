@@ -81,7 +81,7 @@ The \code{args} list controls the timing of the simulation and its elements:
 }
 \examples{
 # dataset contains both OM (FLom) and OEM (FLoem)
-data(plesim)
+data(pleom)
 # Set control: sa and hcr
 control <- mpCtrl(list(
   est = mseCtrl(method=perfect.sa),

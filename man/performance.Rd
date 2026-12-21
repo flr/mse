@@ -159,7 +159,7 @@ Statistics formulas can reference:
 }
 \examples{
 # LOAD example FLmse object
-data(plesim)
+data(pleom)
 # Extract FLQuants using metrics
 x <- metrics(om)
 performance(x, statistics=statistics[c("SB", "SBMSY", "F", "FMSY")],

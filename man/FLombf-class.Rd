@@ -206,7 +206,7 @@ on the underlying \code{FLBiols} and \code{FLFisheries} slots.
 }}
 
 \examples{
-data(plesim)
+data(pleom)
 # Split an FLombf at year 2020 and re-join
 om1 <- window(om, end=2020)
 om2 <- window(om, start=2021)

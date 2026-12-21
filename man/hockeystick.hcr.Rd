@@ -86,7 +86,7 @@ unconditionally (\code{all = TRUE}) or only on the stock being above the trigger
 }
 \examples{
 # Example dataset
-data(plesim)
+data(pleom)
 
 # Sets up an mpCtrl using hockeystick(fbar~ssb)
 ctrl <- mpCtrl(est = mseCtrl(method=perfect.sa),

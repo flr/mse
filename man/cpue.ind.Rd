@@ -41,7 +41,7 @@ Three elements are added to the \code{tracking} table:
 }
 }
 \examples{
-data(plesim)
+data(pleom)
 # MP control with CPUE: catch ~ weighted 4-year mean CPUE
 ctrl <- mpCtrl(est=mseCtrl(method=cpue.ind, args=list(index=1)),
   hcr=mseCtrl(method=hockeystick.hcr, args=list(metric="wmean",

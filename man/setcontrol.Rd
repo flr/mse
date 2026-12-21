@@ -20,7 +20,7 @@ DEFINITION
 }
 \examples{
 # Example dataset
-data(plesim)
+data(pleom)
 
 # Sets up an mpCtrl using hockeystick(fbar~ssb)
 ctrl <- mpCtrl(est = mseCtrl(method=perfect.sa),

@@ -144,7 +144,7 @@ om <- nom
 oem <- noem
 
 # SAVE
-save(om, oem, file="../data/plesim.rda", compress="xz")
+save(om, oem, file="../data/pleom.rda", compress="xz")
 
 
 # -- TESTS
@@ -158,42 +158,22 @@ rule <- mpCtrl(list(
 
   # hcr: hockeystick (fbar ~ ssb | lim, trigger, target, min)
   hcr = mseCtrl(method=hockeystick.hcr,
-    args=list(lim=0, trigger=refpts(om)$BMSY,
-      target=refpts(om)$FMSY, min=0,
+    args=list(lim=0, trigger=12000, target=0.21, min=0,
     metric="ssb", output="fbar"))
 ))
 
-run <- mp(om, ctrl=rule, args=list(iy=2025))
+# PLOT
+plot_hockeystick.hcr(rule)
 
-plot(om, run)
+# RUN mps
+pleruns <- mps(om, ctrl=rule, args=list(iy=2025),
+  hcr=list(trigger=seq(10000, 14000, length=3)))
 
-#
+# PLOT
+plot(om, pleruns)
 
-rule <- mpCtrl(list(
+performance(pleruns) <- performance(runs, statistics=statistics[c('SB', 'SBMSY', 
+  'F', 'FMSY', 'Ftarget', 'PSBlim', 'IACC')])
 
-  # (est)imation method: shortcut.sa + SSB deviances
-  est = mseCtrl(method=cpue.ind),
-
-  # hcr: hockeystick (fbar ~ ssb | lim, trigger, target, min)
-  hcr = mseCtrl(method=hockeystick.hcr,
-    args=list(lim=0, trigger=refpts(om)$BMSY,
-      target=refpts(om)$FMSY, min=0,
-    metric="ssb", output="fbar"))
-))
-
-# 
-
-futmsy <- fwd(om, fbar=fbar(om)[, ac(2025:2055)] %=% refpts(om)$FMSY)
-
-ssb(futmsy)[, '2055'] / refpts(om)$SBMSY
-
-fut3msy <- fwd(om, fbar=fbar(om)[, ac(2025:2055)] %=% refpts(om)$FMSY * 3)
-
-futf0 <- fwd(om, fbar=fbar(om)[, ac(2025:2055)] %=% 0)
-
-ssb(futf0)[, '2055'] / refpts(om)$SB0
-
-plot(stock(futmsy), stock(futf0))
-
-plot(stock(fut3msy), stock(futf0))
-
+# SAVE
+save(pleruns, file="../data/pleruns.rda", compress="xz")

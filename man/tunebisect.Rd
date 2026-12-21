@@ -78,7 +78,7 @@ with an wider range of values, or the time-frame extended.
 }
 \examples{
 # dataset contains both OM (FLom) and OEM (FLoem)
-data(plesim)
+data(pleom)
 # choose sa and hcr
 control <- mpCtrl(list(
   est = mseCtrl(method=perfect.sa),
