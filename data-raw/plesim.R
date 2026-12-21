@@ -1,5 +1,5 @@
-# om.R - DESC
-# mse/data-raw/om.R
+# plesim.R - DESC
+# mse/data-raw/plesim.R
 
 # Copyright (c) WMR, 2025.
 # Author: Iago MOSQUEIRA <iago.mosqueira@wur.nl>
@@ -8,6 +8,8 @@
 
 library(mse)
 library(FLRef)
+
+set.seed(0476)
 
 iy <- 1960
 cy <- 2025
@@ -54,7 +56,7 @@ residuals(sr) <- rlnormar1(n=its, meanlog=0, sdlog=0.3, rho=0.1, years=ys)
 run <- rffwd(stk, sr=sr, control=control, deviances=residuals(sr))
 
 # PLOT
-plotAdvice(run)
+# plotAdvice(run)
 
 # -- OM
 
@@ -146,10 +148,7 @@ oem <- noem
 # SAVE
 save(om, oem, file="../data/pleom.rda", compress="xz")
 
-
-# -- TESTS
-
-# 
+# MP runs
 
 rule <- mpCtrl(list(
 
@@ -163,17 +162,17 @@ rule <- mpCtrl(list(
 ))
 
 # PLOT
-plot_hockeystick.hcr(rule)
+# plot_hockeystick.hcr(rule)
 
 # RUN mps
 pleruns <- mps(om, ctrl=rule, args=list(iy=2025),
   hcr=list(trigger=seq(10000, 14000, length=3)))
 
 # PLOT
-plot(om, pleruns)
+# plot(om, pleruns)
 
-performance(pleruns) <- performance(runs, statistics=statistics[c('SB', 'SBMSY', 
-  'F', 'FMSY', 'Ftarget', 'PSBlim', 'IACC')])
+performance(pleruns) <- performance(pleruns, statistics=statistics[c('SB', 'SBMSY',
+  'PSBlim', 'R', 'F', 'FMSY', 'Ftarget', 'C', 'IACC')])
 
 # SAVE
 save(pleruns, file="../data/pleruns.rda", compress="xz")

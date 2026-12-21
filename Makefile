@@ -8,11 +8,12 @@ GITVERS=$(shell (date -d `git log -1 --date=short --pretty=format:"%ad"` +%Y%m%d
 
 R_FILES := $(wildcard $(PKGSRC)/R/*.R)
 HELP_FILES := $(wildcard $(PKGSRC)/man/*.Rd)
+DATA_SCRIPTS := $(wildcard data-raw/*.R)
 VIGNETTES := $(wildcard $(PKGSRC)/vignettes/*.Rmd)
 
 all: build ## Defaults to build only
 
-.PHONY: all release roxygen help
+.PHONY: all release roxygen help data
 
 README.md: DESCRIPTION  ## Updates README.md version and date from DESCRIPTION
 	sed -i 's/Version: *\([^ ]*\)/Version: $(PKGVERS)/' README.md
@@ -32,6 +33,12 @@ roxygen: $(R_FILES) ## Update Rd files from roxygen
 $(HELP_FILES): $(R_FILES)
 	R --vanilla --silent -e "library(devtools);" \
 		-e "document(roclets='rd')"
+
+data: ## Run all data-raw scripts to regenerate data/*.rda
+	cd data-raw && for f in $(notdir $(DATA_SCRIPTS)); do \
+		echo "== $$f"; \
+		Rscript --vanilla $$f || exit 1; \
+	done
 
 update: ## Change date in DESCRIPTION to last git commit date
 	sed -i 's/Date: *\([^ ]*\)/Date: $(GITDATE)/' DESCRIPTION
