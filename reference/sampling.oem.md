@@ -96,10 +96,10 @@ sampling.oem(stock(om), deviances=deviances(oem),
 #>  1   10  10  2000    2021    2   6   
 #> 
 #> Metrics: 
-#>   rec: 9971 - 11965  (1000) 
-#>   ssb: 6820 - 11717  (t) 
-#>   catch: 1205 - 1692  (t) 
-#>   fbar: 0.25 - 0.36  (f) 
+#>   rec: 10638 - 12692  (1000) 
+#>   ssb: 6616 - 11447  (t) 
+#>   catch: 1083 - 1645  (t) 
+#>   fbar: 0.21 - 0.36  (f) 
 #> 
 #> $idx
 #> An object of class "FLIndices"

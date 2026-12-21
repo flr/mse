@@ -154,17 +154,23 @@ tun <- tunebisect(om, oem=oem, control=control, args=list(iy=2021, fy=2035),
 tune=list(target=c(0.12, 0.32)),
 metrics=list(SB=ssb), statistic=statistics['PSBMSY'], years=2025:2034)
 #> [1] target: 0.12
-#> [1] diff: 0.32, prob: 0.82
+#> [1] diff: 0.37, prob: 0.87
 #> [2] target: 0.32
-#> [2] diff: -0.5, prob: 0.002
+#> [2] diff: -0.49, prob: 0.005
 #> [3] target: 0.22
-#> [3] diff: -0.11, prob: 0.39
+#> [3] diff: -0.084, prob: 0.42
 #> [4] target: 0.17
-#> [4] diff: 0.21, prob: 0.71
+#> [4] diff: 0.29, prob: 0.79
 #> [5] target: 0.195
-#> [5] diff: 0.1, prob: 0.6
+#> [5] diff: 0.18, prob: 0.68
 #> [6] target: 0.208
-#> [6] diff: -0.003, prob: 0.5
+#> [6] diff: 0.056, prob: 0.56
+#> [7] target: 0.214
+#> [7] diff: -0.018, prob: 0.48
+#> [8] target: 0.211
+#> [8] diff: 0.019, prob: 0.52
+#> [9] target: 0.212
+#> [9] diff: -0.002, prob: 0.5
 # Plot tuned MP
 plot(om, tun)
 ```

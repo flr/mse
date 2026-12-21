@@ -275,19 +275,19 @@ mse <- mp(om, ctrl=control, args=list(iy=2025, fy=2030))
 # Compute performance using all default statistics, data(statistics)
 performance(mse, mp="test")
 #> Key: <mp, statistic, year>
-#>           om   biol     mp  year statistic  iter      data      name
-#>       <char> <char> <char> <int>    <char> <int>     <num>    <char>
-#>    1:    PLE          test  2025         C     1 1003.8079     C (t)
-#>    2:    PLE          test  2025         C    10 1665.2039     C (t)
-#>    3:    PLE          test  2025         C   100  813.8240     C (t)
-#>    4:    PLE          test  2025         C    11  925.5855     C (t)
-#>    5:    PLE          test  2025         C    12  873.4594     C (t)
-#>   ---                                                               
-#> 8480:    PLE          test  2026    yellow     1    0.9000 P(Yellow)
-#> 8481:    PLE          test  2027    yellow     1    0.8700 P(Yellow)
-#> 8482:    PLE          test  2028    yellow     1    0.8600 P(Yellow)
-#> 8483:    PLE          test  2029    yellow     1    0.8300 P(Yellow)
-#> 8484:    PLE          test  2030    yellow     1    0.8000 P(Yellow)
+#>           om   biol     mp  year statistic  iter     data      name
+#>       <char> <char> <char> <int>    <char> <int>    <num>    <char>
+#>    1:    PLE          test  2025         C     1 1217.427     C (t)
+#>    2:    PLE          test  2025         C    10 1296.545     C (t)
+#>    3:    PLE          test  2025         C   100 1253.908     C (t)
+#>    4:    PLE          test  2025         C    11 1452.091     C (t)
+#>    5:    PLE          test  2025         C    12 1528.483     C (t)
+#>   ---                                                              
+#> 8480:    PLE          test  2026    yellow     1    0.840 P(Yellow)
+#> 8481:    PLE          test  2027    yellow     1    0.810 P(Yellow)
+#> 8482:    PLE          test  2028    yellow     1    0.780 P(Yellow)
+#> 8483:    PLE          test  2029    yellow     1    0.690 P(Yellow)
+#> 8484:    PLE          test  2030    yellow     1    0.640 P(Yellow)
 #>                                               desc
 #>                                             <char>
 #>    1:                                        Catch
@@ -306,17 +306,17 @@ performance(mse, statistics=statistics[c("SBMSY", "FMSY")], mp="test")
 #> Key: <mp, statistic, year>
 #>           om   biol     mp  year statistic  iter      data       name
 #>       <char> <char> <char> <int>    <char> <int>     <num>     <char>
-#>    1:    PLE          test  2025      FMSY     1 1.0421945   F/F[MSY]
-#>    2:    PLE          test  2025      FMSY    10 2.5482232   F/F[MSY]
-#>    3:    PLE          test  2025      FMSY   100 0.6661001   F/F[MSY]
-#>    4:    PLE          test  2025      FMSY    11 1.3485116   F/F[MSY]
-#>    5:    PLE          test  2025      FMSY    12 0.7960071   F/F[MSY]
+#>    1:    PLE          test  2025      FMSY     1 1.4667539   F/F[MSY]
+#>    2:    PLE          test  2025      FMSY    10 0.9417350   F/F[MSY]
+#>    3:    PLE          test  2025      FMSY   100 0.8135502   F/F[MSY]
+#>    4:    PLE          test  2025      FMSY    11 1.5297570   F/F[MSY]
+#>    5:    PLE          test  2025      FMSY    12 1.1654133   F/F[MSY]
 #>   ---                                                                
-#> 1196:    PLE          test  2030     SBMSY    95 0.7551840 SB/SB[MSY]
-#> 1197:    PLE          test  2030     SBMSY    96 0.9765685 SB/SB[MSY]
-#> 1198:    PLE          test  2030     SBMSY    97 1.0217704 SB/SB[MSY]
-#> 1199:    PLE          test  2030     SBMSY    98 0.4474702 SB/SB[MSY]
-#> 1200:    PLE          test  2030     SBMSY    99 0.8449573 SB/SB[MSY]
+#> 1196:    PLE          test  2030     SBMSY    95 0.8760945 SB/SB[MSY]
+#> 1197:    PLE          test  2030     SBMSY    96 1.0365241 SB/SB[MSY]
+#> 1198:    PLE          test  2030     SBMSY    97 0.6395812 SB/SB[MSY]
+#> 1199:    PLE          test  2030     SBMSY    98 0.9511426 SB/SB[MSY]
+#> 1200:    PLE          test  2030     SBMSY    99 1.0023254 SB/SB[MSY]
 #>                                     desc
 #>                                   <char>
 #>    1: Fishing mortality relative to FMSY
@@ -342,17 +342,17 @@ runs <- FLmses(r00=mse, r01=mse)
 performance(runs, statistic == "SB", mp %like% "r0")
 #>           om   biol     mp  year statistic  iter      data   name
 #>       <char> <char> <char> <int>    <char> <int>     <num> <char>
-#>    1:    PLE           r00  2025        SB     1  8853.497 SB (t)
-#>    2:    PLE           r00  2025        SB    10  6801.902 SB (t)
-#>    3:    PLE           r00  2025        SB   100  8625.080 SB (t)
-#>    4:    PLE           r00  2025        SB    11  4527.429 SB (t)
-#>    5:    PLE           r00  2025        SB    12  9813.090 SB (t)
+#>    1:    PLE           r00  2025        SB     1  7132.143 SB (t)
+#>    2:    PLE           r00  2025        SB    10 12930.036 SB (t)
+#>    3:    PLE           r00  2025        SB   100 11378.466 SB (t)
+#>    4:    PLE           r00  2025        SB    11  7104.682 SB (t)
+#>    5:    PLE           r00  2025        SB    12 11198.835 SB (t)
 #>   ---                                                            
-#> 1196:    PLE           r01  2030        SB    95  9404.340 SB (t)
-#> 1197:    PLE           r01  2030        SB    96 12161.252 SB (t)
-#> 1198:    PLE           r01  2030        SB    97 12724.152 SB (t)
-#> 1199:    PLE           r01  2030        SB    98  5572.367 SB (t)
-#> 1200:    PLE           r01  2030        SB    99 10522.291 SB (t)
+#> 1196:    PLE           r01  2030        SB    95 10910.045 SB (t)
+#> 1197:    PLE           r01  2030        SB    96 12907.881 SB (t)
+#> 1198:    PLE           r01  2030        SB    97  7964.733 SB (t)
+#> 1199:    PLE           r01  2030        SB    98 11844.621 SB (t)
+#> 1200:    PLE           r01  2030        SB    99 12482.003 SB (t)
 #>                  desc  label
 #>                <char> <fctr>
 #>    1: Spawner biomass    r00
@@ -370,17 +370,17 @@ performance(runs, statistic == "SB", mp %like% "r0")
 performance(runs, period=2027:2030, statistic == "SB")
 #>          om   biol     mp  year statistic  iter      data   name
 #>      <char> <char> <char> <int>    <char> <int>     <num> <char>
-#>   1:    PLE           r00  2030        SB     1 10327.935 SB (t)
-#>   2:    PLE           r00  2030        SB    10  8259.399 SB (t)
-#>   3:    PLE           r00  2030        SB   100 11462.728 SB (t)
-#>   4:    PLE           r00  2030        SB    11  6762.417 SB (t)
-#>   5:    PLE           r00  2030        SB    12 11168.343 SB (t)
+#>   1:    PLE           r00  2030        SB     1  8712.597 SB (t)
+#>   2:    PLE           r00  2030        SB    10 14358.131 SB (t)
+#>   3:    PLE           r00  2030        SB   100 13145.410 SB (t)
+#>   4:    PLE           r00  2030        SB    11  8493.739 SB (t)
+#>   5:    PLE           r00  2030        SB    12 11954.983 SB (t)
 #>  ---                                                            
-#> 196:    PLE           r01  2030        SB    95  8332.798 SB (t)
-#> 197:    PLE           r01  2030        SB    96 10694.401 SB (t)
-#> 198:    PLE           r01  2030        SB    97 12438.084 SB (t)
-#> 199:    PLE           r01  2030        SB    98  4459.943 SB (t)
-#> 200:    PLE           r01  2030        SB    99  9887.593 SB (t)
+#> 196:    PLE           r01  2030        SB    95  9415.599 SB (t)
+#> 197:    PLE           r01  2030        SB    96 12245.037 SB (t)
+#> 198:    PLE           r01  2030        SB    97  6576.913 SB (t)
+#> 199:    PLE           r01  2030        SB    98 11626.561 SB (t)
+#> 200:    PLE           r01  2030        SB    99 11701.296 SB (t)
 #>                 desc  label    period
 #>               <char> <fctr>    <fctr>
 #>   1: Spawner biomass    r00 2027-2030
@@ -399,17 +399,17 @@ performance(runs, period=list(short=2026:2027, long=2028:2030),
   statistic %like% "SB")
 #>           om   biol     mp  year statistic  iter         data
 #>       <char> <char> <char> <int>    <char> <int>        <num>
-#>    1:    PLE           r00  2027   PSB20B0     1    0.5350000
-#>    2:    PLE           r00  2027    PSBMSY     1    0.1150000
-#>    3:    PLE           r00  2027    PSBlim     1    0.9650000
-#>    4:    PLE           r00  2027        SB     1 9390.5719310
-#>    5:    PLE           r00  2027        SB    10 6484.7984117
+#>    1:    PLE           r00  2027   PSB20B0     1 6.600000e-01
+#>    2:    PLE           r00  2027    PSBMSY     1 1.750000e-01
+#>    3:    PLE           r00  2027    PSBlim     1 9.950000e-01
+#>    4:    PLE           r00  2027        SB     1 7.459571e+03
+#>    5:    PLE           r00  2027        SB    10 1.353034e+04
 #>   ---                                                        
-#> 1608:    PLE           r01  2030    minSB0    95    0.2054272
-#> 1609:    PLE           r01  2030    minSB0    96    0.2630894
-#> 1610:    PLE           r01  2030    minSB0    97    0.2974417
-#> 1611:    PLE           r01  2030    minSB0    98    0.1145313
-#> 1612:    PLE           r01  2030    minSB0    99    0.2410614
+#> 1608:    PLE           r01  2030    minSB0    95 2.327168e-01
+#> 1609:    PLE           r01  2030    minSB0    96 2.961871e-01
+#> 1610:    PLE           r01  2030    minSB0    97 1.657349e-01
+#> 1611:    PLE           r01  2030    minSB0    98 2.768105e-01
+#> 1612:    PLE           r01  2030    minSB0    99 2.822438e-01
 #>                         name
 #>                       <char>
 #>    1: P(SB > 0.20 %*% SB[0])
