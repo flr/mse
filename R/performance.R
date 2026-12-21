@@ -6,34 +6,51 @@
 #
 # Distributed under the terms of the European Union Public Licence (EUPL) V.1.1.
 
+
 globalVariables(c(".", "data", "mp", "om", "run", "statistic", "age", "unit",
   "season", "area", "i.type", "..type", "label"))
 
+# FLmses --(compute)--> list --> FLmse --> FLom ----------+
+#                         |                               |
+#                         |   FLStocks --> FLStock <------+
+#                         |                  |
+#                         |   FLombf --------|----(per biol, skips FLStock)
+#                         |                  |
+#                         '--> FLQuants <----+
+#                                ^
+#                                '-- all paths end here 
+
 # .functions {{{
 
+# Single source of truth for metric names, shared with the FLStock default
+.metricNames <- function(x) {
+  if(is(x, "FLombf"))
+    names(metrics(x)[[1]])
+  else
+    names(metrics(x))
+}
+
+# A name is a function only if it is NOT a metric, and is one
+.isFunction <- function(v, metrics)
+  !v %in% metrics && exists(v, mode="function")
+
 # .validStatistics: returns statistics valid for the input object
-.validStatistics <- function(x, statistics=mse::statistics) {
+.validStatistics <- function(x, statistics=mse::statistics,
+  metrics=.metricNames(x), extra=character(0)) {
 
-  # FIND needed elements
-  needs <- lapply(statistics, function(x) {
-    vars <- all.vars(x[[1]][[2]])
-    vars[!unlist(lapply(vars, exists))]
-  })
-
-  # EXTRACT refpts in object
   if(is(x, 'FLom'))
     rdnms <- dimnames(refpts(x))$params
   else
     rdnms <- dimnames(refpts(x)[[1]])$params
 
-  # GET names in refpts and metrics, plus FLQuant dimnames
-  available <- c(rdnms, c("C", "SB", "B", "F", "HR"),
+  available <- c(rdnms, metrics, extra,
     c("age", "year", "unit", "season", "area"))
 
-  # WHAT statistics can be computed (needs match available)?
-  valid <- unlist(lapply(needs, function(x) {
-    all(x %in% available)
-  }))
+  valid <- vapply(statistics, function(s) {
+    vars <- all.vars(s[[1]][[2]])
+    all(vars %in% available |
+      vapply(vars, .isFunction, logical(1), metrics=metrics))
+  }, logical(1))
 
   return(statistics[valid])
 }
@@ -255,7 +272,7 @@ NULL
 #' @rdname performance
 #' @examples
 #' # LOAD example FLmse object
-#' data(plesim)
+#' data(pleom)
 #' # Extract FLQuants using metrics
 #' x <- metrics(om)
 #' performance(x, statistics=statistics[c("SB", "SBMSY", "F", "FMSY")],
@@ -339,8 +356,8 @@ setMethod("performance", signature(x="FLQuants"),
       }
 
       data.table::rbindlist(lapply(statistics, function(j) {
-        
-        inp <- if(j$is_change & length(i) == 1) inp_change else inp_base
+
+        inp <- if(j$is_change && length(i) == 1) inp_change else inp_base
 
         if(j$computable) {
           
@@ -844,7 +861,7 @@ setMethod("performance", signature(x="list"),
     years="missing", ...) {
 
     # - list(FLmses)
-if(all(unlist(lapply(x, is, 'FLmses')))) {
+    if(all(unlist(lapply(x, is, 'FLmses')))) {
 
       if(missing(statistics)) {
         return(rbindlist(Map(function(i, j) {

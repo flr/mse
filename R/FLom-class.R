@@ -709,7 +709,7 @@ setMethod("iter", signature(obj="FLom"),
 
 #' @rdname FLom-class
 #' @examples
-#' data(plesim)
+#' data(pleom)
 #' comb <- combine(iter(om, 1:50), iter(om, 51:100))
 #' all.equal(om, comb)
 

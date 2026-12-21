@@ -86,7 +86,7 @@ setGeneric("observations", function(object, ...) standardGeneric("observations")
 
 #' @rdname FLoem-class
 #' @examples
-#' data(plesim)
+#' data(pleom)
 
 setMethod("observations", "FLoem",
   function(object, ...) {
@@ -231,7 +231,7 @@ setMethod("show", signature(object = "FLoem"),
 
 #' @rdname FLoem-class
 #' @examples
-#' data(plesim)
+#' data(pleom)
 #' x <- iter(oem, 1:50)
 #' dims(observations(x)$stk)$iter
 #' dims(deviances(x)$stk$catch.n)$iter
@@ -269,7 +269,7 @@ setMethod("iter", signature(obj = "FLoem"),
 
 #' @rdname FLoem-class
 #' @examples
-#' data(plesim)
+#' data(pleom)
 #' iter(oem, 1:50)
 
 setMethod("combine", signature(x="FLoem", y="FLoem"),

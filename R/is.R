@@ -45,7 +45,7 @@
 #' @param initac Initial catch from which to compute catch change limits. Defaults to previous observed catch.
 #' @param tracking The tracking object.
 #' @examples
-#' data(plesim)
+#' data(pleom)
 #' # Setup control with tac.is
 #' control <- mpCtrl(list(est=mseCtrl(method=perfect.sa),
 #'   hcr=mseCtrl(method=hockeystick.hcr,
@@ -223,7 +223,7 @@ tac.is <- function(stk, ctrl, args, output="catch", recyrs=-2, fsqyrs=1,
 #' This approach allows MPs to work with relative rather than absolute targets.
 #'
 #' @examples
-#' data(plesim)
+#' data(pleom)
 #' # Setup control with indicator.is using output system (catch-based)
 #' control <- mpCtrl(list(est=mseCtrl(method=perfect.sa),
 #'   hcr=mseCtrl(method=hockeystick.hcr,

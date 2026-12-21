@@ -51,6 +51,21 @@ NULL
 #' @docType data
 #' @keywords datasets
 #' @format An object of class *FLom*.
-#' @name plesim
-#' @rdname plesim
+#' @name pleom
+#' @rdname pleom
+NULL
+
+#' FLmse object 
+#' 
+#' Aliquam sagittis feugiat felis eget consequat. Praesent eleifend dolor massa, 
+#' vitae faucibus justo lacinia a. Cras sed erat et magna pharetra bibendum quis in 
+#' mi. Sed sodales mollis arcu, sit amet venenatis lorem fringilla vel. Vivamus vitae 
+#' ipsum sem. Donec malesuada purus at libero bibendum accumsan. Donec ipsum sapien, 
+#' feugiat blandit arcu in, dapibus dictum felis. 
+#' 
+#' @docType data
+#' @keywords datasets
+#' @format An object of class *FLmses*.
+#' @name pleruns
+#' @rdname pleruns
 NULL

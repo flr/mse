@@ -54,7 +54,7 @@
 #' - decision.hcr
 #' @examples
 #' # Example dataset
-#' data(plesim)
+#' data(pleom)
 #' 
 #' # Sets up an mpCtrl using hockeystick(fbar~ssb)
 #' ctrl <- mpCtrl(est = mseCtrl(method=perfect.sa),
@@ -444,7 +444,7 @@ plot_hockeystick.hcr <- function(args, obs=NULL,
 #'
 #' @examples
 #' # Example dataset
-#' data(plesim)
+#' data(pleom)
 #' 
 #' # Sets up an mpCtrl for fixed catch at MSY level
 #' ctrl <- mpCtrl(est = mseCtrl(method=perfect.sa),
@@ -520,7 +520,7 @@ fixedC.hcr <- function(stk, ctrg, args, tracking){
 #'
 #' @examples
 #' # Example dataset
-#' data(plesim)
+#' data(pleom)
 #' 
 #' # Sets up an mpCtrl for fixed F at Fmsy
 #' ctrl <- mpCtrl(est = mseCtrl(method=perfect.sa),

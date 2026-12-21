@@ -37,7 +37,7 @@
 #'
 #' @examples
 #' # On FLom
-#' data(plesim)
+#' data(pleom)
 #' obs <- perfect.oem(stock(om), deviances=NULL, observations=NULL,
 #'   args=list(y0=1960, dy=2021), tracking=FLQuant())
 
@@ -158,7 +158,7 @@ shortcut.oem <- function(stk, deviances, observations, args, tracking, ...) {
 #' @seealso \link{mp}
 #' @keywords function
 #' @examples
-#' data(plesim)
+#' data(pleom)
 #' # Generate samples from year 2000:2016
 #' sampling.oem(stock(om), deviances=deviances(oem),
 #'   observations=observations(oem),

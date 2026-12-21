@@ -25,7 +25,7 @@
 #'
 #' @examples
 #' # Example dataset
-#' data(plesim)
+#' data(pleom)
 #' 
 #' # Sets up an mpCtrl for catch ~ MSY
 #' ctrl <- mpCtrl(est = mseCtrl(method=perfect.sa),

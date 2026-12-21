@@ -7,7 +7,7 @@
 # Distributed under the terms of the EUPL-1.2
 
 
-data(plesim)
+data(pleom)
 
 # FLom
 flom <- window(om, end=2025)

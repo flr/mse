@@ -6,10 +6,10 @@
 #
 # Distributed under the terms of the EUPL-1.2
 
-# LOAD plesim data 
+# LOAD pleom data 
 # Use local() to avoid name collision between om() generic and om data object
 local({
-  data(plesim, envir = parent.env(environment()))
+  data(pleom, envir = parent.env(environment()))
 })
 
 # -- SHORT TESTS {{{
