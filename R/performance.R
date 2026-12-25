@@ -298,11 +298,25 @@ setReplaceMethod('performance', signature(x='FLmses', value="data.frame"),
 #'   period is a factor in the order supplied. Warns on incomplete periods.
 #' @export
 
-periodMeans <- function(x, period, keep=NULL) {
+periodMeans <- function(x, ..., period=NULL, keep=NULL) {
+
+  dots <- list(...)
+
+  # CHECK ... or period, not both
+  if (length(dots) > 0 && !is.null(period))
+    stop("Give periods in '...' or in 'period', not both.")
+
+  if (length(dots) > 0)
+    period <- dots
 
   if (!is.list(period))
     period <- list(period)
 
+  # CHECK period is a list of numeric vectors
+  if (length(period) == 0 || !all(vapply(period, is.numeric, logical(1))))
+    stop("Supply periods, e.g. periodMeans(x, short=2026:2030).")
+
+  # SET period names, using range if missing
   nms <- names(period)
   if (is.null(nms))
     nms <- rep("", length(period))
@@ -311,6 +325,7 @@ periodMeans <- function(x, period, keep=NULL) {
   nms[unnamed] <- vapply(period[unnamed], function(y)
     paste(range(y), collapse="-"), character(1))
 
+  # SET grouping columns, excluding year and data
   by <- setdiff(names(x), c("year", "data"))
 
   # COUNT series, to find any absent from a whole period
@@ -319,18 +334,28 @@ periodMeans <- function(x, period, keep=NULL) {
   incomplete <- character()
 
   out <- rbindlist(lapply(seq_along(period), function(i) {
+    # SELECT rows in period
     sel <- x$year %in% period[[i]]
     if (!is.null(keep))
       sel <- sel & keep
-    d <- x[sel, list(data=mean(data, na.rm=TRUE),
-      nyears=uniqueN(year[!is.na(data)])), by=by]
-    if (nrow(d) < series || any(d$nyears < uniqueN(period[[i]])))
+
+    # SELECT grouping columns, year and data
+    d <- x[sel, c(by, "data"), with=FALSE]
+    d[, ok := as.integer(!is.na(data))]
+    # AGGREGATE by grouping columns, mean of data and sum of ok
+    d <- d[, list(data=mean(data, na.rm=TRUE), n=sum(ok)), by=by]
+
+    # CHECK incomplete series for period, warn and drop
+    if (nrow(d) < series || any(d$n != uniqueN(period[[i]])))
       incomplete <<- c(incomplete, nms[i])
-    d[, nyears:=NULL]
+    d[, n := NULL]
+
+    # MAKE period and (last) year columns 
     last <- max(period[[i]])
     d[, `:=`(period=nms[i], year=last)]
   }))
 
+  # WARN if any incomplete period
   if (length(incomplete) > 0)
     warning("Incomplete years in period(s): ",
       paste(incomplete, collapse=", "), call.=FALSE)
