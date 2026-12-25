@@ -93,6 +93,7 @@ export(
   "noise.iem",
   "perfect.oem",
   "perfect.sa",
+  "periodMeans",
   "plot_hockeystick.hcr",
   "response.fb",
   "sampling.oem",

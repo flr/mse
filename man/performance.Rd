@@ -2,6 +2,7 @@
 % Please edit documentation in R/generics.R, R/performance.R
 \name{performance<-}
 \alias{performance<-}
+\alias{performance<-,FLmses,data.frame-method}
 \alias{performance}
 \alias{performance,FLQuants-method}
 \alias{performance,FLo-method}
@@ -9,13 +10,14 @@
 \alias{performance,FLmse-method}
 \alias{performance<-,FLmse,data.frame-method}
 \alias{performance,FLmses-method}
-\alias{performance<-,FLmses,data.frame-method}
 \alias{performance,list-method}
 \alias{performance,FLStock-method}
 \alias{performance,FLStocks-method}
 \title{Compute Performance Statistics for Management Procedure Evaluation}
 \usage{
 performance(x, ...) <- value
+
+\S4method{performance}{FLmses,data.frame}(x) <- value
 
 \S4method{performance}{FLQuants}(
   x,
@@ -60,8 +62,6 @@ performance(x, ...) <- value
 \S4method{performance}{FLmse,data.frame}(x) <- value
 
 \S4method{performance}{FLmses}(x, ...)
-
-\S4method{performance}{FLmses,data.frame}(x) <- value
 
 \S4method{performance}{list}(x, statistics, refpts = NULL, years = "missing", ...)
 

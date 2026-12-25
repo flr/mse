@@ -7,10 +7,95 @@
 # Distributed under the terms of the European Union Public Licence (EUPL) V.1.1.
 
 
-globalVariables(c(".", "data", "mp", "om", "run", "statistic", "age", "unit",
-  "season", "area", "i.type", "..type", "label"))
+globalVariables(c(".", "..type", "age", "area", "data", "i.type", "label",
+  "mp", "nyears", "om", "run", "season", "statistic", "unit"))
 
 # .functions {{{
+
+# SPREAD per-run arguments: one list of arguments per element of ids
+.spreadArgs <- function(args, ids) {
+
+  n <- length(ids)
+
+  lapply(seq_len(n), function(k) {
+    lapply(args, function(v) {
+
+      # not a plain list: reuse whole. This includes any S4 object such as
+      # FLQuant, FLPar or FLQuants (one element per stock, e.g. dSB0 of an
+      # FLombf with two biols), a data.frame, or an atomic vector
+      if (!is.list(v) || isS4(v) || is.data.frame(v))
+        return(v)
+
+      # length one: reuse the element
+      if (length(v) == 1)
+        return(v[[1]])
+
+      if (length(v) != n)
+        stop("argument of length ", length(v), " must be 1 or ", n)
+
+      # name match if possible, else position
+      vn <- names(v)
+      if (!is.null(vn) && all(nzchar(ids)) && all(ids %in% vn))
+        return(v[[ids[k]]])
+
+      v[[k]]
+    })
+  })
+}
+
+# EXPAND a vector to length n: length one is reused, length n is by element
+.expandVec <- function(v, n, nm) {
+
+  if (is.null(v))
+    return(NULL)
+
+  if (length(v) == 1)
+    return(rep(v, n))
+
+  if (length(v) != n)
+    stop("'", nm, "' must have length 1 or length(x) (", n, ")")
+
+  v
+}
+
+# MP unique per FLmse. Given by element (must be unique), or one value pasted
+# with the names, or the labels, or MP1, MP2, ... Repeats are made unique.
+.setMp <- function(mp, nms, label, n) {
+
+  if (is.null(mp)) {
+    mp <- if (is.null(label)) paste0("MP", seq_len(n)) else label
+
+  } else if (length(mp) == 1) {
+    if (!is.null(nms))
+      mp <- paste(mp, nms, sep="_")
+
+  } else if (length(mp) == n) {
+    if (anyDuplicated(mp) > 0)
+      stop("'mp' must be unique for each FLmse")
+    return(as.character(mp))
+
+  } else {
+    stop("'mp' must have length 1 or length(x) (", n, ")")
+  }
+
+  make.unique(as.character(rep_len(mp, n)), sep="_")
+}
+
+# REMOVED type and run: no longer arguments, so stop if they are given
+.checkNoRunType <- function(dots) {
+  if (any(c("type", "run") %in% names(dots)))
+    stop("'type' and 'run' have been removed, use 'mp' instead", call.=FALSE)
+  invisible(NULL)
+}
+
+# performance<-(FLmse, data.table)
+
+#' @rdname performance
+setReplaceMethod('performance', signature(x='FLmses', value="data.frame"),
+  function(x, value){
+    slot(x, 'performance') <- .standardizeDT(data.table(value))
+    return(x)
+})
 
 # Single source of truth for metric names, shared with the FLStock default
 .metricNames <- function(x) {
@@ -145,7 +230,6 @@ globalVariables(c(".", "data", "mp", "om", "run", "statistic", "age", "unit",
 }
 
 # .compactDT
-
 .compactDT <- function(x) {
 
   # RETURN early if no rows
@@ -166,8 +250,7 @@ globalVariables(c(".", "data", "mp", "om", "run", "statistic", "age", "unit",
   return(invisible(x))
 }
 
-# .validDT
-
+# .validDT checks is data.table with required columns: statistic, year, data
 .validDT <- function(x) {
 
   if(!is.data.table(x))
@@ -178,6 +261,8 @@ globalVariables(c(".", "data", "mp", "om", "run", "statistic", "age", "unit",
   
   return(TRUE)
 }
+
+# .funSlots: mapping of function argument names for common apply/map functions
 
 .funSlots <- c(apply="FUN", sapply="FUN", lapply="FUN", vapply="FUN",
   tapply="FUN", mapply="FUN", outer="FUN", Map="f", Reduce="f",
@@ -200,8 +285,63 @@ globalVariables(c(".", "data", "mp", "om", "run", "statistic", "age", "unit",
   }
   e
 }
+# }}}
 
+# periodMeans {{{
 
+#' Means of yearly performance by period
+#'
+#' @param x A data.table of yearly performance, with columns year and data.
+#' @param period Years to average: a vector, or a named list of vectors.
+#' @param keep Logical vector selecting rows of x, or NULL for all.
+#' @return A new data.table; year holds the last year of each period, and
+#'   period is a factor in the order supplied. Warns on incomplete periods.
+#' @export
+
+periodMeans <- function(x, period, keep=NULL) {
+
+  if (!is.list(period))
+    period <- list(period)
+
+  nms <- names(period)
+  if (is.null(nms))
+    nms <- rep("", length(period))
+
+  unnamed <- nms == ""
+  nms[unnamed] <- vapply(period[unnamed], function(y)
+    paste(range(y), collapse="-"), character(1))
+
+  by <- setdiff(names(x), c("year", "data"))
+
+  # COUNT series, to find any absent from a whole period
+  series <- uniqueN(if (is.null(keep)) x[, by, with=FALSE]
+    else x[keep, by, with=FALSE])
+  incomplete <- character()
+
+  out <- rbindlist(lapply(seq_along(period), function(i) {
+    sel <- x$year %in% period[[i]]
+    if (!is.null(keep))
+      sel <- sel & keep
+    d <- x[sel, list(data=mean(data, na.rm=TRUE),
+      nyears=uniqueN(year[!is.na(data)])), by=by]
+    if (nrow(d) < series || any(d$nyears < uniqueN(period[[i]])))
+      incomplete <<- c(incomplete, nms[i])
+    d[, nyears:=NULL]
+    last <- max(period[[i]])
+    d[, `:=`(period=nms[i], year=last)]
+  }))
+
+  if (length(incomplete) > 0)
+    warning("Incomplete years in period(s): ",
+      paste(incomplete, collapse=", "), call.=FALSE)
+
+  # ORDER period levels as supplied
+  if (nrow(out) > 0)
+    out[, period := factor(period, levels=unique(nms))]
+
+  .standardizeDT(out, add_missing=FALSE)
+  return(out[])
+}
 
 # }}}
 
@@ -755,117 +895,7 @@ setMethod("performance", signature(x="FLmses"),
       return(res[keep])
     }
 
-    if (!is.list(period))
-      period <- list(period)
-
-    nms <- names(period)
-    if (is.null(nms))
-      nms <- rep("", length(period))
-
-    unnamed <- nms == ""
-    nms[unnamed] <- vapply(period[unnamed], function(y)
-      paste(range(y), collapse="-"), character(1))
-
-    by <- setdiff(names(res), c("year", "data"))
-
-    out <- rbindlist(lapply(seq_along(period), function(i) {
-      sel <- res$year %in% period[[i]]
-      if (!is.null(keep))
-        sel <- sel & keep
-      d <- res[sel, list(data=mean(data, na.rm=TRUE)), by=by]
-      last <- max(period[[i]])
-      d[, `:=`(period=nms[i], year=last)]
-    }))
-
-    .standardizeDT(out)
-    return(out[])
-})
-
-# AUXILIARY functions
-
-# SPREAD per-run arguments: one list of arguments per element of ids
-.spreadArgs <- function(args, ids) {
-
-  n <- length(ids)
-
-  lapply(seq_len(n), function(k) {
-    lapply(args, function(v) {
-
-      # not a plain list: reuse whole. This includes any S4 object such as
-      # FLQuant, FLPar or FLQuants (one element per stock, e.g. dSB0 of an
-      # FLombf with two biols), a data.frame, or an atomic vector
-      if (!is.list(v) || isS4(v) || is.data.frame(v))
-        return(v)
-
-      # length one: reuse the element
-      if (length(v) == 1)
-        return(v[[1]])
-
-      if (length(v) != n)
-        stop("argument of length ", length(v), " must be 1 or ", n)
-
-      # name match if possible, else position
-      vn <- names(v)
-      if (!is.null(vn) && all(nzchar(ids)) && all(ids %in% vn))
-        return(v[[ids[k]]])
-
-      v[[k]]
-    })
-  })
-}
-
-# EXPAND a vector to length n: length one is reused, length n is by element
-.expandVec <- function(v, n, nm) {
-
-  if (is.null(v))
-    return(NULL)
-
-  if (length(v) == 1)
-    return(rep(v, n))
-
-  if (length(v) != n)
-    stop("'", nm, "' must have length 1 or length(x) (", n, ")")
-
-  v
-}
-
-# MP unique per FLmse. Given by element (must be unique), or one value pasted
-# with the names, or the labels, or MP1, MP2, ... Repeats are made unique.
-.setMp <- function(mp, nms, label, n) {
-
-  if (is.null(mp)) {
-    mp <- if (is.null(label)) paste0("MP", seq_len(n)) else label
-
-  } else if (length(mp) == 1) {
-    if (!is.null(nms))
-      mp <- paste(mp, nms, sep="_")
-
-  } else if (length(mp) == n) {
-    if (anyDuplicated(mp) > 0)
-      stop("'mp' must be unique for each FLmse")
-    return(as.character(mp))
-
-  } else {
-    stop("'mp' must have length 1 or length(x) (", n, ")")
-  }
-
-  make.unique(as.character(rep_len(mp, n)), sep="_")
-}
-
-# REMOVED type and run: no longer arguments, so stop if they are given
-.checkNoRunType <- function(dots) {
-  if (any(c("type", "run") %in% names(dots)))
-    stop("'type' and 'run' have been removed, use 'mp' instead", call.=FALSE)
-  invisible(NULL)
-}
-
-# performance<-(FLmse, data.table)
-
-#' @rdname performance
-setReplaceMethod('performance', signature(x='FLmses', value="data.frame"),
-  function(x, value){
-    slot(x, 'performance') <- .standardizeDT(data.table(value))
-    return(x)
+    return(periodMeans(res, period, keep))
 })
 
 # }}}
