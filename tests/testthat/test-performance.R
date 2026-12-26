@@ -8,11 +8,9 @@
 
 
 # LOAD inputs
-load("inputs.rda", verbose=TRUE)
+load("inputs.rda", verbose=FALSE)
 
 # -- TEST: performance(FLQuants) {{{
-
-context("performance: FLQuants method")
 
 x <- flqs
 
@@ -83,8 +81,6 @@ test_that("performance(FLQuants) returns no NA data values", {
 
 # -- TEST: performance(FLom) {{{
 
-context("performance: FLom method")
-
 test_that("performance(FLom) with statistics and refpts", {
   result <- performance(flom, statistics=statistics, refpts=refpts(flom),
     mp="test_r00")
@@ -131,8 +127,6 @@ test_that("performance(FLom) includes green statistic", {
 
 # -- TEST: performance(FLStock) {{{
 
-context("performance: FLStock method")
-
 test_that("performance(FLStock) with explicit metrics", {
   result <- performance(fls, statistics=statistics[c("C", "F")],
     metrics=list(C=catch, F=fbar), om="om00", mp="test_r00")
@@ -160,8 +154,6 @@ test_that("performance(FLStock) with refpt-based statistics", {
 # }}}
 
 # -- TEST: performance(FLStocks) {{{
-
-context("performance: FLStocks method")
 
 test_that("performance(FLStocks) with explicit metrics", {
   result <- performance(flss, statistics=statistics[c("C", "F")],
@@ -191,8 +183,6 @@ test_that("performance(FLStocks) with refpt-based statistics", {
 # }}}
 
 # -- TEST: performance(FLmse) {{{
-
-context("performance: FLmse method")
 
 test_that("performance(FLmse) with statistics", {
   result <- performance(flmse, statistics=statistics, mp="test_r00")
@@ -253,8 +243,6 @@ test_that("performance(FLmse) with metrics", {
 
 # -- TEST: performance(FLmses) {{{
 
-context("performance: FLmses method")
-
 test_that("performance(FLmses) with statistics", {
   result <- performance(flmses, statistics=statistics[1:10], mp="test")
   
@@ -283,8 +271,6 @@ test_that("performance(FLmses) accepts shared reference point overrides", {
 # }}}
 
 # -- TEST: performance(FLmses) mp and label columns {{{
-
-context("performance: FLmses mp and label columns")
 
 test_that("performance(FLmses) adds label with the name of each FLmse", {
   x <- FLmses(runA=flmse, runB=flmse)
@@ -386,8 +372,6 @@ test_that("label is kept when the performance table is stored in FLmses", {
 
 # -- TEST: performance(list) - list(FLo) {{{
 
-context("performance: list(FLo) method")
-
 test_that("performance(list(FLo)) handles multiple FLom objects", {
   x <- list(A=flom, B=flom)
   result <- performance(x, statistics=statistics, mp="test")
@@ -407,8 +391,6 @@ test_that("performance(list(FLo)) includes mp identifiers", {
 
 # -- TEST: performance(list) - list(FLmse, FLo) {{{
 
-context("performance: list(FLmse, FLo) method")
-
 test_that("performance(list(FLmse, FLo)) handles mixed FLmses and FLom", {
   # x <- c(flmses, A=flom)
   x <- flmses
@@ -420,8 +402,6 @@ test_that("performance(list(FLmse, FLo)) handles mixed FLmses and FLom", {
 # }}}
 
 # -- TEST: performance(list) - list(FLmses) {{{
-
-context("performance: list(FLmses) method")
 
 test_that("performance(list(FLmses)) handles multiple FLmses objects", {
   x <- list(A=flmses, B=flmses)
@@ -739,7 +719,7 @@ test_that("complete periods do not warn", {
 })
 
 test_that("incomplete periods warn", {
-  x <- yearly()
+  x <- performance(flmses)
   # year beyond the data
   expect_warning(periodMeans(x, 2026:2031), "Incomplete")
   # NA value
@@ -750,11 +730,15 @@ test_that("incomplete periods warn", {
   expect_warning(periodMeans(x[!(mp == "b" & year > 2027)],
     short=2026:2027, long=2028:2030), "long")
 })
+
+test_that("performance() passes period to periodMeans", {
+  expect_equal(performance(flmses, period=2015:2024),
+    periodMeans(performance(flmses), period=2015:2024))
+})
+
 # }}}
 
 # -- CLEANUP: Verify no R-level errors {{{
-
-context("performance: Final validation")
 
 test_that("No errors in executing all major performance calls", {
   # This test ensures all major code paths execute without errors

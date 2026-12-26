@@ -1412,7 +1412,8 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
 
     res <- foreach(i = seq(largs), .errorhandling="pass", .inorder=FALSE,
       .options.future=list(globals=structure(TRUE, add=c("control", "module",
-      "mopts", "om", "oem", "iem", "args", "p", "mp_p", "names_mp"), seed=seed))) %dofuture% {
+      "mopts", "om", "oem", "iem", "args", "p", "mp_p", "names_mp"), 
+      seed=seed))) %dofuture% {
 
       # MODIFY module args
       args(control[[module]])[names(mopts)] <- lapply(mopts, "[[", i)
@@ -1424,10 +1425,11 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
       # RETURN performance
       if(perf) {
         # COMPUTE performance
-        run <- performance(run, statistics=statistics, metrics=metrics,
-          mp=names_mp[i])
+        performance(run) <- performance(run, statistics=statistics,
+            metrics=metrics, mp=names_mp[i])
         # COMBINE with mopts
-        run <- run[, cbind(.SD, as.data.table(lapply(mopts, "[", i)))]
+        performance(run) <- performance(run)[,
+            cbind(.SD, as.data.table(lapply(mopts, "[", i)))]
       }
       return(run)
     }
@@ -1438,7 +1440,6 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
     p <- progressor(steps=largs)
 
     res <- lapply(seq(largs), function(i) {
-
 
       # MODIFY module args
       args(control[[module]])[names(mopts)] <- lapply(mopts, '[[', i)
@@ -1453,19 +1454,20 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
       # RETURN performance
       if(perf) {
         # COMPUTE performance
-        run <- performance(run, statistics=statistics, metrics=metrics,
-          mp=names_mp[i])
+        performance(run) <- performance(run, statistics=statistics,
+          metrics=metrics, mp=names_mp[i])
         # COMBINE with mopts
-        run <- run[, cbind(.SD, as.data.table(lapply(mopts, "[", i)))]
+        performance(run) <- performance(run)[,
+            cbind(.SD, as.data.table(lapply(mopts, "[", i)))]
       }
       return(run)
     })
   }
-
+  
   names(res) <- names
 
   # STOP or WARN if missing runs
-  done <- unlist(lapply(res, function(x) any(c("FLmse", "data.table") %in% is(x))))
+  done <- unlist(lapply(res, function(x) is(x, 'FLmse')))
 
   if(sum(done) == 0) {
     errs <- Filter(function(x) inherits(x, "error"), res)
@@ -1476,15 +1478,6 @@ mps <- function(om, oem=NULL, iem=NULL, control=ctrl, ctrl=control, args,
   if(sum(done) < largs)
     warning(paste("Some calls to mp() did not run:"), seq(largs)[!done])
   
-  # RETURN performance
-  if(perf) {
-
-    # ASSEMBLE single performance table
-    res <- rbindlist(res[done])
-
-    return(res[])
-  }
-
   # RETURN FLmses
   return(FLmses(res[done]))
 }

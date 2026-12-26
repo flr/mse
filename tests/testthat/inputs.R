@@ -26,7 +26,8 @@ control <- mpCtrl(list(
   hcr = mseCtrl(method=hockeystick.hcr, args=list(lim=0,
   trigger=12000, target=0.12))))
 
-flmses <- FLmses(A=flmse, B=mp(flom, control=control, args=list(iy=2000)))
+flmses <- mps(flom, control=control, hcr=list(target=c(12000, 14000)),
+  args=list(iy=2000), statistics=statistics)
 
 # FLStock
 fls <- stock(window(om, end=2025))
@@ -40,4 +41,3 @@ flqs <- metrics(flom)
 
 # SAVE
 save(flom, flmse, flmses, fls, flss, flqs, file="inputs.rda", compress="xz")
-

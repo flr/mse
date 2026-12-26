@@ -8,7 +8,7 @@
 
 
 globalVariables(c(".", "..type", "age", "area", "data", "i.type", "label",
-  "mp", "nyears", "om", "run", "season", "statistic", "unit"))
+  "mp", "nyears", "ok", "om", "run", "season", "statistic", "unit"))
 
 # .functions {{{
 
@@ -291,12 +291,18 @@ setReplaceMethod('performance', signature(x='FLmses', value="data.frame"),
 
 #' Means of yearly performance by period
 #'
+#' Computes the mean of yearly performance data over specified periods. Each period can be defined as a vector of years, and the function will calculate the mean of the 'data' column for those years. The output is a new data.table with the last year of each period and a factor indicating the period.
+#'
 #' @param x A data.table of yearly performance, with columns year and data.
+#' @param ... Named vectors of years to average, or a single unnamed vector.
 #' @param period Years to average: a vector, or a named list of vectors.
 #' @param keep Logical vector selecting rows of x, or NULL for all.
 #' @return A new data.table; year holds the last year of each period, and
 #'   period is a factor in the order supplied. Warns on incomplete periods.
-#' @export
+#' @examples
+#' data(pleruns)
+#' perf <- performance(pleruns)
+#' periodMeans(perf, short=2026:2030, long=2041:2055)
 
 periodMeans <- function(x, ..., period=NULL, keep=NULL) {
 
@@ -345,7 +351,7 @@ periodMeans <- function(x, ..., period=NULL, keep=NULL) {
     # AGGREGATE by grouping columns, mean of data and sum of ok
     d <- d[, list(data=mean(data, na.rm=TRUE), n=sum(ok)), by=by]
 
-    # CHECK incomplete series for period, warn and drop
+    # CHECK incomplete series for period and warn
     if (nrow(d) < series || any(d$n != uniqueN(period[[i]])))
       incomplete <<- c(incomplete, nms[i])
     d[, n := NULL]
@@ -839,6 +845,7 @@ setMethod("performance", signature(x="FLmses"),
     args <- lapply(dots[!is_filter], eval, envir=env)
 
     .checkNoRunType(args)
+
     mp <- args[["mp"]]
     label <- args[["label"]]
     period <- args[["period"]]
@@ -881,12 +888,12 @@ setMethod("performance", signature(x="FLmses"),
       if(is.null(label))
         label <- nms
 
-      # MP unique per FLmse: given by element, or a single value pasted with the
-      # names, else the label, else MP1, MP2, ...
+      # MP unique per FLmse: element, names, label, else MP1, MP2, ...
       mp <- .setMp(mp, nms, label, n)
 
       spread <- .spreadArgs(args[perrun],
         if (is.null(names(x))) character(n) else names(x))
+
       fixed <- args[!names(args) %in% perrun]
 
       # COMPUTE one table per FLmse, adding mp and label inside the loop so
@@ -907,6 +914,7 @@ setMethod("performance", signature(x="FLmses"),
 
     # FILTER rows
     keep <- NULL
+    
     if (length(filters) > 0) {
       enclos <- new.env(parent=env)
       enclos[["%like%"]] <- data.table::`%like%`
@@ -920,7 +928,7 @@ setMethod("performance", signature(x="FLmses"),
       return(res[keep])
     }
 
-    return(periodMeans(res, period, keep))
+    return(periodMeans(res, period=period, keep=keep))
 })
 
 # }}}

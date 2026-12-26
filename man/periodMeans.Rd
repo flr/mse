@@ -4,10 +4,12 @@
 \alias{periodMeans}
 \title{Means of yearly performance by period}
 \usage{
-periodMeans(x, period, keep = NULL)
+periodMeans(x, ..., period = NULL, keep = NULL)
 }
 \arguments{
 \item{x}{A data.table of yearly performance, with columns year and data.}
+
+\item{...}{Named vectors of years to average, or a single unnamed vector.}
 
 \item{period}{Years to average: a vector, or a named list of vectors.}
 
@@ -18,5 +20,10 @@ A new data.table; year holds the last year of each period, and
 period is a factor in the order supplied. Warns on incomplete periods.
 }
 \description{
-Means of yearly performance by period
+Computes the mean of yearly performance data over specified periods. Each period can be defined as a vector of years, and the function will calculate the mean of the 'data' column for those years. The output is a new data.table with the last year of each period and a factor indicating the period.
+}
+\examples{
+data(pleruns)
+perf <- performance(pleruns)
+periodMeans(perf, short=2026:2030, long=2041:2055)
 }

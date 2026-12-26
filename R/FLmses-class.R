@@ -95,7 +95,7 @@ setMethod("FLmses", signature(object="list", performance="data.frame"),
 #' @rdname FLmses-class
 setMethod("FLmses", signature(object="list", performance="missing"),
  function(object, statistics="missing", years="missing", metrics="missing",
-          ...) {
+   ...) {
 
     # COMPUTE performance IF statistics
     if(!missing(statistics)) {
@@ -112,10 +112,30 @@ setMethod("FLmses", signature(object="list", performance="missing"),
       # CHECK performance tables
       perf <- lapply(object, attr, 'performance')
 
+      # CHECK for duplicated mp names
+      mps <- unlist(Map(function(d, nm)
+        if("mp" %in% names(d))
+          unique(as.character(d$mp))
+        else nm, d=perf, nm=names(perf)))
+
+      if(anyDuplicated(mps))
+        stop("Same mp in more than one run: ",
+          paste(unique(mps[duplicated(mps)]), collapse=", "))
+
       # IF all elements have 'performance' attr
       if(!any(unlist(lapply(perf, is.null)))) {
 
-        perf <- rbindlist(perf, idcol="mp")
+       # MERGE keeping mp col if present
+       perf <- rbindlist(Map(function(d, nm) {
+
+        # copy() so := does not change the caller's table
+         d <- copy(as.data.table(d))
+       
+         if(!"mp" %in% names(d))
+           d[is.na(mp) | mp == "", mp := nm]
+
+         return(d)
+        }, perf, names(perf)), fill=TRUE)
 
         # EMPTY individual tables
         object <- lapply(object, function(x) {
